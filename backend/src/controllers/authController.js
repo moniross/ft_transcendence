@@ -1,22 +1,35 @@
-import pool from "../config/db.js";
+import { z } from "zod";
 import bcrypt from "bcrypt";
+import { findUserByEmail, createUser } from "../services/authService.js"
+
+const registerSchema = z.object({
+	email: z.string()
+	.email("Invalid email format"),
+	password: z.string()
+	.min(6, "Password must be at least 6 characters")
+	.max(100, "Password is too long (max 100 characters)")
+});
 
 async function registerUser(req, res) {
 	try {
-		const {username, email, password} = req.body;
-		const existUser = await pool.query("SELECT * WHERE email = $1;", [email]);
-		if (existUser) {
-			res.status(400).json({status: "error", message: "email is already exist"});
+		const parsed = registerSchema.safeParse(req.body);
+		if (!parsed.success) {
+			return res.status(400).json({ status: "error", message: parsed.error.issues[0].message });
 		}
-		username = 
-		await pool.query(`
-			INSERT INTO users (email, hashed_password, display_name)
-			VALUES ($1, $2, $3)
-			`, [email, password, username]);
+		const { email, password } = parsed.data;
+		const existUser = await findUserByEmail(email);
+		if (existUser) {
+			return res.status(409).json({status: "error", message: "Email is already registred"});
+		}
+		const saltRounds = 10;
+		const hashedPassword = await bcrypt.hash(password, saltRounds);
+		const displayName = email.split("@")[0];
+		const newUser = await createUser(email, hashedPassword, displayName);
+		res.status(201).json({ status: "success", message: "User register successfly", data: newUser});
 	}
 	catch(err) {
 		console.error(err.message);
-		res.status(200).json({ status: "error", message: "internal server error" });
+		res.status(500).json({ status: "error", message: "internal server error" });
 	}
 }
 export {registerUser};
