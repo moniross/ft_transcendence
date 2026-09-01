@@ -14,4 +14,19 @@ async function createUser(email, hashedPassword, displayName) {
 	return result.rows[0];
 }
 
-export {findUserByEmail, createUser};
+async function updateRefreshToken(refreshToken, userId) {
+	await pool.query(
+		"UPDATE users SET refresh_token = $1 WHERE id = $2",
+		[refreshToken, userId]
+	);
+}
+
+
+async function removeRefreshToken(refreshToken) {
+	await pool.query(
+		"UPDATE users SET refresh_token = NULL WHERE refresh_token = $1",
+		[refreshToken]
+	);
+}
+
+export {findUserByEmail, createUser, updateRefreshToken, removeRefreshToken};

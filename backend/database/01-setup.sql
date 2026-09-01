@@ -13,6 +13,7 @@ CREATE TABLE IF NOT EXISTS users (
 	bio TEXT,
 	user_lang VARCHAR(10),
 	user_role roles DEFAULT 'USER',
+	refresh_token TEXT,
 	created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
 	updated_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
 );

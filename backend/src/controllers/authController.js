@@ -1,11 +1,13 @@
 import { z } from "zod";
 import bcrypt from "bcrypt";
-import { findUserByEmail, createUser } from "../services/authService.js";
+import { findUserByEmail, createUser, updateRefreshToken, removeRefreshToken } from "../services/authService.js";
+import { generateAccessToken, generateRefreshToken, verifyAccessToken, verifyRefreshToken } from "../utils/jwt.js";
 
-import { generateAccessToken, generateRefreshToken } from("../utils/jwt.js");
 
 const registerSchema = z.object({
 	email: z.string()
+	.trim()
+	.toLowerCase()
 	.email("Invalid email format"),
 	password: z.string()
 	.min(6, "Password must be at least 6 characters")
@@ -14,6 +16,8 @@ const registerSchema = z.object({
 
 const loginSchema = z.object({
 	email: z.string()
+	.trim()
+	.toLowerCase()
 	.email("Invalid email format"),
 	password: z.string()
 	.min(6, "Invalid Password")
@@ -35,7 +39,7 @@ async function registerUser(req, res) {
 		const hashedPassword = await bcrypt.hash(password, saltRounds);
 		const displayName = email.split("@")[0];
 		const newUser = await createUser(email, hashedPassword, displayName);
-		res.status(201).json({ status: "success", message: "User register successfly", data: newUser});
+		res.status(201).json({ status: "success", message: "User register successfully", data: newUser});
 	}
 	catch(err) {
 		console.error(err.message);
@@ -58,7 +62,7 @@ async function loginUser(req, res) {
 			const accessToken = generateAccessToken(user.id, user.user_role);
 			const refreshToken = generateRefreshToken(user.id);
 
-			// await authService.updateRefreshToken(user.id, refreshToken);
+			await updateRefreshToken(refreshToken, user.id);
 
 			res.cookie("refreshToken", refreshToken, {
 				httpOnly: true,
@@ -72,8 +76,27 @@ async function loginUser(req, res) {
 	}
 	catch(err) {
 		console.error(err.message);
-		res.status(500).json({ status: "error", message: "internal server error" });
+		res.status(500).json({ status: "error", message: "Internal server error" });
 	}
 }
 
-export {registerUser, loginUser};
+async function logoutUser(req, res) {
+	try {
+		const refreshToken = req.cookies?.refreshToken;
+		if (refreshToken) {
+			await removeRefreshToken(refreshToken);
+		}
+		res.clearCookie("refreshToken", {
+			httpOnly: true,
+			secure: false,
+			sameSite: "lax"
+		} );
+		res.status(200).json({ status: "success", message: "Logged out successfully"});
+	}
+	catch(err) {
+		console.error(err.message);
+		res.status(500).json({ status: "error", message: "Internal server error" });
+	}
+}
+
+export {registerUser, loginUser, logoutUser};
