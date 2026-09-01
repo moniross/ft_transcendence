@@ -1,0 +1,18 @@
+{
+  "name": "humming-forging-heron",
+  "version": "1.0.0",
+  "description": "*This project has been created as part of the 42 curriculum by aouaalla, ariyad, mait-you, mofouzi, muidbell*",
+  "main": "src/app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^17.4.2",
+    "pg": "^8.23.0",
+    "sequelize": "^6.37.8",
+    "sequelize-cli": "^6.6.5"
+  }
+}
