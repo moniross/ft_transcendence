@@ -29,4 +29,12 @@ async function removeRefreshToken(refreshToken) {
 	);
 }
 
-export {findUserByEmail, createUser, updateRefreshToken, removeRefreshToken};
+async function getUserByRefreshToken(refreshToken) {
+	const result = await pool.query(
+		`SELECT id, email, user_role FROM users WHERE refresh_token = $1`,
+		[refreshToken]
+	);
+	return result.rows[0];
+}
+
+export {findUserByEmail, createUser, updateRefreshToken, removeRefreshToken, getUserByRefreshToken};

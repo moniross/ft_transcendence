@@ -1,7 +1,7 @@
 import { z } from "zod";
 import bcrypt from "bcrypt";
-import { findUserByEmail, createUser, updateRefreshToken, removeRefreshToken } from "../services/authService.js";
-import { generateAccessToken, generateRefreshToken, verifyAccessToken, verifyRefreshToken } from "../utils/jwt.js";
+import { findUserByEmail, createUser, updateRefreshToken, removeRefreshToken, getUserByRefreshToken } from "../services/authService.js";
+import { generateAccessToken, generateRefreshToken, verifyRefreshToken } from "../utils/jwt.js";
 
 
 const registerSchema = z.object({
@@ -68,6 +68,7 @@ async function loginUser(req, res) {
 				httpOnly: true,
 				secure: false,
 				sameSite: "lax",
+				path: "/api/auth",
 				maxAge: 7 * 24 * 60 * 60 * 1000
 			});
 			return res.status(200).json({ accessToken });
@@ -89,7 +90,8 @@ async function logoutUser(req, res) {
 		res.clearCookie("refreshToken", {
 			httpOnly: true,
 			secure: false,
-			sameSite: "lax"
+			sameSite: "lax",
+			path: "/api/auth"
 		} );
 		res.status(200).json({ status: "success", message: "Logged out successfully"});
 	}
@@ -99,4 +101,28 @@ async function logoutUser(req, res) {
 	}
 }
 
-export {registerUser, loginUser, logoutUser};
+async function refreshToken(req, res) {
+	try {
+		const refreshToken = req.cookies?.refreshToken;
+		if (!refreshToken) {
+			return res.status(401).json({ status: "fail", message: "No refresh token provided" });
+		}
+		try {
+			verifyRefreshToken(refreshToken);
+		} catch (err) {
+			return res.status(403).json({ status: "error", message: "Invalid or expired refresh token" });
+		}
+		const user = await getUserByRefreshToken(refreshToken);
+		if (!user) {
+			return res.status(403).json({ status: "error", message: "Session expired or revoked" });
+		}
+		const accessToken = generateAccessToken(user.id, user.role);
+		res.status(200).json({ accessToken});
+	}
+	catch(err) {
+		console.error(err.message);
+		res.status(500).json({ status: "error", message: "Internal server error" });
+	}
+}
+
+export {registerUser, loginUser, logoutUser, refreshToken};
