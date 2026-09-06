@@ -39,7 +39,7 @@ async function registerUser(req, res) {
 		const hashedPassword = await bcrypt.hash(password, saltRounds);
 		const displayName = email.split("@")[0];
 		const newUser = await createUser(email, hashedPassword, displayName);
-		res.status(201).json({ status: "success", message: "User register successfully", data: newUser});
+		res.status(201).json({ status: "success", data: newUser});
 	}
 	catch(err) {
 		console.error(err.message);
