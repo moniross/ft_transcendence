@@ -33,6 +33,7 @@ async function fetchEventById(id) {
 		events.event_location,
 		events.price,
 		events.is_published,
+		events.organizer_id,
 		categories.categorie_name,
 		users.display_name AS organizer_name,
 		users.avatar_url AS organizer_avatar,
