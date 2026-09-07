@@ -45,7 +45,6 @@ async function fetchEventById(id) {
 	return result.rows[0];
 }
 
-
 async function createEventRecord({
 	title,
 	eventDesc = null,
@@ -74,5 +73,41 @@ async function createEventRecord({
 	return result.rows[0];
 }
 
+function buildUpdateEventQuery(id, data) {
+	const COLUMN_MAP = {
+		title: "title",
+		eventDesc: "event_desc",
+		coverImage: "cover_image",
+		eventDate: "event_date",
+		eventLocation: "event_location",
+		eventCapacity: "event_capacity",
+		price: "price",
+		isPublished: "is_published",
+		categoryId: "category_id"
+	};
+	const keys = Object.keys(data);
+	const setClause = keys.map((key, index) => {
+		const column = COLUMN_MAP[key];
+		return `${column} = $${index + 1}`;
+	});
+	setClause.push("updated_at = CURRENT_TIMESTAMP");
+	const setSql = setClause.join(", ");
+	const idPlaceholder = `$${keys.length + 1}`;
+	const query = `UPDATE events SET ${setSql} WHERE id = ${idPlaceholder} RETURNING *;`;
+	const values = [...Object.values(data), id];
+	return { query, values };
+}
 
-export {fetchAllEvents, fetchEventById, createEventRecord};
+async function updateEventRecord(query, values) {
+	const result = await pool.query(query, values);
+	return result.rows[0];
+}
+
+async function deleteEventRecord(id) {
+	const result = await pool.query(
+		"DELETE FROM events WHERE id = $1 RETURNING id;",
+		[id]
+	);
+	return result.rows[0];
+}
+export {fetchAllEvents, fetchEventById, createEventRecord, buildUpdateEventQuery, updateEventRecord, deleteEventRecord};

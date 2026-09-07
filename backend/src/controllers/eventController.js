@@ -1,9 +1,9 @@
-import {fetchAllEvents, fetchEventById, createEventRecord} from "../services/eventService.js";
+import {fetchAllEvents, fetchEventById, createEventRecord, buildUpdateEventQuery, updateEventRecord, deleteEventRecord} from "../services/eventService.js";
 import {z} from "zod";
 
 const uuidSchema = z.string().uuid();
 
-const eventSchema = z.object({
+const createEventSchema = z.object({
 	title: z.string()
 	.trim()
 	.min(3, 'Title must be at least 3 characters')
@@ -48,8 +48,9 @@ const eventSchema = z.object({
 	.uuid('Invalid category ID format')
 	.optional()
 	.nullable()
-})
+});
 
+const updateEventSchema = createEventSchema.partial();
 async function getEvents(req, res) {
 	try {
 		const events = await fetchAllEvents();
@@ -81,7 +82,7 @@ async function getEvent(req, res) {
 
 async function createEvent(req, res) {
 	try {
-		const parsedData = eventSchema.safeParse(req.body);
+		const parsedData = createEventSchema.safeParse(req.body);
 		if (!parsedData.success) {
 			return res.status(400).json({ status: "error", message: parsedData.error.issues[0].message});
 		}
@@ -95,4 +96,57 @@ async function createEvent(req, res) {
 	}
 }
 
-export {getEvents, getEvent, createEvent}
+async function updateEvent(req, res) {
+	try {
+		const prasedId = uuidSchema.safeParse(req.params.id);
+		if (!prasedId.success) {
+			return res.status(400).json({ status: "error", message: "Invalid event id"});
+		}
+		const event = await fetchEventById(prasedId.data);
+		if (!event) {
+			return res.status(404).json({status: "error", message: "Event not found"});
+		}
+		if (req.user.id != event.organizer_id && req.user.role != "ADMIN") {
+			return res.status(403).json({ status: "error", message: "You are not authorized to modify this event"});
+		}
+		const parsedData = updateEventSchema.safeParse(req.body);
+		if (!parsedData.success) {
+			return res.status(400).json({ status: "error", message: parsedData.error.issues[0].message});
+		}
+		if (Object.keys(parsedData.data).length === 0) {
+			return res.status(400).json({ status: "error", message: "No data provided to update"});
+		}
+		const { query, values } = buildUpdateEventQuery(prasedId.data, parsedData.data);
+		const newEvent = await updateEventRecord(query, values);
+		res.status(200).json({ status: "success", data: newEvent});
+	}
+	catch (err) {
+		console.error(err.message);
+		res.status(500).json({ status: "error", message: "Internal server error" });
+	}
+}
+
+async function deleteEvent(req, res) {
+	try {
+		const prasedId = uuidSchema.safeParse(req.params.id);
+		if (!prasedId.success) {
+			return res.status(400).json({ status: "error", message: "Invalid event id"});
+		}
+		const event = await fetchEventById(prasedId.data);
+		if (!event) {
+			return res.status(404).json({status: "error", message: "Event not found"});
+		}
+		if (req.user.id != event.organizer_id && req.user.role != "ADMIN") {
+			return res.status(403).json({ status: "error", message: "You are not authorized to modify this event"});
+		}
+		const deletedEvent = await deleteEventRecord(prasedId.data);
+		res.status(200).json({ status: "success", message: "Event deleted successfully"});
+	}
+	catch (err) {
+		console.error(err.message);
+		res.status(500).json({ status: "error", message: "Internal server error" });
+	}
+}
+
+
+export {getEvents, getEvent, createEvent, updateEvent, deleteEvent}
