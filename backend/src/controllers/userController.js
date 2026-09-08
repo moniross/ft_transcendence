@@ -1,7 +1,5 @@
-import { z } from "zod";
 import { fetchAllUsers, fetchUserById } from "../services/userService.js";
-
-const uuidSchema = z.string().uuid();
+import {uuidSchema} from "../validations/globalValidation.js"
 
 async function getUsers(req, res) {
 	try {
