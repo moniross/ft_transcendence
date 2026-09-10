@@ -3,11 +3,36 @@ import pool from "../config/db.js";
 const ADMIN_USER_COLUMNS = `id, intra_id, email, display_name, avatar_url, bio, user_lang, user_role,
 is_active, created_at, updated_at`;
 
-async function adminFetchAllUsers(limit, offset) {
-	const result = await pool.query(
-		`SELECT ${ADMIN_USER_COLUMNS} FROM users ORDER BY created_at DESC LIMIT $1 OFFSET $2;`,
-		[limit, offset]);
-	return result.rows;
+
+async function adminFetchAllUsers({ page, limit, role, search }) {
+	const offset = (page - 1) * limit;
+	const conditions = [];
+	const values = [];
+
+	if (role) {
+		values.push(role);
+		conditions.push(`user_role = $${values.length}`);
+	}
+	if (search) {
+		values.push(search);
+		conditions.push(`display_name ILIKE $${values.length}`);
+	}
+	let WhereClause = "";
+	if (conditions.length > 0) {
+		WhereClause = `WHERE ${conditions.join(" AND ")}`;
+	}
+	const countValue = [...values];
+	values.push(limit);
+	const limitPlaceholder = `$${values.length}`;
+
+	values.push(offset);
+	const offsetPlaceholder = `$${values.length}`;
+
+	const query = `SELECT ${ADMIN_USER_COLUMNS} FROM users ${WhereClause} ORDER BY created_at DESC LIMIT ${limitPlaceholder} OFFSET ${offsetPlaceholder};`;
+	const result = await pool.query(query, values);
+	const countResult = await pool.query(`SELECT COUNT(*) FROM users ${WhereClause};`, countValue);
+	const total = parseInt(countResult.rows[0].count, 10);
+	return { users: result.rows, totalUsers: total };
 }
 
 async function adminFetchUserById(id) {
