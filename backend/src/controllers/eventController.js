@@ -15,11 +15,11 @@ async function getEvents(req, res) {
 
 async function getEvent(req, res) {
 	try {
-		const prased = uuidSchema.safeParse(req.params.id);
-		if (!prased.success) {
+		const parsed = uuidSchema.safeParse(req.params.id);
+		if (!parsed.success) {
 			return res.status(400).json({ status: "error", message: "Invalid event id"});
 		}
-		const event = await fetchEventById(prased.data);
+		const event = await fetchEventById(parsed.data);
 		if (!event) {
 			return res.status(404).json({status: "error", message: "Event not found"});
 		}
@@ -49,11 +49,11 @@ async function createEvent(req, res) {
 
 async function updateEvent(req, res) {
 	try {
-		const prasedId = uuidSchema.safeParse(req.params.id);
-		if (!prasedId.success) {
+		const parsedId = uuidSchema.safeParse(req.params.id);
+		if (!parsedId.success) {
 			return res.status(400).json({ status: "error", message: "Invalid event id"});
 		}
-		const event = await fetchEventById(prasedId.data);
+		const event = await fetchEventById(parsedId.data);
 		if (!event) {
 			return res.status(404).json({status: "error", message: "Event not found"});
 		}
@@ -67,7 +67,7 @@ async function updateEvent(req, res) {
 		if (Object.keys(parsedData.data).length === 0) {
 			return res.status(400).json({ status: "error", message: "No data provided to update"});
 		}
-		const { query, values } = buildUpdateEventQuery(prasedId.data, parsedData.data);
+		const { query, values } = buildUpdateEventQuery(parsedId.data, parsedData.data);
 		const newEvent = await updateEventRecord(query, values);
 		res.status(200).json({ status: "success", data: newEvent});
 	}
@@ -79,18 +79,18 @@ async function updateEvent(req, res) {
 
 async function deleteEvent(req, res) {
 	try {
-		const prasedId = uuidSchema.safeParse(req.params.id);
-		if (!prasedId.success) {
+		const parsedId = uuidSchema.safeParse(req.params.id);
+		if (!parsedId.success) {
 			return res.status(400).json({ status: "error", message: "Invalid event id"});
 		}
-		const event = await fetchEventById(prasedId.data);
+		const event = await fetchEventById(parsedId.data);
 		if (!event) {
 			return res.status(404).json({status: "error", message: "Event not found"});
 		}
 		if (req.user.id != event.organizer_id && req.user.role != "ADMIN") {
 			return res.status(403).json({ status: "error", message: "You are not authorized to modify this event"});
 		}
-		const deletedEvent = await deleteEventRecord(prasedId.data);
+		const deletedEvent = await deleteEventRecord(parsedId.data);
 		res.status(200).json({ status: "success", message: "Event deleted successfully"});
 	}
 	catch (err) {
