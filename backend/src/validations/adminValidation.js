@@ -8,3 +8,11 @@ export const querySchema = z.object({
 	role: z.string().trim().toUpperCase().pipe(z.enum(ROLES)).optional(),
 	search: z.string().trim().optional(),
 });
+
+export const roleSchema = z.object({
+	role: z.string().trim().toUpperCase().pipe(z.enum(ROLES))
+});
+
+export const statusSchema = z.object({
+	isActive: z.boolean()
+});

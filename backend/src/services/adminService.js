@@ -37,10 +37,46 @@ async function adminFetchAllUsers({ page, limit, role, search }) {
 
 async function adminFetchUserById(id) {
 	const result = await pool.query(
-		`SELECT ${ADMIN_USER_COLUMNS} FROM users WHERE id = $1;`,
+		`SELECT ${ADMIN_USER_COLUMNS},
+		(SELECT COUNT(*) FROM events WHERE organizer_id = $1) AS total_events_created
+		FROM users WHERE id = $1;`,
 		[id]
 	);
 	return result.rows[0];
 }
 
-export { adminFetchAllUsers, adminFetchUserById };
+async function updateUserRole(id, role) {
+	const result = await pool.query(
+		`UPDATE users
+		SET user_role = $1
+		WHERE id = $2
+		RETURNING ${ADMIN_USER_COLUMNS};`,
+		[role, id]
+	);
+	return result.rows[0];
+}
+
+async function updateUserStatus(id, status) {
+	let result;
+	if (status == false) {
+		result = await pool.query(
+			`UPDATE users
+			SET is_active = $1, refresh_token = NULL
+			WHERE id = $2
+			RETURNING ${ADMIN_USER_COLUMNS};`,
+			[status, id]
+		);
+	}
+	else {
+		result = await pool.query(
+			`UPDATE users
+			SET is_active = $1
+			WHERE id = $2
+			RETURNING ${ADMIN_USER_COLUMNS};`,
+			[status, id]
+		);
+	}
+	return result.rows[0];
+}
+
+export { adminFetchAllUsers, adminFetchUserById, updateUserRole, updateUserStatus};
