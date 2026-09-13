@@ -14,7 +14,7 @@ async function adminFetchAllUsers({ page, limit, role, search }) {
 		conditions.push(`user_role = $${values.length}`);
 	}
 	if (search) {
-		values.push(search);
+		values.push(`%${search}%`);
 		conditions.push(`display_name ILIKE $${values.length}`);
 	}
 	let WhereClause = "";
@@ -48,7 +48,7 @@ async function adminFetchUserById(id) {
 async function updateUserRole(id, role) {
 	const result = await pool.query(
 		`UPDATE users
-		SET user_role = $1
+		SET user_role = $1, updated_at = CURRENT_TIMESTAMP
 		WHERE id = $2
 		RETURNING ${ADMIN_USER_COLUMNS};`,
 		[role, id]
@@ -61,7 +61,7 @@ async function updateUserStatus(id, status) {
 	if (status == false) {
 		result = await pool.query(
 			`UPDATE users
-			SET is_active = $1, refresh_token = NULL
+			SET is_active = $1, updated_at = CURRENT_TIMESTAMP, refresh_token = NULL
 			WHERE id = $2
 			RETURNING ${ADMIN_USER_COLUMNS};`,
 			[status, id]
@@ -70,7 +70,7 @@ async function updateUserStatus(id, status) {
 	else {
 		result = await pool.query(
 			`UPDATE users
-			SET is_active = $1
+			SET is_active = $1, updated_at = CURRENT_TIMESTAMP
 			WHERE id = $2
 			RETURNING ${ADMIN_USER_COLUMNS};`,
 			[status, id]

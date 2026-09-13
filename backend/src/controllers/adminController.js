@@ -78,7 +78,7 @@ async function changeUserStatus(req, res) {
 		if (!parsedBody.success) {
 			return res.status(400).json({ status: "error", message: parsedBody.error.issues[0].message });
 		}
-		if (req.user.id === parsedId.data) {
+		if (req.user.id.toLowerCase() === parsedId.data.toLowerCase()) {
 			return res.status(400).json({status: "error", message: "Admin cannot change their own status"});
 		}
 		const user = await updateUserStatus(parsedId.data, parsedBody.data.isActive);

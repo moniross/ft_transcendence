@@ -37,6 +37,9 @@ async function loginUser(req, res) {
 		if (!user) {
 			return res.status(401).json({ status: "error", message: "Invalid email or password"});
 		}
+		if (!user.is_active) {
+			return res.status(403).json({ status: "error", message: "Your account has been deactivated"});
+		}
 		if (await bcrypt.compare(password, user.hashed_password)) {
 			const accessToken = generateAccessToken(user.id, user.user_role);
 			const refreshToken = generateRefreshToken(user.id);
@@ -95,7 +98,10 @@ async function refreshToken(req, res) {
 		if (!user) {
 			return res.status(403).json({ status: "error", message: "Session expired or revoked" });
 		}
-		const accessToken = generateAccessToken(user.id, user.role);
+		if (!user.is_active) {
+			return res.status(403).json({ status: "error", message: "Your account has been deactivated"});
+		}
+		const accessToken = generateAccessToken(user.id, user.user_role);
 		res.status(200).json({ accessToken});
 	}
 	catch(err) {

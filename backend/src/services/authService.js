@@ -31,7 +31,7 @@ async function removeRefreshToken(refreshToken) {
 
 async function getUserByRefreshToken(refreshToken) {
 	const result = await pool.query(
-		`SELECT id, email, user_role FROM users WHERE refresh_token = $1`,
+		`SELECT id, is_active, email, user_role FROM users WHERE refresh_token = $1;`,
 		[refreshToken]
 	);
 	return result.rows[0];
