@@ -1,16 +1,19 @@
 """
-Loading and chunking stage for the event_manager RAG pipeline.
+Loading, chunking and embedding stage for the event_manager RAG pipeline.
 
-- Loading: langchain_community.document_loaders (DirectoryLoader + TextLoader)
-- Chunking: langchain_text_splitters.MarkdownHeaderTextSplitter (header-based, semantic chunks)
+- Loading: langchain_community.document_loaders
+- Chunking: langchain_text_splitters.MarkdownHeaderTextSplitter
+- Embedding: sentence-transformers/all-MiniLM-L6-v2
 """
 
 from langchain_community.document_loaders import DirectoryLoader, TextLoader
 from langchain_text_splitters import MarkdownHeaderTextSplitter
+from sentence_transformers import SentenceTransformer
 
-DATA_DIR = "../event_manager_rag_dataset"
+DATA_DIR = "event_manager_rag_dataset"
+EMBEDDING_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
 
-# Headers to split on. Add more (e.g. "####") if your docs go deeper.
+# Headers to split on.
 HEADERS_TO_SPLIT_ON = [
     ("#", "Header 1"),
     ("##", "Header 2"),
@@ -30,25 +33,44 @@ def load_documents(directory: str = DATA_DIR) -> list:
     documents = loader.load()
     return documents
 
-def chunk_documents(documents : list) -> list:
-    """Split each document's markdown content by header hierarchy.
+def chunk_documents(documents: list) -> list:
+    """Split documents by Markdown header hierarchy."""
 
-    Each resulting chunk keeps the header path it was split under
-    (e.g. {"Header 1": "...", "Header 2": "..."}) plus the original
-    document metadata (e.g. source file path), merged together.
-    """
     markdown_splitter = MarkdownHeaderTextSplitter(
         headers_to_split_on=HEADERS_TO_SPLIT_ON,
-        strip_headers=False,  # keep header text inside the chunk content too
+        strip_headers=False,
     )
 
     all_chunks = []
     for doc in documents:
         header_chunks = markdown_splitter.split_text(doc.page_content)
         for chunk in header_chunks:
-            # merge original doc metadata (e.g. 'source') with header metadata
-            # using dictionary unpacking operator
-            chunk.metadata = {**doc.metadata, **chunk.metadata}
+            chunk.metadata = {
+                **doc.metadata,
+                **chunk.metadata
+            }
+
         all_chunks.extend(header_chunks)
 
     return all_chunks
+
+
+def embed_chunks(chunks: list):
+    """
+    Generate an embedding vector for every chunk.
+
+    Returns:
+        embeddings: list of 384-dimensional vectors
+    """
+
+    model = SentenceTransformer(EMBEDDING_MODEL)
+
+    texts = [chunk.page_content for chunk in chunks]
+
+    embeddings = model.encode(
+        texts,
+        normalize_embeddings=True,
+        show_progress_bar=True,
+    )
+
+    return embeddings
