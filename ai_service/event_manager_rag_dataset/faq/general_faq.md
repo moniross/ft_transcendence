@@ -12,4 +12,4 @@ No. Events can be free, paid, or require registration without payment.
 
 Yes. Organizers can update event details before the event starts.
 
-*This is AI generated we will modify or alter based on our app*
+<!-- Note: This fac should be altered later -->

@@ -1,5 +1,8 @@
-langchain_community
-langchain-text-splitters
-unstructured
-markdown
 sentence-transformers
+groq
+python-dotenv
+langchain-community
+langchain-text-splitters
+numpy<2
+fastapi
+uvicorn[standard]
