@@ -1,4 +1,4 @@
-import { fetchAllUsers, fetchUserById } from "../services/userService.js";
+import { fetchAllUsers, fetchUserById, fetchMeById } from "../services/userService.js";
 import {uuidSchema} from "../validations/globalValidation.js"
 
 async function getUsers(req, res) {
@@ -32,7 +32,7 @@ async function getUser(req, res) {
 
 async function getMe(req, res) {
 	try {
-		const user = await fetchUserById(req.user.id);
+		const user = await fetchMeById(req.user.id);
 		if (!user) {
 			return res.status(404).json({status: "error", message: "user not found"});
 		}

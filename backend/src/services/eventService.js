@@ -17,7 +17,8 @@ async function fetchAllEvents() {
 	users.email AS organizer_email
 	FROM events
 	LEFT JOIN categories ON events.category_id = categories.id
-	LEFT JOIN users ON events.organizer_id = users.id;`
+	LEFT JOIN users ON events.organizer_id = users.id
+	WHERE events.is_published = TRUE AND events.event_status = 'published';`
 	);
 	return result.rows;
 }
@@ -33,6 +34,7 @@ async function fetchEventById(id) {
 		events.event_location,
 		events.price,
 		events.is_published,
+		events.event_status,
 		events.organizer_id,
 		categories.categorie_name,
 		users.display_name AS organizer_name,
@@ -111,4 +113,63 @@ async function deleteEventRecord(id) {
 	);
 	return result.rows[0];
 }
-export {fetchAllEvents, fetchEventById, createEventRecord, buildUpdateEventQuery, updateEventRecord, deleteEventRecord};
+
+async function submitEventRecord(id) {
+	const result = await pool.query(
+		`UPDATE events
+		SET event_status = 'pending',
+		updated_at = CURRENT_TIMESTAMP
+		WHERE id = $1 AND event_status IN ('draft', 'rejected')
+		RETURNING *;
+		`, [id]);
+	return result.rows[0];
+}
+
+async function publishEventRecord(id) {
+	const result = await pool.query(
+		`UPDATE events
+		SET event_status = 'published',
+		is_published = true,
+		updated_at = CURRENT_TIMESTAMP
+		WHERE id = $1 AND event_status = 'approved'
+		RETURNING *;
+		`, [id]);
+	return result.rows[0];
+}
+
+async function unpublishEventRecord(id) {
+	const result = await pool.query(
+		`UPDATE events
+		SET event_status = 'draft',
+		is_published = false,
+		updated_at = CURRENT_TIMESTAMP
+		WHERE id = $1 AND event_status = 'published'
+		RETURNING *;
+		`, [id]);
+	return result.rows[0];
+}
+
+async function autoCompleteEvent() {
+	const result = await pool.query(
+		`UPDATE events
+		SET event_status = 'completed',
+		is_published = false,
+		updated_at = CURRENT_TIMESTAMP
+		WHERE event_status = 'published' AND event_date::date < CURRENT_DATE
+		RETURNING id;`
+	);
+	return result.rowCount;
+}
+
+export {
+	fetchAllEvents,
+	fetchEventById,
+	createEventRecord,
+	buildUpdateEventQuery,
+	updateEventRecord,
+	deleteEventRecord,
+	submitEventRecord,
+	publishEventRecord,
+	unpublishEventRecord,
+	autoCompleteEvent,
+};

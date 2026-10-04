@@ -1,4 +1,14 @@
-import {fetchAllEvents, fetchEventById, createEventRecord, buildUpdateEventQuery, updateEventRecord, deleteEventRecord} from "../services/eventService.js";
+import {
+	fetchAllEvents,
+	fetchEventById,
+	createEventRecord,
+	buildUpdateEventQuery,
+	updateEventRecord,
+	deleteEventRecord,
+	submitEventRecord,
+	publishEventRecord,
+	unpublishEventRecord,
+} from "../services/eventService.js";
 import {createEventSchema , updateEventSchema} from "../validations/eventValidation.js"
 import {uuidSchema} from "../validations/globalValidation.js";
 
@@ -60,6 +70,13 @@ async function updateEvent(req, res) {
 		if (req.user.id != event.organizer_id && req.user.role != "ADMIN") {
 			return res.status(403).json({ status: "error", message: "You are not authorized to modify this event"});
 		}
+		if (req.user.role != "ADMIN" && event.event_status !== "draft" && event.event_status !== "rejected") {
+			return res.status(400).json({
+				status: "error",
+				message: "Cannot edit event. Only events in draft or rejected status can be modified.",
+				data: event
+			});
+		}
 		const parsedData = updateEventSchema.safeParse(req.body);
 		if (!parsedData.success) {
 			return res.status(400).json({ status: "error", message: parsedData.error.issues[0].message});
@@ -99,5 +116,132 @@ async function deleteEvent(req, res) {
 	}
 }
 
+async function submitEvent(req, res) {
+	try {
+		const parsedId = uuidSchema.safeParse(req.params.id);
+		if (!parsedId.success) {
+			return res.status(400).json({ status: "error", message: "Invalid event id"});
+		}
+		const event = await fetchEventById(parsedId.data);
+		if (!event) {
+			return res.status(404).json({status: "error", message: "Event not found"});
+		}
+		if (req.user.id != event.organizer_id && req.user.role != "ADMIN") {
+			return res.status(403).json({ status: "error", message: "You are not authorized to submit this event"});
+		}
+		if (event.event_status != "draft" && event.event_status != "rejected") {
+			return res.status(400).json({
+				status: "error",
+				message: "Event must be in draft or rejected status to be submitted",
+				data: event
+			});
+		}
+		const updatedEvent = await submitEventRecord(parsedId.data);
+		if (!updatedEvent) {
+			return res.status(409).json({
+				status: "error",
+				message: "Event status was modified concurrently and cannot be submitted"
+			});
+		}
+		res.status(200).json({
+			status: "success",
+			message: "Event submitted successfully",
+			data: updatedEvent
+		});
+	}
+	catch (err) {
+		console.error(err.message);
+		res.status(500).json({ status: "error", message: "Internal server error" });
+	}
+}
 
-export {getEvents, getEvent, createEvent, updateEvent, deleteEvent}
+async function publishEvent(req, res) {
+	try {
+		const parsedId = uuidSchema.safeParse(req.params.id);
+		if (!parsedId.success) {
+			return res.status(400).json({ status: "error", message: "Invalid event id"});
+		}
+		const event = await fetchEventById(parsedId.data);
+		if (!event) {
+			return res.status(404).json({status: "error", message: "Event not found"});
+		}
+		if (req.user.id != event.organizer_id && req.user.role != "ADMIN") {
+			return res.status(403).json({ status: "error", message: "You are not authorized to publish this event"});
+		}
+		if (event.event_status != "approved") {
+			return res.status(400).json({
+				status: "error",
+				message: "Event must be in approved status to be published!",
+				data: event
+			});
+		}
+		const updatedEvent = await publishEventRecord(parsedId.data);
+		if (!updatedEvent) {
+			return res.status(409).json({
+				status: "error",
+				message: "Event status was modified concurrently and cannot be published"
+			});
+		}
+		res.status(200).json({
+			status: "success",
+			message: "Event published successfully",
+			data: updatedEvent
+		});
+	}
+	catch (err) {
+		console.error(err.message);
+		res.status(500).json({ status: "error", message: "Internal server error" });
+	}
+}
+
+async function unpublishEvent(req, res) {
+	try {
+		const parsedId = uuidSchema.safeParse(req.params.id);
+		if (!parsedId.success) {
+			return res.status(400).json({ status: "error", message: "Invalid event id"});
+		}
+		const event = await fetchEventById(parsedId.data);
+		if (!event) {
+			return res.status(404).json({status: "error", message: "Event not found"});
+		}
+		if (req.user.id != event.organizer_id && req.user.role != "ADMIN") {
+			return res.status(403).json({ status: "error", message: "You are not authorized to unpublish this event"});
+		}
+
+		if (event.event_status != "published") {
+			return res.status(400).json({
+				status: "error",
+				message: "Event must be in published status to be unpublished",
+				data: event
+			});
+		}
+		const updatedEvent = await unpublishEventRecord(parsedId.data);
+		if (!updatedEvent) {
+			return res.status(409).json({
+				status: "error",
+				message: "Event status was modified concurrently and cannot be unpublished"
+			});
+		}
+		res.status(200).json({
+			status: "success",
+			message: "Event unpublished successfully",
+			data: updatedEvent
+		});
+	}
+	catch (err) {
+		console.error(err.message);
+		res.status(500).json({ status: "error", message: "Internal server error" });
+	}
+}
+
+
+export {
+	getEvents,
+	getEvent,
+	createEvent,
+	updateEvent,
+	deleteEvent,
+	submitEvent,
+	publishEvent,
+	unpublishEvent,
+}

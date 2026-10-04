@@ -1,5 +1,11 @@
 import bcrypt from "bcrypt";
-import { findUserByEmail, createUser, updateRefreshToken, removeRefreshToken, getUserByRefreshToken } from "../services/authService.js";
+import {
+	findUserByEmail,
+	createUser,
+	updateRefreshToken,
+	removeRefreshToken,
+	getUserByRefreshToken
+} from "../services/authService.js";
 import { generateAccessToken, generateRefreshToken, verifyRefreshToken } from "../utils/jwt.js";
 import {registerSchema, loginSchema} from "../validations/authValidation.js";
 
@@ -17,7 +23,7 @@ async function registerUser(req, res) {
 		const saltRounds = 10;
 		const hashedPassword = await bcrypt.hash(password, saltRounds);
 		const displayName = email.split("@")[0];
-		const newUser = await createUser(email, hashedPassword, displayName);
+		const newUser = await createUser(email, hashedPassword, displayName, null);
 		res.status(201).json({ status: "success", data: newUser});
 	}
 	catch(err) {
@@ -37,6 +43,12 @@ async function loginUser(req, res) {
 		if (!user) {
 			return res.status(401).json({ status: "error", message: "Invalid email or password"});
 		}
+		if (!user.hashed_password) {
+			return res.status(401).json({ status: "error", message: "Account registered with Google. Please log in using Google." });
+		}
+		if (!user.is_active) {
+			return res.status(403).json({ status: "error", message: "Your account has been deactivated"});
+		}
 		if (await bcrypt.compare(password, user.hashed_password)) {
 			const accessToken = generateAccessToken(user.id, user.user_role);
 			const refreshToken = generateRefreshToken(user.id);
@@ -45,7 +57,7 @@ async function loginUser(req, res) {
 
 			res.cookie("refreshToken", refreshToken, {
 				httpOnly: true,
-				secure: false,
+				secure: process.env.NODE_ENV === "production",
 				sameSite: "lax",
 				path: "/api/auth",
 				maxAge: 7 * 24 * 60 * 60 * 1000
@@ -95,7 +107,10 @@ async function refreshToken(req, res) {
 		if (!user) {
 			return res.status(403).json({ status: "error", message: "Session expired or revoked" });
 		}
-		const accessToken = generateAccessToken(user.id, user.role);
+		if (!user.is_active) {
+			return res.status(403).json({ status: "error", message: "Your account has been deactivated"});
+		}
+		const accessToken = generateAccessToken(user.id, user.user_role);
 		res.status(200).json({ accessToken});
 	}
 	catch(err) {
@@ -104,4 +119,9 @@ async function refreshToken(req, res) {
 	}
 }
 
-export {registerUser, loginUser, logoutUser, refreshToken};
+export {
+	registerUser,
+	loginUser,
+	logoutUser,
+	refreshToken
+};

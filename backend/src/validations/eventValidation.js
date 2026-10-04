@@ -37,9 +37,6 @@ export const createEventSchema = z.object({
 	price: z.number()
 	.min(0, 'Price cannot be negative')
 	.default(0),
-
-	isPublished: z.boolean()
-	.default(false),
 	
 	categoryId: z.string()
 	.uuid('Invalid category ID format')
