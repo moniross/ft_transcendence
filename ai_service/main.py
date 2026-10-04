@@ -5,20 +5,25 @@ Endpoints:
   POST /api/ai/sync   — (WIP), i am planning to have it re-index the documentation knowledge base on demand.
 """
 
-# import time
-# from contextlib import asynccontextmanager
-# from typing import Optional
-# from pathlib import Path
+import time
+from contextlib import asynccontextmanager
+from typing import Optional
+from pathlib import Path
 
-# from dotenv import load_dotenv
-# from fastapi import FastAPI, HTTPException
+from dotenv import load_dotenv
+from fastapi import FastAPI, HTTPException
 
-# from rag_engine import RAGEngine
+from rag_engine import RAGEngine
+from Ingestion_Parser import EmbeddingEngine
+import numpy as np
 
-# load_dotenv()
+load_dotenv()
 
-# rag_engine: Optional[RAGEngine] = None
+rag_engine: Optional[RAGEngine] = None
 
+"""
+WIP
+"""
 # @asynccontextmanager
 # async def lifespan(app: FastAPI):
 #     """Initialize the RAG engine on startup and clean up on shutdown."""
@@ -32,22 +37,19 @@ Endpoints:
 #     yield
 #     print("[ai_service] Shutting down.")
 
-# app = FastAPI(
-#     title="AI Service — Event Management Platform",
-#     version="1.0.0",
-#     lifespan=lifespan,
-# )
+app = FastAPI(
+    title="AI Service — Event Management Platform",
+    version="1.0.0",
+    # lifespan=lifespan,
+)
 
-# @app.get("/health")
-# async def health():
-#     """Returns service health status."""
-#     return {
-#         "status": "ok",
-#         "engine_loaded": rag_engine is not None,
-#     }
-
-from Ingestion_Parser import EmbeddingEngine
-import numpy as np
+@app.get("/health")
+async def health():
+    """Returns service health status."""
+    return {
+        "status": "ok",
+        "engine_loaded": rag_engine is not None,
+    }
 
 # ── Simple test sentences for embedding validation ───────────────────────────
 
