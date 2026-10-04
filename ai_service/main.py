@@ -1,27 +1,51 @@
-import Ingestion_Parser as parser
+"""
+Endpoints:
+  GET  /health        — Checks service readiness.
+  POST /api/ai/chat   — (WIP), it will accept { message, history }, and return { answer, sources }.
+  POST /api/ai/sync   — (WIP), i am planning to have it re-index the documentation knowledge base on demand.
+"""
 
-def main():
-    documents = parser.load_documents()
-    print(f"Loaded {len(documents)} documents from '{parser.DATA_DIR}'")
+import time
+from contextlib import asynccontextmanager
+from typing import Optional
+from pathlib import Path
 
-    chunks = parser.chunk_documents(documents)
-    print(f"Produced {len(chunks)} chunks")
+from dotenv import load_dotenv
+from fastapi import FastAPI, HTTPException
 
-    embeddings = parser.embed_chunks(chunks)
+from rag_engine import RAGEngine
 
-    print(f"Generated {len(embeddings)} embeddings")
-    print(f"Embedding dimension: {embeddings.shape[1]}")
+load_dotenv()
 
-    if chunks:
-        print("\n--- Sample chunk ---")
-        print("Metadata:", chunks[0].metadata)
-        print("Content preview:", chunks[0].page_content[:300])
+rag_engine: Optional[RAGEngine] = None
 
-        print("\n--- Sample embedding ---")
-        print("First 10 values:", embeddings[0][:10])
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    """Initialize the RAG engine on startup and clean up on shutdown."""
+    global rag_engine
+    print("[ai_service] Initializing RAG engine …")
+    cache_path = Path(__file__).resolve().parent / "vector_cache.pkl"
+    force_reindex = not cache_path.exists()
+    start = time.time()
+    rag_engine = RAGEngine(force_reindex=force_reindex)
+    print(f"[ai_service] RAG engine ready in {time.time() - start:.2f}s")
+    yield
+    print("[ai_service] Shutting down.")
 
-    return chunks, embeddings
+app = FastAPI(
+    title="AI Service — Event Management Platform",
+    version="1.0.0",
+    lifespan=lifespan,
+)
 
+@app.get("/health")
+async def health():
+    """Returns service health status."""
+    return {
+        "status": "ok",
+        "engine_loaded": rag_engine is not None,
+    }
 
 if __name__ == "__main__":
-    main()
+    import uvicorn
+    uvicorn.run("main:app", host="0.0.0.0", port=8000, reload=True)
