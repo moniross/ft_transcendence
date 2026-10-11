@@ -16,6 +16,7 @@ from fastapi import FastAPI, HTTPException
 from rag_engine import RAGEngine
 from Ingestion_Parser import EmbeddingEngine
 import numpy as np
+from vector_store import VectorStore
 
 load_dotenv()
 
@@ -61,30 +62,44 @@ SAMPLE_TEXTS = [
     "Tell me about ticketing and check-in procedures.",
 ]
 
-def test_embeddings():
-    emb = EmbeddingEngine()
-    print(f"\n✅ EmbeddingEngine loaded: {emb.model_name}")
-    print(f"   Embedding dimension: {emb.embedding_dimension}\n")
+def test_vector_store():
+    """
+    A simple test for add_chunks and search functionality of the VectorStore.
+    """
+    print("[test_vector_store] Initializing embedding engine and vector store...")
+    embedding_engine = EmbeddingEngine()
+    vector_store = VectorStore()
 
-    query = "How do refunds work?"
-    query_vec = emb.embed_query(query)
+    print("[test_vector_store] Generating embeddings for sample texts...")
+    embeddings = embedding_engine.embed_texts(SAMPLE_TEXTS)
 
-    print(f"  Query:  \"{query}\"")
-    print(f"  First 5 values: {query_vec[:5]}")
-
-    batch_vecs = emb.embed_texts(SAMPLE_TEXTS)
-    print(f"  Texts:  {len(SAMPLE_TEXTS)} sentences")
-    print("-" * 10)
-    print("TEST 3: Cosine similarity between query and sample texts")
-    print("-" * 10)
-
+    # Create dummy chunks with metadata
+    chunks = []
     for i, text in enumerate(SAMPLE_TEXTS):
-        similarity = float(np.dot(query_vec, batch_vecs[i]))
-        bar = "█" * int(similarity * 40)
-        print(f"  [{i+1}] {similarity:.4f} {bar}")
-        print(f"      \"{text}\"\n")
+        chunk = type("Chunk", (), {})()  # Create a simple object
+        chunk.page_content = text
+        chunk.metadata = {
+            "chunk_id": f"chunk_{i}",
+            "title": f"Sample Chunk {i}",
+            "category": "test",
+            "source": f"sample_{i}.md",
+        }
+        chunks.append(chunk)
+
+    print("[test_vector_store] Adding chunks to vector store...")
+    vector_store.add_chunks(chunks, embeddings)
+
+    # Test search with a query similar to one of the sample texts
+    query_text = "How can I get a refund for my event?"
+    query_embedding = embedding_engine.embed_query(query_text)
+    results = vector_store.search(query_embedding, top_k=3)
+
+    print(f"[test_vector_store] Search results for query: '{query_text}'")
+    for result in results:
+        print(f"- {result['title']} (Score: {result['similarity_score']:.4f})")
 
 if __name__ == "__main__":
     # import uvicorn
     # uvicorn.run("main:app", host="0.0.0.0", port=8000, reload=True)
-    test_embeddings()
+    # test_embeddings()
+    test_vector_store()
