@@ -5,22 +5,18 @@ Endpoints:
   POST /api/ai/sync   — (WIP), i am planning to have it re-index the documentation knowledge base on demand.
 """
 
-import time
-from contextlib import asynccontextmanager
 from typing import Optional
 from pathlib import Path
-
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException
-
-from rag_engine import RAGEngine
+# from rag_engine import RAGEngine
 from Ingestion_Parser import EmbeddingEngine
 import numpy as np
 from vector_store import VectorStore
 
 load_dotenv()
 
-rag_engine: Optional[RAGEngine] = None
+# rag_engine: Optional[RAGEngine] = None
 
 """
 WIP
@@ -52,7 +48,7 @@ async def health():
         "engine_loaded": rag_engine is not None,
     }
 
-# ── Simple test sentences for embedding validation ───────────────────────────
+# ── Simple test sentences for vectore store (cache) ───────────────────────────
 
 SAMPLE_TEXTS = [
     "How do I cancel my event and get a refund?",
@@ -63,43 +59,35 @@ SAMPLE_TEXTS = [
 ]
 
 def test_vector_store():
-    """
-    A simple test for add_chunks and search functionality of the VectorStore.
-    """
-    print("[test_vector_store] Initializing embedding engine and vector store...")
-    embedding_engine = EmbeddingEngine()
-    vector_store = VectorStore()
+    from types import SimpleNamespace
 
-    print("[test_vector_store] Generating embeddings for sample texts...")
-    embeddings = embedding_engine.embed_texts(SAMPLE_TEXTS)
+    emb = EmbeddingEngine()
 
-    # Create dummy chunks with metadata
-    chunks = []
-    for i, text in enumerate(SAMPLE_TEXTS):
-        chunk = type("Chunk", (), {})()  # Create a simple object
-        chunk.page_content = text
-        chunk.metadata = {
-            "chunk_id": f"chunk_{i}",
-            "title": f"Sample Chunk {i}",
-            "category": "test",
-            "source": f"sample_{i}.md",
-        }
-        chunks.append(chunk)
+    embeddings = emb.embed_texts(SAMPLE_TEXTS)
 
-    print("[test_vector_store] Adding chunks to vector store...")
-    vector_store.add_chunks(chunks, embeddings)
+    docs = [
+        SimpleNamespace(
+            page_content=text,
+            metadata={"chunk_id": f"doc_{i}", "title": f"Doc {i}", "category": "test", "source": ""},
+        )
+        for i, text in enumerate(SAMPLE_TEXTS)
+    ]
 
-    # Test search with a query similar to one of the sample texts
-    query_text = "How can I get a refund for my event?"
-    query_embedding = embedding_engine.embed_query(query_text)
-    results = vector_store.search(query_embedding, top_k=3)
+    store = VectorStore(cache_file=Path(__file__).resolve().parent / "test_cache.pkl")
+    store.add_chunks(docs, embeddings)
+    store.save_cache()
+    print(f"added {len(store.chunks)} chunks, shape {store.embeddings.shape}")
+    print(f"Cache file exists: {store.cache_file.exists()}")
 
-    print(f"[test_vector_store] Search results for query: '{query_text}'")
-    for result in results:
-        print(f"- {result['title']} (Score: {result['similarity_score']:.4f})")
+    query = "How can I get my money back?"
+    results = store.search(emb.embed_query(query), top_k=3)
+    print(f"\nQuery: \"{query}\"\n")
+    for rank, r in enumerate(results, 1):
+        score = r["similarity_score"]
+        bar = "█" * int(score * 40)
+        print(f"  #{rank}  {score:.4f}  {bar}  \"{r['content']}\"")
 
 if __name__ == "__main__":
     # import uvicorn
     # uvicorn.run("main:app", host="0.0.0.0", port=8000, reload=True)
-    # test_embeddings()
     test_vector_store()
