@@ -30,7 +30,7 @@ restart:
 	docker compose -f $(COMPOSE_FILE) restart
 
 logs:
-	docker compose -f $(COMPOSE_FILE) logs -f
+	- docker compose -f $(COMPOSE_FILE) logs -f
 
 ps:
 	docker compose -f $(COMPOSE_FILE) ps
@@ -39,6 +39,7 @@ clean:
 	docker compose -f $(COMPOSE_FILE) down
 
 fclean:
+	read -p "⛔️ Do you want to Purge containers, volumes, images, and $(SSL_DIR)? [y/N] " ans && [ "$$ans" = "y" ] || exit 1
 	docker compose -f $(COMPOSE_FILE) down -v --rmi all --remove-orphans
 	rm -rf $(SSL_DIR)
 

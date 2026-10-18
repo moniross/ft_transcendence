@@ -1,0 +1,47 @@
+name: CI Check Code Quality
+
+on:
+    pull_request:
+        branches:
+            - dev
+    push:
+        branches:
+            - dev
+
+permissions:
+    contents: read
+
+jobs:
+    code_quality:
+        name: Code Quality
+        runs-on: ubuntu-latest
+        timeout-minutes: 10
+
+        steps:
+            - name: Checkout repository
+              uses: actions/checkout@v4
+              with:
+                  persist-credentials: false
+            - name: Setup Nodejs version 24
+              uses: actions/setup-node@v4
+              with:
+                  node-version: "24"
+                  cache: npm
+                  cache-dependency-path: |
+                      package-lock.json
+                      frontend/package-lock.json
+                      backend/package-lock.json
+
+            - name: Install root dependecies
+              run: npm ci
+            - name: Install frontend dependecies
+              run: npm ci --prefix frontend
+            - name: Install backend dependecies
+              run: npm ci --prefix backend
+
+            - name: Check Formatting
+              run: npm run format:check
+            - name: Check EsLint
+              run: npm run lint
+            - name: Check TypeScript
+              run: npm run typecheck

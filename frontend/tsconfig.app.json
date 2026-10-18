@@ -1,0 +1,15 @@
+{
+	"compilerOptions": {
+		"target": "ESNext",
+		"noEmit": true,
+		"lib": ["ESNext", "DOM"], // /// <reference lib="dom" />
+		"module": "ESNext",
+		"types": ["vite/client"], // Include Vite types, such as import.meta.env.
+		"strict": true,
+		"skipLibCheck": true,
+		"verbatimModuleSyntax": true, // Use 'import type' for type-only imports
+		"jsx": "react-jsx",
+		"paths": { "@/*": ["./src/*"] }
+	},
+	"include": ["src"]
+}

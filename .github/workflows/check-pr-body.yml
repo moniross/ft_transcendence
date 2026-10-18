@@ -1,0 +1,55 @@
+name: PR Body Validation
+
+on:
+    pull_request:
+        types: [opened, edited, synchronize, reopened]
+
+permissions:
+    pull-requests: read
+
+jobs:
+    check-pr-body:
+        name: Check PR Description
+        runs-on: ubuntu-latest
+        steps:
+            - name: Validate PR Body Content
+              uses: actions/github-script@v7
+              with:
+                  script: |
+                      const clean = (context.payload.pull_request?.body || "").replace(/<!--[\s\S]*?-->/g, "").trim();
+
+                      const descRegex = /(?:^|\r?\n)##\s*Description\s*(?=\r?\n|$)/i;
+                      const changesRegex = /(?:^|\r?\n)##\s*What\s+Changes\s*(?=\r?\n|$)/i;
+
+                      const descIdx = clean.search(descRegex);
+                      const changesIdx = clean.search(changesRegex);
+
+                      const lines = clean.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+                      const lastLine = lines.length ? lines[lines.length - 1] : "";
+                      const isClosingLastLine = /^(?:closes|fixes|resolves)\s*#\d+$/i.test(lastLine);
+
+                      const errors = [];
+                      if (descIdx === -1) errors.push("Missing required section: '## Description'");
+                      if (changesIdx === -1) errors.push("Missing required section: '## What Changes'");
+                      if (descIdx !== -1 && changesIdx !== -1 && descIdx > changesIdx) {
+                        errors.push("Invalid section order: '## Description' must come before '## What Changes'");
+                      }
+                      if (!isClosingLastLine) {
+                        errors.push("The last line must be the closing issue reference: 'Closes #<issue_number>'");
+                      }
+
+                      if (descIdx !== -1 && changesIdx !== -1 && descIdx < changesIdx) {
+                        const isClosingLike = /^(?:closes|fixes|resolves)/i.test(lastLine);
+                        const closesIdx = (isClosingLastLine || isClosingLike) ? clean.lastIndexOf(lastLine) : clean.length;
+                        const descText = clean.slice(descIdx, changesIdx).replace(descRegex, "");
+                        const changesText = clean.slice(changesIdx, closesIdx).replace(changesRegex, "");
+
+                        if (!/[a-zA-Z0-9]/.test(descText)) errors.push("'## Description' section must not be empty");
+                        if (!/[a-zA-Z0-9]/.test(changesText)) errors.push("'## What Changes' section must not be empty");
+                      }
+
+                      if (errors.length) {
+                        core.setFailed(`PR description does not match template:\n- ${errors.join("\n- ")}`);
+                      } else {
+                        core.info("PR description satisfies all required sections in correct order.");
+                      }

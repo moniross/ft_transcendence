@@ -1,0 +1,13 @@
+{
+	"compilerOptions": {
+		"target": "ESNext",
+		"noEmit": true,
+		"lib": ["ESNext"],
+		"module": "NodeNext",
+		"types": ["node"], // Include Node.js types such as process
+		"strict": true,
+		"skipLibCheck": true,
+		"verbatimModuleSyntax": true // Use import type for type-only imports.
+	},
+	"include": ["vite.config.ts"]
+}

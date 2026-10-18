@@ -40,9 +40,9 @@ The `Ingestion_Parser.py` module implements the **first two phases** of the RAG 
 
 Wraps `sentence-transformers/all-MiniLM-L6-v2` to produce **384-dimensional normalized dense vectors**.
 
-| Method | Input | Output | Description |
-|---|---|---|---|
-| `embed_query(query)` | Single string | `np.ndarray` shape `(384,)` | Embeds one search query |
+| Method               | Input           | Output                        | Description                 |
+| -------------------- | --------------- | ----------------------------- | --------------------------- |
+| `embed_query(query)` | Single string   | `np.ndarray` shape `(384,)`   | Embeds one search query     |
 | `embed_texts(texts)` | List of strings | `np.ndarray` shape `(N, 384)` | Batch-embeds multiple texts |
 
 Both methods return **L2-normalized** vectors, which means cosine similarity = dot product.
@@ -79,7 +79,7 @@ You should see three passing tests with output like:
 ```
   [1] 0.6842 ███████████████████████████   <- related (refund/cancel)
   [2] 0.3521 ██████████████               <- somewhat related
-  [3] 0.0412 █                            <- unrelated 
+  [3] 0.0412 █                            <- unrelated
   ...
 ```
 

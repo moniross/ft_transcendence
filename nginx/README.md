@@ -38,16 +38,16 @@ Nginx is the public entry point for the application.
 
 #### 3. Makefile Commands
 
-| Command | Action |
-| --- | --- |
-| `make` / `make all` | Generates development TLS certificates if needed and starts all services |
-| `make up` | Starts the Docker Compose services |
-| `make down` | Stops and removes the project containers |
-| `make restart` | Restarts the application |
-| `make logs` | Follows logs from all Docker Compose services |
-| `make clean` | Stops and cleans the project's temporary Docker resources |
-| `make fclean` | Removes the project environment, persistent database data, and local TLS certificates |
-| `make re` | Recreates the local environment from scratch |
+| Command             | Action                                                                                |
+| ------------------- | ------------------------------------------------------------------------------------- |
+| `make` / `make all` | Generates development TLS certificates if needed and starts all services              |
+| `make up`           | Starts the Docker Compose services                                                    |
+| `make down`         | Stops and removes the project containers                                              |
+| `make restart`      | Restarts the application                                                              |
+| `make logs`         | Follows logs from all Docker Compose services                                         |
+| `make clean`        | Stops and cleans the project's temporary Docker resources                             |
+| `make fclean`       | Removes the project environment, persistent database data, and local TLS certificates |
+| `make re`           | Recreates the local environment from scratch                                          |
 
 > **Warning:** `make fclean` removes persistent local database data.
 

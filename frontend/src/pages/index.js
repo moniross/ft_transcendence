@@ -1,9 +1,0 @@
-export { default as Home } from "./Home";
-export { default as Profile } from "./user/Profile";
-export { default as MyTickets } from "./user/MyTickets";
-export { default as BecomeOrganizer } from "./user/BecomeOrganizer";
-export { default as Dashboard } from "./organizer/Dashboard";
-export { default as AdminDashboard } from "./admin/AdminDashboard";
-export { default as EventDetails } from "./events/EventDetails";
-export { default as DesignSystemPreview } from "./internal-tools/DesignSystemPreview";
-export { default as NotFound } from "./errors/NotFound";

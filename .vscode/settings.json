@@ -1,0 +1,9 @@
+{
+	"editor.defaultFormatter": "esbenp.prettier-vscode",
+	"editor.formatOnSave": true,
+	"editor.codeActionsOnSave": {
+		"source.fixAll.eslint": "explicit" // Automatically applies ESLint on save a file.
+	},
+	"eslint.workingDirectories": ["."],
+	"files.eol": "\n"
+}
