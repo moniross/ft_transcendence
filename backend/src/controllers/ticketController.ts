@@ -1,0 +1,134 @@
+import { type Response, type Request } from "express";
+import { STATUS_CODES } from "http";
+import { uuidSchema } from "../validations/globalValidation.js";
+import {
+	fetchUserTickets,
+	fetchUserTicketById,
+	createTicketRecord,
+	fetchOrganizerTickets,
+	fetchOrganizerTicketById,
+	fetchAllTickets,
+	fetchTicketById,
+} from "../services/ticketService.js";
+import { ticketPurchaseForm } from "../validations/ticketValidation.js";
+import { AppError } from "../utils/errors.js";
+
+const getUserTickets = async (req: Request, res: Response) => {
+	try {
+		const userId = req.user!.id;
+		const tickets = await fetchUserTickets(userId);
+		res.status(200).json({ status: "success", message: STATUS_CODES[200], data: { tickets } });
+	} catch (err) {
+		console.error(`Error getting user tickets: ${err}`);
+		res.status(500).json({ status: "error", message: STATUS_CODES[500] });
+	}
+};
+
+const getUserTicketById = async (req: Request, res: Response) => {
+	try {
+		const userId = req.user!.id;
+		const parsed = uuidSchema.safeParse(req.params.id);
+
+		if (!parsed.success) {
+			return res.status(400).json({ status: "error", message: STATUS_CODES[400] });
+		}
+
+		const ticket = await fetchUserTicketById(parsed.data, userId);
+		if (!ticket) {
+			return res.status(404).json({ status: "error", message: STATUS_CODES[404] });
+		}
+		res.status(200).json({ status: "success", message: STATUS_CODES[200], data: { ticket } });
+	} catch (err) {
+		console.error(`Error getting user ticket by id: ${err}`);
+		res.status(500).json({ status: "error", message: STATUS_CODES[500] });
+	}
+};
+
+const createUserTicket = async (req: Request, res: Response) => {
+	try {
+		const userId = req.user!.id;
+		const parsed = ticketPurchaseForm.safeParse(req.body);
+		if (!parsed.success) {
+			return res.status(400).json({ status: "error", message: STATUS_CODES[400] });
+		}
+		const purchaseForm = parsed.data;
+
+		const ticket = await createTicketRecord(purchaseForm, userId);
+		res.status(201).json({ status: "success", message: STATUS_CODES[201], data: { ticket } });
+	} catch (err) {
+		if (err instanceof AppError) {
+			return res.status(err.statusCode).json({ status: "error", message: err.message });
+		}
+		console.error(`Error creating user ticket: ${err}`);
+		res.status(500).json({ status: "error", message: STATUS_CODES[500] });
+	}
+};
+
+const getOrgAllTickets = async (req: Request, res: Response) => {
+	try {
+		const userId = req.user!.id;
+		const tickets = await fetchOrganizerTickets(userId);
+		res.status(200).json({ status: "success", message: STATUS_CODES[200], data: { tickets } });
+	} catch (err) {
+		console.error(`Error getting organization tickets: ${err}`);
+		res.status(500).json({ status: "error", message: STATUS_CODES[500] });
+	}
+};
+
+const getOrgTicketById = async (req: Request, res: Response) => {
+	try {
+		const userId = req.user!.id;
+		const parsed = uuidSchema.safeParse(req.params.id);
+
+		if (!parsed.success) {
+			return res.status(400).json({ status: "error", message: STATUS_CODES[400] });
+		}
+
+		const ticket = await fetchOrganizerTicketById(parsed.data, userId);
+		if (!ticket) {
+			return res.status(404).json({ status: "error", message: STATUS_CODES[404] });
+		}
+		res.status(200).json({ status: "success", message: STATUS_CODES[200], data: { ticket } });
+	} catch (err) {
+		console.error(`Error getting organization ticket by id: ${err}`);
+		res.status(500).json({ status: "error", message: STATUS_CODES[500] });
+	}
+};
+
+const getAllTickets = async (req: Request, res: Response) => {
+	try {
+		const tickets = await fetchAllTickets();
+		res.status(200).json({ status: "success", message: STATUS_CODES[200], data: { tickets } });
+	} catch (err) {
+		console.error(`Error getting tickets: ${err}`);
+		res.status(500).json({ status: "error", message: STATUS_CODES[500] });
+	}
+};
+
+const getTicketById = async (req: Request, res: Response) => {
+	try {
+		const parsed = uuidSchema.safeParse(req.params.id);
+		if (!parsed.success) {
+			return res.status(400).json({ status: "error", message: STATUS_CODES[400] });
+		}
+
+		const ticket = await fetchTicketById(parsed.data);
+		if (!ticket) {
+			return res.status(404).json({ status: "error", message: STATUS_CODES[404] });
+		}
+		res.status(200).json({ status: "success", message: STATUS_CODES[200], data: { ticket } });
+	} catch (err) {
+		console.error(`Error getting ticket by id: ${err}`);
+		res.status(500).json({ status: "error", message: STATUS_CODES[500] });
+	}
+};
+
+export {
+	getUserTickets,
+	getUserTicketById,
+	createUserTicket,
+	getOrgAllTickets,
+	getOrgTicketById,
+	getAllTickets,
+	getTicketById,
+};

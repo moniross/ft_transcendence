@@ -70,6 +70,10 @@ model tickets {
   id            String        @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   user_id       String        @db.Uuid
   event_id      String        @db.Uuid
+  first_name    String        @db.VarChar(50)
+  last_name     String        @db.VarChar(50)
+  email         String        @db.VarChar(255)
+  phone_number  String?       @db.VarChar(50)
   ticket_code   String        @unique @db.VarChar(255)
   qr_code_url   String?       @db.VarChar(255)
   status        ticket_status @default(active)
