@@ -3,6 +3,7 @@ import type { ticketPurchaseForm } from "../types/ticket.types.js";
 import { randomUUID } from "node:crypto";
 import { STATUS_CODES } from "node:http";
 import { AppError } from "../utils/errors.js";
+import { ticket_status } from "@prisma/client";
 
 async function fetchUserTickets(userId: string) {
 	return prisma.tickets.findMany({
@@ -17,6 +18,18 @@ async function fetchUserTicketById(ticketId: string, userId: string) {
 		where: {
 			id: ticketId,
 			user_id: userId,
+		},
+	});
+}
+
+async function updateTicketById(ticketId: string, userId: string, new_status: ticket_status) {
+	return prisma.tickets.update({
+		where: {
+			id: ticketId,
+			user_id: userId,
+		},
+		data: {
+			status: new_status,
 		},
 	});
 }
@@ -101,4 +114,5 @@ export {
 	fetchOrganizerTicketById,
 	fetchAllTickets,
 	fetchTicketById,
+	updateTicketById,
 };
