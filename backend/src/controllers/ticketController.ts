@@ -7,11 +7,12 @@ import {
 	createTicketRecord,
 	fetchOrganizerTickets,
 	fetchOrganizerTicketById,
+	fetchOrganizerTicketByCode,
 	fetchAllTickets,
 	fetchTicketById,
 	updateTicketById,
 } from "../services/ticketService.js";
-import { ticketPurchaseForm } from "../validations/ticketValidation.js";
+import { ticketPurchaseForm, ticketCheckInFormSchema } from "../validations/ticketValidation.js";
 import { AppError } from "../utils/errors.js";
 import { ticket_status } from "@prisma/client";
 
@@ -76,17 +77,23 @@ const cancelUserTicket = async (req: Request, res: Response) => {
 		}
 
 		const ticket = await fetchUserTicketById(parsed.data, userId);
-		if (
-			!ticket ||
-			ticket.status === ticket_status.cancelled ||
-			ticket.status === ticket_status.used
-		) {
+		if (!ticket) {
 			return res.status(404).json({ status: "error", message: STATUS_CODES[404] });
 		}
+		if (ticket.status !== ticket_status.active) {
+			return res.status(409).json({ status: "error", message: STATUS_CODES[409] });
+		}
 
-		await updateTicketById(ticket.id, userId, ticket_status.cancelled);
-		res.status(200).json({ status: "success", message: STATUS_CODES[200], data: ticket });
+		const cancelledTicket = await updateTicketById(ticket.id, userId, ticket_status.cancelled);
+		res.status(200).json({
+			status: "success",
+			message: STATUS_CODES[200],
+			data: cancelledTicket,
+		});
 	} catch (err) {
+		if (err instanceof AppError) {
+			return res.status(err.statusCode).json({ status: "error", message: err.message });
+		}
 		console.error(`Error getting user ticket by id: ${err}`);
 		res.status(500).json({ status: "error", message: STATUS_CODES[500] });
 	}
@@ -124,28 +131,38 @@ const getOrgTicketById = async (req: Request, res: Response) => {
 };
 
 const checkinTicket = async (req: Request, res: Response) => {
+	const parsed = ticketCheckInFormSchema.safeParse(req.body);
+	if (!parsed.success) {
+		return res.status(400).json({
+			status: "error",
+			message: STATUS_CODES[400],
+		});
+	}
+
 	try {
 		const userId = req.user!.id;
-		const parsed = uuidSchema.safeParse(req.params.id);
-
-		if (!parsed.success) {
-			return res.status(400).json({ status: "error", message: STATUS_CODES[400] });
-		}
-
-		const ticket = await fetchUserTicketById(parsed.data, userId);
-		if (
-			!ticket ||
-			ticket.status === ticket_status.cancelled ||
-			ticket.status === ticket_status.used
-		) {
+		const ticket = await fetchOrganizerTicketByCode(parsed.data.ticketCode, userId);
+		if (!ticket) {
 			return res.status(404).json({ status: "error", message: STATUS_CODES[404] });
 		}
+		if (ticket.status !== ticket_status.active) {
+			return res.status(409).json({ status: "error", message: STATUS_CODES[409] });
+		}
 
-		await updateTicketById(ticket.id, userId, ticket_status.used);
-		res.status(200).json({ status: "success", message: STATUS_CODES[200], data: ticket });
+		const checkedInTicket = await updateTicketById(
+			ticket.id,
+			ticket.user_id,
+			ticket_status.used,
+		);
+		return res
+			.status(200)
+			.json({ status: "success", message: STATUS_CODES[200], data: checkedInTicket });
 	} catch (err) {
-		console.error(`Error getting user ticket by id: ${err}`);
-		res.status(500).json({ status: "error", message: STATUS_CODES[500] });
+		if (err instanceof AppError) {
+			return res.status(err.statusCode).json({ status: "error", message: err.message });
+		}
+		console.error(`Error checking in organizer ticket: ${err}`);
+		return res.status(500).json({ status: "error", message: STATUS_CODES[500] });
 	}
 };
 

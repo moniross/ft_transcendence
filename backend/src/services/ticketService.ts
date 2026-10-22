@@ -4,6 +4,7 @@ import { randomUUID } from "node:crypto";
 import { STATUS_CODES } from "node:http";
 import { AppError } from "../utils/errors.js";
 import { ticket_status } from "@prisma/client";
+import type { Prisma } from "@prisma/client";
 
 async function fetchUserTickets(userId: string) {
 	return prisma.tickets.findMany({
@@ -23,15 +24,57 @@ async function fetchUserTicketById(ticketId: string, userId: string) {
 }
 
 async function updateTicketById(ticketId: string, userId: string, new_status: ticket_status) {
-	return prisma.tickets.update({
-		where: {
-			id: ticketId,
-			user_id: userId,
-		},
-		data: {
-			status: new_status,
-		},
-	});
+	const updatedAt = new Date();
+	let cancelledAt: Date | undefined;
+	let checkedInAt: Date | undefined;
+	if (new_status === ticket_status.cancelled) {
+		cancelledAt = updatedAt;
+	}
+	if (new_status === ticket_status.used) {
+		checkedInAt = updatedAt;
+	}
+
+	async function updateTicket(db: Prisma.TransactionClient) {
+		const update = await db.tickets.updateMany({
+			where: {
+				id: ticketId,
+				user_id: userId,
+				status: ticket_status.active,
+			},
+			data: {
+				status: new_status,
+				cancelled_at: cancelledAt,
+				checked_in_at: checkedInAt,
+				updated_at: updatedAt,
+			},
+		});
+		if (update.count !== 1) {
+			throw new AppError(409, `${STATUS_CODES[409]}`);
+		}
+
+		const ticket = await db.tickets.findUniqueOrThrow({
+			where: {
+				id: ticketId,
+			},
+		});
+		if (new_status === ticket_status.cancelled) {
+			await db.events.update({
+				where: {
+					id: ticket.event_id,
+				},
+				data: {
+					remaining_tickets: { increment: 1 },
+				},
+			});
+		}
+
+		return ticket;
+	}
+
+	if (new_status === ticket_status.cancelled) {
+		return prisma.$transaction(updateTicket);
+	}
+	return updateTicket(prisma);
 }
 
 async function createTicketRecord(ticketData: ticketPurchaseForm, userId: string) {
@@ -94,6 +137,17 @@ async function fetchOrganizerTicketById(ticketId: string, organizerId: string) {
 	});
 }
 
+async function fetchOrganizerTicketByCode(ticketCode: string, organizerId: string) {
+	return prisma.tickets.findFirst({
+		where: {
+			ticket_code: ticketCode,
+			events: {
+				organizer_id: organizerId,
+			},
+		},
+	});
+}
+
 async function fetchAllTickets() {
 	return prisma.tickets.findMany();
 }
@@ -112,6 +166,7 @@ export {
 	createTicketRecord,
 	fetchOrganizerTickets,
 	fetchOrganizerTicketById,
+	fetchOrganizerTicketByCode,
 	fetchAllTickets,
 	fetchTicketById,
 	updateTicketById,

@@ -12,4 +12,14 @@ const ticketPurchaseForm = z.object({
 		.optional(),
 });
 
-export { ticketPurchaseForm };
+const ticketCheckInFormSchema = z.object({
+	ticketCode: z
+		.string()
+		.trim()
+		.regex(
+			/^tck_[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i,
+			"Invalid ticket code format",
+		),
+});
+
+export { ticketPurchaseForm, ticketCheckInFormSchema };
