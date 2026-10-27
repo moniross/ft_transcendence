@@ -83,6 +83,12 @@ const cancelUserTicket = async (req: Request, res: Response) => {
 		if (ticket.status !== ticket_status.active) {
 			return res.status(409).json({ status: "error", message: STATUS_CODES[409] });
 		}
+		if (
+			ticket.events.event_status !== "published" ||
+			new Date(ticket.events.event_date) <= new Date()
+		) {
+			return res.status(400).json({ status: "error", message: STATUS_CODES[400] });
+		}
 
 		const cancelledTicket = await updateTicketById(ticket.id, userId, ticket_status.cancelled);
 		res.status(200).json({
@@ -94,7 +100,7 @@ const cancelUserTicket = async (req: Request, res: Response) => {
 		if (err instanceof AppError) {
 			return res.status(err.statusCode).json({ status: "error", message: err.message });
 		}
-		console.error(`Error getting user ticket by id: ${err}`);
+		console.error(`Error cancelling user ticket: ${err}`);
 		res.status(500).json({ status: "error", message: STATUS_CODES[500] });
 	}
 };
@@ -147,6 +153,15 @@ const checkinTicket = async (req: Request, res: Response) => {
 		}
 		if (ticket.status !== ticket_status.active) {
 			return res.status(409).json({ status: "error", message: STATUS_CODES[409] });
+		}
+		const eventDate = new Date(ticket.events.event_date);
+		const startOfEventDay = new Date(
+			eventDate.getFullYear(),
+			eventDate.getMonth(),
+			eventDate.getDate(),
+		);
+		if (ticket.events.event_status !== "published" || new Date() < startOfEventDay) {
+			return res.status(400).json({ status: "error", message: STATUS_CODES[400] });
 		}
 
 		const checkedInTicket = await updateTicketById(

@@ -20,6 +20,9 @@ async function fetchUserTicketById(ticketId: string, userId: string) {
 			id: ticketId,
 			user_id: userId,
 		},
+		include: {
+			events: true,
+		},
 	});
 }
 
@@ -144,6 +147,9 @@ async function fetchOrganizerTicketByCode(ticketCode: string, organizerId: strin
 			events: {
 				organizer_id: organizerId,
 			},
+		},
+		include: {
+			events: true,
 		},
 	});
 }
