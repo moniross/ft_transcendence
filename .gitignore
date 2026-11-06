@@ -5,3 +5,7 @@ venv/
 dist/
 nginx/ssl/*
 .DS_Store
+.vscode
+
+.opencode/
+.gitignore
