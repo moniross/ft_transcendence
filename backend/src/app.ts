@@ -10,7 +10,6 @@ import eventRouter from "./routes/eventRouter.js";
 import adminRouter from "./routes/adminRoutes.js";
 import ticketRouter from "./routes/ticketRoute.js";
 import friendshipRouter from "./routes/friendshipRoutes.js";
-import { initSocket } from "./config/socket.js";
 
 const app: Application = express();
 
@@ -24,8 +23,6 @@ app.use(
 );
 app.use(express.json());
 app.use(cookieParser());
-
-initSocket(app);
 
 app.use("/api/health", healthRouter);
 app.use("/api/categories", categoryRouter);
