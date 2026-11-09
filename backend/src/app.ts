@@ -10,6 +10,7 @@ import eventRouter from "./routes/eventRouter.js";
 import adminRouter from "./routes/adminRoutes.js";
 import ticketRouter from "./routes/ticketRoute.js";
 import friendshipRouter from "./routes/friendshipRoutes.js";
+import notificationsRouter from "./routes/notificationsRoutes.js";
 
 const app: Application = express();
 
@@ -32,6 +33,7 @@ app.use("/api/events", eventRouter);
 app.use("/api/admin", adminRouter);
 app.use("/api/tickets", ticketRouter);
 app.use("/api/friends", friendshipRouter);
+app.use("/api/notifications", notificationsRouter);
 
 app.get("/", (req: Request, res: Response) => {
 	res.status(200).json({ status: "success", message: "hello world" });

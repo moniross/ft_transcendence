@@ -5,12 +5,22 @@ import {
 	getNotifications,
 	readNotifications,
 	readNotificationById,
-} from "../services/notificationsService.js";
+} from "../controllers/notificationsController.js";
 
 const router = Router();
 
-router.get("/", authenticateUser, authorizeRoles("ORGANIZER", "USER"), getNotifications);
-router.patch("/", authenticateUser, authorizeRoles("ORGANIZER", "USER"), readNotifications);
-router.patch("/:id", authenticateUser, authorizeRoles("ORGANIZER", "USER"), readNotificationById);
+router.get("/", authenticateUser, authorizeRoles("ADMIN", "ORGANIZER", "USER"), getNotifications);
+router.patch(
+	"/",
+	authenticateUser,
+	authorizeRoles("ADMIN", "ORGANIZER", "USER"),
+	readNotifications,
+);
+router.patch(
+	"/:id",
+	authenticateUser,
+	authorizeRoles("ADMIN", "ORGANIZER", "USER"),
+	readNotificationById,
+);
 
 export default router;
