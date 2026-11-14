@@ -5,7 +5,7 @@ import { STATUS_CODES } from "node:http";
 import { AppError } from "../utils/errors.js";
 import { calculateRemainingTickets } from "../utils/ticketInventory.js";
 import { ticket_status } from "@prisma/client";
-import type { Prisma } from "@prisma/client";
+import { createNotification } from "./notificationsService.js";
 
 async function fetchUserTickets(userId: string) {
 	return prisma.tickets.findMany({
@@ -29,16 +29,10 @@ async function fetchUserTicketById(ticketId: string, userId: string) {
 
 async function updateTicketById(ticketId: string, userId: string, new_status: ticket_status) {
 	const updatedAt = new Date();
-	let cancelledAt: Date | undefined;
-	let checkedInAt: Date | undefined;
-	if (new_status === ticket_status.cancelled) {
-		cancelledAt = updatedAt;
-	}
-	if (new_status === ticket_status.used) {
-		checkedInAt = updatedAt;
-	}
+	const cancelledAt = new_status === ticket_status.cancelled ? updatedAt : undefined;
+	const checkedInAt = new_status === ticket_status.used ? updatedAt : undefined;
 
-	async function updateTicket(db: Prisma.TransactionClient) {
+	const { ticket, organizerId } = await prisma.$transaction(async (db) => {
 		const update = await db.tickets.updateMany({
 			where: {
 				id: ticketId,
@@ -52,27 +46,36 @@ async function updateTicketById(ticketId: string, userId: string, new_status: ti
 				updated_at: updatedAt,
 			},
 		});
+
 		if (update.count !== 1) {
 			throw new AppError(409, `${STATUS_CODES[409]}`);
 		}
 
 		const ticket = await db.tickets.findUniqueOrThrow({
-			where: {
-				id: ticketId,
-			},
+			where: { id: ticketId },
 		});
+
+		let organizerId: string | null = null;
+
 		if (new_status === ticket_status.cancelled) {
-			const event = await db.events.findUnique({
+			const event = await db.events.findUniqueOrThrow({
 				where: { id: ticket.event_id },
-				select: { event_capacity: true },
+				select: {
+					event_capacity: true,
+					organizer_id: true,
+				},
 			});
-			if (event?.event_capacity !== null && event?.event_capacity !== undefined) {
+
+			organizerId = event.organizer_id;
+
+			if (event.event_capacity !== null) {
 				const soldTickets = await db.tickets.count({
 					where: {
 						event_id: ticket.event_id,
 						status: { not: ticket_status.cancelled },
 					},
 				});
+
 				await db.events.update({
 					where: { id: ticket.event_id },
 					data: {
@@ -85,17 +88,42 @@ async function updateTicketById(ticketId: string, userId: string, new_status: ti
 			}
 		}
 
-		return ticket;
-	}
+		return { ticket, organizerId };
+	});
 
 	if (new_status === ticket_status.cancelled) {
-		return prisma.$transaction(updateTicket);
+		await createNotification(
+			userId,
+			prisma,
+			"booking",
+			{ action: "ticket_cancelled", ticketId: ticket.id },
+			ticket.event_id,
+		);
+
+		if (organizerId) {
+			await createNotification(
+				organizerId,
+				prisma,
+				"booking",
+				{ action: "ticket_cancelled", ticketId: ticket.id },
+				ticket.event_id,
+			);
+		}
+	} else if (new_status === ticket_status.used) {
+		await createNotification(
+			userId,
+			prisma,
+			"booking",
+			{ action: "ticket_used", ticketId: ticket.id },
+			ticket.event_id,
+		);
 	}
-	return updateTicket(prisma);
+
+	return ticket;
 }
 
 async function createTicketRecord(ticketData: ticketPurchaseForm, userId: string) {
-	return prisma.$transaction(async (tx) => {
+	const { ticket, eventId, organizerId } = await prisma.$transaction(async (tx) => {
 		const event = await tx.events.findUnique({ where: { id: ticketData.eventId } });
 		if (!event) {
 			throw new AppError(404, `${STATUS_CODES[404]}`);
@@ -122,7 +150,7 @@ async function createTicketRecord(ticketData: ticketPurchaseForm, userId: string
 			}
 		}
 
-		return tx.tickets.create({
+		const ticket = await tx.tickets.create({
 			data: {
 				first_name: ticketData.firstName,
 				last_name: ticketData.lastName,
@@ -133,7 +161,30 @@ async function createTicketRecord(ticketData: ticketPurchaseForm, userId: string
 				ticket_code: `tck_${randomUUID()}`,
 			},
 		});
+
+		return { ticket, eventId: event.id, organizerId: event.organizer_id };
 	});
+	await createNotification(
+		userId,
+		prisma,
+		"booking",
+		{
+			action: "ticket_booked",
+			ticketId: ticket.id,
+		},
+		eventId,
+	);
+	await createNotification(
+		organizerId,
+		prisma,
+		"booking",
+		{
+			action: "ticket_booked",
+			ticketId: ticket.id,
+		},
+		eventId,
+	);
+	return ticket;
 }
 
 async function fetchOrganizerTickets(organizerId: string) {

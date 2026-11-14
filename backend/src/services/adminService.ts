@@ -9,6 +9,7 @@ import type {
 	DashboardData,
 	ranges,
 } from "../types/adminDashboard.types.js";
+import { createNotification } from "./notificationsService.js";
 
 export type AdminUserView = Omit<User, "hashed_password" | "refresh_token">;
 
@@ -242,6 +243,15 @@ async function adminApproveEventById(id: string): Promise<Event | null> {
 				rejection_reason: null,
 			},
 		});
+		await createNotification(
+			event.organizer_id,
+			prisma,
+			"announcement",
+			{
+				action: "event_approved",
+			},
+			event.id,
+		);
 		return { ...event, price: event.price.toString() };
 	} catch (err: unknown) {
 		if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2025") {
@@ -263,6 +273,16 @@ async function adminRejectEventById(id: string, reason: string): Promise<Event |
 				rejection_reason: reason,
 			},
 		});
+		await createNotification(
+			event.organizer_id,
+			prisma,
+			"announcement",
+			{
+				action: "event_rejected",
+				rejectionReason: reason,
+			},
+			event.id,
+		);
 		return { ...event, price: event.price.toString() };
 	} catch (err: unknown) {
 		if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2025") {

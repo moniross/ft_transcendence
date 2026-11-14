@@ -2,12 +2,33 @@ import { prisma } from "../config/prisma.js";
 import { AppError } from "../utils/errors.js";
 import { PrismaClientKnownRequestError } from "@prisma/client/runtime/client.js";
 import type { NotificationQuery } from "../types/notification.types.js";
-import type { Prisma } from "@prisma/client";
+import type { notification_type, Prisma } from "@prisma/client";
 
-// import type { NotificationPayload } from "../types/notification.types.js";
+import type { NotificationPayload } from "../types/notification.types.js";
+import { NotificationPayloadSchema } from "../validations/notificationValidation.js";
 
-// const createNotification = async (payload: NotificationPayload) => {
-// };
+const createNotification = async (
+	userId: string,
+	tx: Prisma.TransactionClient,
+	type: notification_type,
+	payload: NotificationPayload,
+	eventId: string,
+) => {
+	try {
+		const validatedPayload = NotificationPayloadSchema.parse(payload);
+		return await tx.notifications.create({
+			data: {
+				user_id: userId,
+				event_id: eventId,
+				type,
+				payload: validatedPayload,
+				created_at: new Date(),
+			},
+		});
+	} catch (err) {
+		console.error("Failed to create notification:", err);
+	}
+};
 
 const fetchUserNotifications = async (userId: string, query: NotificationQuery) => {
 	const where: Prisma.notificationsWhereInput = {
@@ -75,4 +96,9 @@ const readUserNotificationById = async (userId: string, notificationId: string) 
 	}
 };
 
-export { fetchUserNotifications, readUserNotifications, readUserNotificationById };
+export {
+	fetchUserNotifications,
+	readUserNotifications,
+	readUserNotificationById,
+	createNotification,
+};
