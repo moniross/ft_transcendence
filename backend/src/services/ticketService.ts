@@ -6,6 +6,7 @@ import { AppError } from "../utils/errors.js";
 import { calculateRemainingTickets } from "../utils/ticketInventory.js";
 import { ticket_status } from "@prisma/client";
 import { createNotification } from "./notificationsService.js";
+import { emitNotification } from "../config/socket.js";
 
 async function fetchUserTickets(userId: string) {
 	return prisma.tickets.findMany({
@@ -92,7 +93,7 @@ async function updateTicketById(ticketId: string, userId: string, new_status: ti
 	});
 
 	if (new_status === ticket_status.cancelled) {
-		await createNotification(
+		const notif = await createNotification(
 			userId,
 			prisma,
 			"booking",
@@ -100,23 +101,35 @@ async function updateTicketById(ticketId: string, userId: string, new_status: ti
 			ticket.event_id,
 		);
 
+		if (notif) {
+			emitNotification(userId, notif);
+		}
+
 		if (organizerId) {
-			await createNotification(
+			const organizerNotif = await createNotification(
 				organizerId,
 				prisma,
 				"booking",
 				{ action: "ticket_cancelled", ticketId: ticket.id },
 				ticket.event_id,
 			);
+
+			if (organizerNotif) {
+				emitNotification(organizerId, organizerNotif);
+			}
 		}
 	} else if (new_status === ticket_status.used) {
-		await createNotification(
+		const notif = await createNotification(
 			userId,
 			prisma,
 			"booking",
 			{ action: "ticket_used", ticketId: ticket.id },
 			ticket.event_id,
 		);
+
+		if (notif) {
+			emitNotification(userId, notif);
+		}
 	}
 
 	return ticket;
@@ -164,7 +177,7 @@ async function createTicketRecord(ticketData: ticketPurchaseForm, userId: string
 
 		return { ticket, eventId: event.id, organizerId: event.organizer_id };
 	});
-	await createNotification(
+	const attendeeNotif = await createNotification(
 		userId,
 		prisma,
 		"booking",
@@ -174,7 +187,11 @@ async function createTicketRecord(ticketData: ticketPurchaseForm, userId: string
 		},
 		eventId,
 	);
-	await createNotification(
+	if (attendeeNotif) {
+		emitNotification(userId, attendeeNotif);
+	}
+
+	const organizerNotif = await createNotification(
 		organizerId,
 		prisma,
 		"booking",
@@ -184,6 +201,9 @@ async function createTicketRecord(ticketData: ticketPurchaseForm, userId: string
 		},
 		eventId,
 	);
+	if (organizerNotif) {
+		emitNotification(organizerId, organizerNotif);
+	}
 	return ticket;
 }
 

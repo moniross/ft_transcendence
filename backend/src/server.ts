@@ -13,11 +13,12 @@ void connectRedis().catch((error: unknown) => {
 
 const server = createServer(app);
 
-initSocket(server);
+const io = initSocket(server);
 
 server.listen(PORT, () => {
 	console.log(`server is running in http://localhost:${PORT}`);
 	initEventCronJob();
 });
 
+export { io };
 export default app;

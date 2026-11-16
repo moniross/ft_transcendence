@@ -10,6 +10,7 @@ import type {
 	ranges,
 } from "../types/adminDashboard.types.js";
 import { createNotification } from "./notificationsService.js";
+import { emitNotification } from "../config/socket.js";
 
 export type AdminUserView = Omit<User, "hashed_password" | "refresh_token">;
 
@@ -243,7 +244,7 @@ async function adminApproveEventById(id: string): Promise<Event | null> {
 				rejection_reason: null,
 			},
 		});
-		await createNotification(
+		const notification = await createNotification(
 			event.organizer_id,
 			prisma,
 			"announcement",
@@ -252,6 +253,9 @@ async function adminApproveEventById(id: string): Promise<Event | null> {
 			},
 			event.id,
 		);
+		if (notification) {
+			emitNotification(event.organizer_id, notification);
+		}
 		return { ...event, price: event.price.toString() };
 	} catch (err: unknown) {
 		if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2025") {
@@ -273,7 +277,7 @@ async function adminRejectEventById(id: string, reason: string): Promise<Event |
 				rejection_reason: reason,
 			},
 		});
-		await createNotification(
+		const notification = await createNotification(
 			event.organizer_id,
 			prisma,
 			"announcement",
@@ -283,6 +287,9 @@ async function adminRejectEventById(id: string, reason: string): Promise<Event |
 			},
 			event.id,
 		);
+		if (notification) {
+			emitNotification(event.organizer_id, notification);
+		}
 		return { ...event, price: event.price.toString() };
 	} catch (err: unknown) {
 		if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2025") {
