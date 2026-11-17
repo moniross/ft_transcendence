@@ -105,5 +105,4 @@ async function authenticateSocketUser(
 	}
 }
 
-
 export { authenticateUser, optionalAuthenticateUser, authAccessToken, authenticateSocketUser };
