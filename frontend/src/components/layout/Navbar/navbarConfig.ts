@@ -33,8 +33,8 @@ const navigationLinks = (t: (key: string) => string): Record<UserRole, TabItem[]
 	return {
 		GUEST: [discover],
 		USER: [discover, myTickets],
-		ORGANIZER: [discover, myTickets, dashboard],
-		ADMIN: [discover, myTickets, adminDashboard, systemStatus],
+		ORGANIZER: [discover, dashboard],
+		ADMIN: [discover, adminDashboard, systemStatus],
 	};
 };
 

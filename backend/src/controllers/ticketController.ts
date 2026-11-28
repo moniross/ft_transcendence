@@ -2,6 +2,7 @@ import { type Response, type Request } from "express";
 import { STATUS_CODES } from "http";
 import { uuidSchema } from "../validations/globalValidation.js";
 import {
+	canCancelTicket,
 	fetchUserTickets,
 	fetchUserTicketById,
 	createTicketRecord,
@@ -108,10 +109,7 @@ const cancelUserTicket = async (req: Request, res: Response) => {
 		if (ticket.status !== ticket_status.active) {
 			return res.status(409).json({ status: "error", message: STATUS_CODES[409] });
 		}
-		if (
-			ticket.events.event_status !== "published" ||
-			new Date(ticket.events.start_date) <= new Date()
-		) {
+		if (!canCancelTicket(ticket.status, ticket.events)) {
 			return res.status(400).json({ status: "error", message: STATUS_CODES[400] });
 		}
 

@@ -9,14 +9,45 @@ import { createNotification } from "./notificationsService.js";
 import { emitNotification } from "../config/socket.js";
 import { toNotificationDTO } from "../utils/notificationUtils.js";
 
+function canCancelTicket(status: ticket_status, event: { event_status: string; start_date: Date }) {
+	return (
+		status === ticket_status.active &&
+		event.event_status === "published" &&
+		new Date(event.start_date) > new Date()
+	);
+}
+
 async function fetchUserTickets(userId: string, query: TicketQuery) {
 	const [tickets, meta] = await prisma.tickets
 		.paginate({
 			where: { user_id: userId },
 			orderBy: { created_at: "desc" },
+			include: {
+				events: {
+					select: {
+						id: true,
+						title: true,
+						event_location: true,
+						event_status: true,
+						start_date: true,
+					},
+				},
+			},
 		})
 		.withPages({ page: query.page, limit: query.limit, includePageCount: true });
-	return { tickets, pageCount: meta.pageCount, totalCount: meta.totalCount };
+	return {
+		tickets: tickets.map((ticket) => ({
+			...ticket,
+			canCancel: canCancelTicket(ticket.status, ticket.events),
+			events: {
+				id: ticket.events.id,
+				title: ticket.events.title,
+				event_location: ticket.events.event_location,
+			},
+		})),
+		pageCount: meta.pageCount,
+		totalCount: meta.totalCount,
+	};
 }
 
 async function fetchUserTicketById(ticketId: string, userId: string) {
@@ -261,6 +292,7 @@ async function fetchTicketById(ticketId: string) {
 }
 
 export {
+	canCancelTicket,
 	fetchUserTickets,
 	fetchUserTicketById,
 	createTicketRecord,

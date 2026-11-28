@@ -63,7 +63,7 @@ const App = () => {
 						<Route
 							path={ROUTES.MY_TICKETS}
 							element={
-								<ProtectedRoute>
+								<ProtectedRoute allowedRoles={["USER"]}>
 									<MyTickets />
 								</ProtectedRoute>
 							}
