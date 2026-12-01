@@ -17,3 +17,4 @@ export * from "./friends/useOutgoingRequests";
 export * from "./friends/useFriendActions";
 export * from "./friends/useDiscoverUsers";
 export * from "./tickets/useOrganizerTickets";
+export * from "./tickets/useMyTickets";

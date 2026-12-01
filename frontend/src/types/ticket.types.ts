@@ -16,3 +16,26 @@ export interface OrganizerTicket {
 	created_at: string;
 	updated_at: string;
 }
+
+export interface TicketEventSummary {
+	id: string;
+	title: string;
+	event_location: string | null;
+}
+
+export interface UserTicket extends OrganizerTicket {
+	events: TicketEventSummary;
+	canCancel: boolean;
+}
+
+export interface TicketPageMeta {
+	page: number;
+	limit: number;
+	totalPages: number;
+	totalItems: number;
+}
+
+export interface UserTicketsPage {
+	tickets: UserTicket[];
+	meta: TicketPageMeta;
+}
