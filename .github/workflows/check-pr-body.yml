@@ -26,7 +26,7 @@ jobs:
 
                       const lines = clean.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
                       const lastLine = lines.length ? lines[lines.length - 1] : "";
-                      const isClosingLastLine = /^(?:closes|fixes|resolves)\s*#\d+$/i.test(lastLine);
+                      const isClosingLastLine = /^(?:closes|fixes|resolves|related to)\s*#\d+$/i.test(lastLine);
 
                       const errors = [];
                       if (descIdx === -1) errors.push("Missing required section: '## Description'");
@@ -35,11 +35,11 @@ jobs:
                         errors.push("Invalid section order: '## Description' must come before '## What Changes'");
                       }
                       if (!isClosingLastLine) {
-                        errors.push("The last line must be the closing issue reference: 'Closes #<issue_number>'");
+                        errors.push("The last line must reference the issue: 'Closes #<issue_number>' or 'Related to #<issue_number>'");
                       }
 
                       if (descIdx !== -1 && changesIdx !== -1 && descIdx < changesIdx) {
-                        const isClosingLike = /^(?:closes|fixes|resolves)/i.test(lastLine);
+                        const isClosingLike = /^(?:closes|fixes|resolves|related to)/i.test(lastLine);
                         const closesIdx = (isClosingLastLine || isClosingLike) ? clean.lastIndexOf(lastLine) : clean.length;
                         const descText = clean.slice(descIdx, changesIdx).replace(descRegex, "");
                         const changesText = clean.slice(changesIdx, closesIdx).replace(changesRegex, "");
