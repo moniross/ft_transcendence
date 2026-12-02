@@ -1,58 +1,92 @@
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { Link } from "react-router-dom";
+import { LuMapPin } from "react-icons/lu";
 
-import { Alert, Chip } from "@/components/ui";
-
-// import { useState } from "react";
-// import { Button } from "@/components/ui";
-// import api from "@/services/api";
-// import axios from "axios";
+import { Chip, Pagination, ResultsState } from "@/components/ui";
+import { ROUTES } from "@/constants";
+import { useMyTickets } from "@/hooks";
 
 export const MyTickets = () => {
 	const { t } = useTranslation();
+	const [page, setPage] = useState(1);
+	const { tickets, loading, error, refetch, meta } = useMyTickets({ page });
 
-	// const [testRes, setTestRes] = useState<string | null>(null);
+	const statusLabels = {
+		active: t("MyTickets.statusActive"),
+		used: t("MyTickets.statusUsed"),
+		cancelled: t("MyTickets.statusCancelled"),
+	};
+	const statusColors = {
+		active: "success",
+		used: "default",
+		cancelled: "danger",
+	} as const;
 
-	// just for test axios interceptors
-	// const handleClick = async () => {
-	// 	try {
-	// 		const res = await Promise.all([
-	// 			api.get("/api/users/me"),
-	// 			api.get("/api/users/me"),
-	// 			api.get("/api/users/me"),
-	// 		]);
-	// 		setTestRes(`${res.map((r) => `${r.status} Success`).join(", ")}`);
-	// 		// const res = await api.get("/api/users/me");
-	// 		// setTestRes(`${res.status} Success`);
-	// 	} catch (err) {
-	// 		if (axios.isAxiosError(err)) {
-	// 			setTestRes(`${err.response?.status} ${err.response?.data?.message}`);
-	// 		}
-	// 	}
-	// };
-
-	// TODO: Fetch user's booked tickets from backend API
 	return (
-		<div>
-			<div className="flex flex-col items-center justify-center gap-6 px-4 py-24 text-center md:py-32">
+		<section className="mx-auto w-full max-w-3xl px-4 py-10 md:py-16">
+			<header className="mb-8 flex flex-col items-center gap-4 text-center">
 				<Chip>{t("MyTickets.badge")}</Chip>
-
 				<h1 className="font-display text-3xl font-bold tracking-tight text-default md:text-5xl lg:text-6xl">
 					{t("MyTickets.title")}
 				</h1>
-
 				<p className="max-w-md text-sm text-secondary md:text-md lg:text-lg">
 					{t("MyTickets.description")}
 				</p>
-				{/* just for test axios interceptors */}
-				{/* <Button onClick={handleClick}>Fetch me</Button>
-				{testRes && <div>{testRes}</div>} */}
-				<div className="max-w-md px-4">
-					<Alert variant="secondary" title={t("MyTickets.emptyTitle")}>
-						{t("MyTickets.emptyDescription")}
-					</Alert>
-				</div>
+			</header>
+
+			<ResultsState
+				loading={loading}
+				error={error ? { message: t("MyTickets.error") } : null}
+				isEmpty={tickets.length === 0}
+				emptyMessage={t("MyTickets.empty")}
+				layout="list"
+				onRetry={() => void refetch()}
+			>
+				<ul className="grid min-w-0 gap-3">
+					{tickets.map((ticket) => (
+						<li
+							key={ticket.id}
+							className="min-w-0 rounded-lg border-thin border-default bg-surface-raised p-4 shadow-raised md:grid md:grid-cols-[minmax(0,1fr)_auto] md:items-center md:gap-4"
+						>
+							<div className="min-w-0">
+								<h2
+									className="truncate font-semibold text-default"
+									title={ticket.events.title}
+								>
+									{ticket.events.title}
+								</h2>
+								<p className="mt-2 flex min-w-0 items-center gap-2 text-sm text-secondary">
+									<LuMapPin className="size-4 shrink-0" aria-hidden />
+									<span className="truncate">
+										{ticket.events.event_location ??
+											t("MyTickets.locationNotProvided")}
+									</span>
+								</p>
+								<Link
+									to={ROUTES.EVENT_DETAILS.replace(":id", ticket.event_id)}
+									aria-label={`${t("MyTickets.viewEvent")}: ${ticket.events.title}`}
+									className="mt-3 inline-block text-sm font-medium text-primary underline-offset-4 hover:underline"
+								>
+									{t("MyTickets.viewEvent")}
+								</Link>
+							</div>
+							<Chip
+								color={statusColors[ticket.status]}
+								variant="secondary"
+								className="mt-4 w-fit capitalize md:mt-0"
+							>
+								{statusLabels[ticket.status]}
+							</Chip>
+						</li>
+					))}
+				</ul>
+			</ResultsState>
+
+			<div className="mt-4 flex justify-center">
+				<Pagination page={page} totalPages={meta.totalPages} onPageChange={setPage} />
 			</div>
-		</div>
+		</section>
 	);
 };
 

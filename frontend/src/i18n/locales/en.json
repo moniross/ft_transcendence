@@ -221,9 +221,14 @@
 	"MyTickets": {
 		"badge": "My Tickets",
 		"description": "View your upcoming events and manage all the tickets you have purchased.",
-		"emptyDescription": "You haven't booked any tickets yet. Explore upcoming events on the home page to find sessions that interest you.",
-		"emptyTitle": "No tickets booked yet",
-		"title": "Your tickets, all in one place"
+		"empty": "No tickets booked yet — explore upcoming events to find your next one.",
+		"error": "We couldn't load your tickets. Please try again.",
+		"locationNotProvided": "Location not provided",
+		"statusActive": "Active",
+		"statusCancelled": "Cancelled",
+		"statusUsed": "Used",
+		"title": "Your tickets, all in one place",
+		"viewEvent": "View event details"
 	},
 	"Navbar": {
 		"adminDashboard": "Admin Dashboard",
