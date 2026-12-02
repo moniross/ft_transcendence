@@ -1,19 +1,63 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { isAxiosError } from "axios";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { LuMapPin } from "react-icons/lu";
 
 import { Button, Chip, Pagination, ResultsState } from "@/components/ui";
+import { CancelTicketModal } from "@/components/tickets/CancelTicketModal";
 import { TicketQrModal } from "@/components/tickets/TicketQrModal";
 import { ROUTES } from "@/constants";
-import { useMyTickets } from "@/hooks";
+import { useCancelTicket, useMyTickets } from "@/hooks";
 import type { UserTicket } from "@/types";
 
 export const MyTickets = () => {
 	const { t } = useTranslation();
 	const [page, setPage] = useState(1);
 	const [qrTicket, setQrTicket] = useState<UserTicket | null>(null);
+	const [cancelTicket, setCancelTicket] = useState<UserTicket | null>(null);
+	const [cancelErrorMessage, setCancelErrorMessage] = useState<string | null>(null);
+	const focusAfterCancelRef = useRef<string | null>(null);
+	const qrActionRefs = useRef<Record<string, HTMLButtonElement | null>>({});
 	const { tickets, loading, error, refetch, meta } = useMyTickets({ page });
+	const { mutate: cancelTicketMutation, isPending: isCancelling } = useCancelTicket();
+
+	useEffect(() => {
+		const ticketId = focusAfterCancelRef.current;
+
+		if (cancelTicket === null && ticketId) {
+			qrActionRefs.current[ticketId]?.focus();
+			focusAfterCancelRef.current = null;
+		}
+	}, [cancelTicket]);
+
+	const getCancelErrorMessage = (error: unknown) => {
+		const status = isAxiosError(error) ? error.response?.status : undefined;
+
+		if (status === 409) {
+			return t("MyTickets.cancelErrorUnavailable");
+		}
+		if (status === 400) {
+			return t("MyTickets.cancelErrorNotAllowed");
+		}
+		return t("MyTickets.cancelErrorGeneric");
+	};
+
+	const closeCancelDialog = () => {
+		setCancelTicket(null);
+		setCancelErrorMessage(null);
+	};
+
+	const confirmCancelTicket = (id: string) => {
+		setCancelErrorMessage(null);
+		cancelTicketMutation(id, {
+			onSuccess: () => {
+				focusAfterCancelRef.current = id;
+				setCancelTicket(null);
+			},
+			onError: (error) => setCancelErrorMessage(getCancelErrorMessage(error)),
+		});
+	};
 
 	const statusLabels = {
 		active: t("MyTickets.statusActive"),
@@ -86,10 +130,27 @@ export const MyTickets = () => {
 									size="sm"
 									variant="secondary"
 									aria-label={`${t("MyTickets.showQr")}: ${ticket.events.title}`}
+									ref={(element) => {
+										qrActionRefs.current[ticket.id] = element;
+									}}
 									onClick={() => setQrTicket(ticket)}
 								>
 									{t("MyTickets.showQr")}
 								</Button>
+								{ticket.canCancel && (
+									<Button
+										size="sm"
+										variant="danger-soft"
+										aria-label={`${t("MyTickets.cancelTicket")}: ${ticket.events.title}`}
+										isDisabled={isCancelling}
+										onClick={() => {
+											setCancelTicket(ticket);
+											setCancelErrorMessage(null);
+										}}
+									>
+										{t("MyTickets.cancelTicket")}
+									</Button>
+								)}
 							</div>
 						</li>
 					))}
@@ -100,6 +161,13 @@ export const MyTickets = () => {
 				<Pagination page={page} totalPages={meta.totalPages} onPageChange={setPage} />
 			</div>
 			<TicketQrModal ticket={qrTicket} onClose={() => setQrTicket(null)} />
+			<CancelTicketModal
+				ticket={cancelTicket}
+				isCancelling={isCancelling}
+				errorMessage={cancelErrorMessage}
+				onClose={closeCancelDialog}
+				onConfirm={confirmCancelTicket}
+			/>
 		</section>
 	);
 };
