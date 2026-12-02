@@ -3,13 +3,16 @@ import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { LuMapPin } from "react-icons/lu";
 
-import { Chip, Pagination, ResultsState } from "@/components/ui";
+import { Button, Chip, Pagination, ResultsState } from "@/components/ui";
+import { TicketQrModal } from "@/components/tickets/TicketQrModal";
 import { ROUTES } from "@/constants";
 import { useMyTickets } from "@/hooks";
+import type { UserTicket } from "@/types";
 
 export const MyTickets = () => {
 	const { t } = useTranslation();
 	const [page, setPage] = useState(1);
+	const [qrTicket, setQrTicket] = useState<UserTicket | null>(null);
 	const { tickets, loading, error, refetch, meta } = useMyTickets({ page });
 
 	const statusLabels = {
@@ -71,13 +74,23 @@ export const MyTickets = () => {
 									{t("MyTickets.viewEvent")}
 								</Link>
 							</div>
-							<Chip
-								color={statusColors[ticket.status]}
-								variant="secondary"
-								className="mt-4 w-fit capitalize md:mt-0"
-							>
-								{statusLabels[ticket.status]}
-							</Chip>
+							<div className="mt-4 flex flex-col items-start gap-2 md:mt-0 md:items-end">
+								<Chip
+									color={statusColors[ticket.status]}
+									variant="secondary"
+									className="capitalize"
+								>
+									{statusLabels[ticket.status]}
+								</Chip>
+								<Button
+									size="sm"
+									variant="secondary"
+									aria-label={`${t("MyTickets.showQr")}: ${ticket.events.title}`}
+									onClick={() => setQrTicket(ticket)}
+								>
+									{t("MyTickets.showQr")}
+								</Button>
+							</div>
 						</li>
 					))}
 				</ul>
@@ -86,6 +99,7 @@ export const MyTickets = () => {
 			<div className="mt-4 flex justify-center">
 				<Pagination page={page} totalPages={meta.totalPages} onPageChange={setPage} />
 			</div>
+			<TicketQrModal ticket={qrTicket} onClose={() => setQrTicket(null)} />
 		</section>
 	);
 };
