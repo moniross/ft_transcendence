@@ -19,3 +19,4 @@ export * from "./friends/useDiscoverUsers";
 export * from "./tickets/useOrganizerTickets";
 export * from "./tickets/useMyTickets";
 export * from "./tickets/useCancelTicket";
+export * from "./tickets/useCheckInTicket";

@@ -46,6 +46,23 @@
 		"successTitle": "Application submitted!",
 		"title": "Become an Organizer"
 	},
+	"CheckIn": {
+		"alreadyUsed": "This ticket has already been used or cancelled.",
+		"codeLabel": "Ticket code",
+		"codePlaceholder": "tck_...",
+		"description": "Enter the code from an attendee's ticket to mark it as used.",
+		"error": "We couldn't check in this ticket. Please try again.",
+		"errorTitle": "Check-in failed",
+		"forbidden": "You don't have permission to check in tickets.",
+		"invalidCode": "This doesn't look like a ticket code.",
+		"notFound": "No ticket matches this code for your events.",
+		"notOpen": "Check-in is not available for this event.",
+		"submit": "Check in",
+		"submitting": "Checking in...",
+		"successMessage": "{{name}} — {{email}}",
+		"successTitle": "Ticket checked in",
+		"title": "Check in a ticket"
+	},
 	"DiscoverModal": {
 		"accept": "Accept",
 		"addFriend": "Add Friend",

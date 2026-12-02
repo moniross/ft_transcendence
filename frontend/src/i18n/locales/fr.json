@@ -46,6 +46,23 @@
 		"successTitle": "Candidature envoyée !",
 		"title": "Devenir organisateur"
 	},
+	"CheckIn": {
+		"alreadyUsed": "Ce billet a déjà été utilisé ou annulé.",
+		"codeLabel": "Code du billet",
+		"codePlaceholder": "tck_...",
+		"description": "Saisissez le code du billet d'un participant pour le marquer comme utilisé.",
+		"error": "Impossible de valider ce billet. Veuillez réessayer.",
+		"errorTitle": "Échec de la validation",
+		"forbidden": "Vous n'avez pas l'autorisation de valider des billets.",
+		"invalidCode": "Ceci ne ressemble pas à un code de billet.",
+		"notFound": "Aucun billet ne correspond à ce code pour vos événements.",
+		"notOpen": "La validation n'est pas disponible pour cet événement.",
+		"submit": "Valider",
+		"submitting": "Validation...",
+		"successMessage": "{{name}} — {{email}}",
+		"successTitle": "Billet validé",
+		"title": "Valider un billet"
+	},
 	"DiscoverModal": {
 		"accept": "Accepter",
 		"addFriend": "Ajouter un ami",
