@@ -236,6 +236,7 @@
 		"tabSuspended": "Suspendu"
 	},
 	"MyTickets": {
+		"actions": "Actions du billet",
 		"badge": "Mes billets",
 		"cancelDialogCancelling": "Annulation...",
 		"cancelDialogConfirm": "Annuler le billet",

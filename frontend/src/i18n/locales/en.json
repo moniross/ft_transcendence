@@ -236,6 +236,7 @@
 		"tabSuspended": "Suspended"
 	},
 	"MyTickets": {
+		"actions": "Ticket actions",
 		"badge": "My Tickets",
 		"cancelDialogCancelling": "Cancelling...",
 		"cancelDialogConfirm": "Cancel ticket",

@@ -240,6 +240,7 @@
 		"tabSuspended": "معلقة"
 	},
 	"MyTickets": {
+		"actions": "إجراءات التذكرة",
 		"badge": "تذاكري",
 		"cancelDialogCancelling": "جارٍ الإلغاء...",
 		"cancelDialogConfirm": "إلغاء التذكرة",

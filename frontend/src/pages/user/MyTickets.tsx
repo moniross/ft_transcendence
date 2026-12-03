@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from "react";
+import { Dropdown } from "@heroui/react";
 import { isAxiosError } from "axios";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
-import { LuMapPin } from "react-icons/lu";
+import { LuEllipsisVertical, LuMapPin } from "react-icons/lu";
 
 import { Button, Chip, Pagination, ResultsState } from "@/components/ui";
 import { CancelTicketModal } from "@/components/tickets/CancelTicketModal";
@@ -18,18 +19,19 @@ export const MyTickets = () => {
 	const [cancelTicket, setCancelTicket] = useState<UserTicket | null>(null);
 	const [cancelErrorMessage, setCancelErrorMessage] = useState<string | null>(null);
 	const focusAfterCancelRef = useRef<string | null>(null);
-	const qrActionRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+	const actionTriggerRefs = useRef<Record<string, HTMLButtonElement | null>>({});
 	const { tickets, loading, error, refetch, meta } = useMyTickets({ page });
 	const { mutate: cancelTicketMutation, isPending: isCancelling } = useCancelTicket();
 
 	useEffect(() => {
 		const ticketId = focusAfterCancelRef.current;
+		const trigger = ticketId ? actionTriggerRefs.current[ticketId] : null;
 
-		if (cancelTicket === null && ticketId) {
-			qrActionRefs.current[ticketId]?.focus();
+		if (cancelTicket === null && trigger && !trigger.disabled) {
+			trigger.focus();
 			focusAfterCancelRef.current = null;
 		}
-	}, [cancelTicket]);
+	}, [cancelTicket, isCancelling]);
 
 	const getCancelErrorMessage = (error: unknown) => {
 		const status = isAxiosError(error) ? error.response?.status : undefined;
@@ -118,7 +120,7 @@ export const MyTickets = () => {
 									{t("MyTickets.viewEvent")}
 								</Link>
 							</div>
-							<div className="mt-4 flex flex-col items-start gap-2 md:mt-0 md:items-end">
+							<div className="mt-4 flex items-center justify-between gap-2 md:mt-0 md:justify-end">
 								<Chip
 									color={statusColors[ticket.status]}
 									variant="secondary"
@@ -126,31 +128,49 @@ export const MyTickets = () => {
 								>
 									{statusLabels[ticket.status]}
 								</Chip>
-								<Button
-									size="sm"
-									variant="secondary"
-									aria-label={`${t("MyTickets.showQr")}: ${ticket.events.title}`}
-									ref={(element) => {
-										qrActionRefs.current[ticket.id] = element;
-									}}
-									onClick={() => setQrTicket(ticket)}
-								>
-									{t("MyTickets.showQr")}
-								</Button>
-								{ticket.canCancel && (
+								<Dropdown>
 									<Button
+										variant="secondary"
 										size="sm"
-										variant="danger-soft"
-										aria-label={`${t("MyTickets.cancelTicket")}: ${ticket.events.title}`}
+										isIconOnly
+										aria-label={`${t("MyTickets.actions")}: ${ticket.events.title}`}
 										isDisabled={isCancelling}
-										onClick={() => {
-											setCancelTicket(ticket);
-											setCancelErrorMessage(null);
+										ref={(element) => {
+											actionTriggerRefs.current[ticket.id] = element;
 										}}
 									>
-										{t("MyTickets.cancelTicket")}
+										<LuEllipsisVertical className="size-4" aria-hidden />
 									</Button>
-								)}
+									<Dropdown.Popover className="min-w-44 rounded-xl border-thin border-default bg-surface-overlay p-1 shadow-raised">
+										<Dropdown.Menu
+											aria-label={t("MyTickets.actions")}
+											className="flex flex-col gap-0.5"
+											onAction={(key) => {
+												if (key === "qr") {
+													setQrTicket(ticket);
+												} else if (key === "cancel") {
+													setCancelTicket(ticket);
+													setCancelErrorMessage(null);
+												}
+											}}
+										>
+											<Dropdown.Item
+												id="qr"
+												className="cursor-pointer rounded-lg px-3 py-2 text-sm text-default hover:bg-surface-hovered focus:bg-surface-hovered transition-colors"
+											>
+												{t("MyTickets.showQr")}
+											</Dropdown.Item>
+											{ticket.canCancel && (
+												<Dropdown.Item
+													id="cancel"
+													className="cursor-pointer rounded-lg px-3 py-2 text-sm text-danger hover:bg-surface-hovered focus:bg-surface-hovered transition-colors"
+												>
+													{t("MyTickets.cancelTicket")}
+												</Dropdown.Item>
+											)}
+										</Dropdown.Menu>
+									</Dropdown.Popover>
+								</Dropdown>
 							</div>
 						</li>
 					))}
