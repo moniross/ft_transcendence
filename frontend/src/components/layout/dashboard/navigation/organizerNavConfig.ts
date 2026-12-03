@@ -21,7 +21,7 @@ export const getOrganizerLinks = (t: (key: string) => string): NavItem[] => [
 	},
 	{
 		to: ROUTES.DASHBOARD_MY_TICKETS,
-		label: t("Sidebar.myTickets"),
+		label: t("Sidebar.checkIn"),
 		icon: createElement(LuTicket, { className: "size-4" }),
 	},
 ];

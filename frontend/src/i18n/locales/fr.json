@@ -383,12 +383,12 @@
 	"Sidebar": {
 		"adminMenu": "Menu administrateur",
 		"backToEventra": "Retour à Eventra",
+		"checkIn": "Validation des billets",
 		"collapse": "Réduire la barre",
 		"createEvent": "Créer un événement",
 		"expand": "Agrandir la barre",
 		"guest": "Invité",
 		"myEvents": "Mes événements",
-		"myTickets": "Mes billets",
 		"organizerMenu": "Menu organisateur",
 		"overview": "Aperçu",
 		"systemStatus": "État du système",

@@ -383,12 +383,12 @@
 	"Sidebar": {
 		"adminMenu": "Admin menu",
 		"backToEventra": "Back to Eventra",
+		"checkIn": "Check-in",
 		"collapse": "Collapse Sidebar",
 		"createEvent": "Create Event",
 		"expand": "Expand Sidebar",
 		"guest": "Guest",
 		"myEvents": "My Events",
-		"myTickets": "My Tickets",
 		"organizerMenu": "Organizer menu",
 		"overview": "Overview",
 		"systemStatus": "System Status",

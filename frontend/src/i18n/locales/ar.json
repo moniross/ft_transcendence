@@ -387,12 +387,12 @@
 	"Sidebar": {
 		"adminMenu": "قائمة الإدارة",
 		"backToEventra": "العودة إلى إيفنترا",
+		"checkIn": "التحقق من التذاكر",
 		"collapse": "طي الشريط الجانبي",
 		"createEvent": "إنشاء فعالية",
 		"expand": "توسيع الشريط الجانبي",
 		"guest": "ضيف",
 		"myEvents": "فعالياتي",
-		"myTickets": "تذاكري",
 		"organizerMenu": "قائمة المنظم",
 		"overview": "نظرة عامة",
 		"systemStatus": "حالة النظام",
