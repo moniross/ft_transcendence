@@ -57,6 +57,8 @@
 		"invalidCode": "Ceci ne ressemble pas à un code de billet.",
 		"notFound": "Aucun billet ne correspond à ce code pour vos événements.",
 		"notOpen": "La validation n'est pas disponible pour cet événement.",
+		"pageSubtitle": "Contrôlez les codes des participants à l'entrée.",
+		"pageTitle": "Valider les billets",
 		"submit": "Valider",
 		"submitting": "Validation...",
 		"successMessage": "{{name}} — {{email}}",

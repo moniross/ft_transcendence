@@ -57,6 +57,8 @@
 		"invalidCode": "This doesn't look like a ticket code.",
 		"notFound": "No ticket matches this code for your events.",
 		"notOpen": "Check-in is not available for this event.",
+		"pageSubtitle": "Validate attendee codes at the door.",
+		"pageTitle": "Check in tickets",
 		"submit": "Check in",
 		"submitting": "Checking in...",
 		"successMessage": "{{name}} — {{email}}",
