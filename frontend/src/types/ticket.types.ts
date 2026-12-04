@@ -8,6 +8,7 @@ export interface OrganizerTicket {
 	last_name: string;
 	email: string;
 	phone_number: string | null;
+	amount_paid: string | null;
 	ticket_code: string;
 	qr_code_url: string | null;
 	status: TicketStatus;

@@ -58,6 +58,11 @@ export const CancelTicketModal = ({
 									title: ticket?.events.title,
 								})}
 							</p>
+							{Number(ticket?.amount_paid ?? 0) > 0 && (
+								<p className="mt-2 text-sm text-secondary leading-relaxed">
+									{t("MyTickets.cancelDialogNonRefundable")}
+								</p>
+							)}
 							{errorMessage && (
 								<p role="alert" className="mt-3 text-sm text-danger">
 									{errorMessage}
