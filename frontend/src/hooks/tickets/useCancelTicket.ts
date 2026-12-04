@@ -1,3 +1,4 @@
+import axios from "axios";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import { cancelMyTicket } from "@/services/ticketService";
@@ -23,6 +24,14 @@ export const useCancelTicket = () => {
 					),
 				};
 			});
+		},
+		onError: (error) => {
+			if (
+				axios.isAxiosError(error) &&
+				(error.response?.status === 400 || error.response?.status === 409)
+			) {
+				queryClient.invalidateQueries({ queryKey: ["my-tickets"] });
+			}
 		},
 	});
 };

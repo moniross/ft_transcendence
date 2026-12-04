@@ -65,9 +65,11 @@ export const TicketCheckIn = ({ className, showHeading = true }: TicketCheckInPr
 				try {
 					ticketCode = new URL(trimmedValue).searchParams.get("code") ?? "";
 				} catch {
+					setScannerError(null);
 					return false;
 				}
 				if (!ticketCode) {
+					setScannerError(null);
 					return false;
 				}
 			}
@@ -155,12 +157,15 @@ export const TicketCheckIn = ({ className, showHeading = true }: TicketCheckInPr
 							autoComplete="off"
 							placeholder={t("CheckIn.codePlaceholder")}
 							value={code}
-							onChange={(event) => setCode(event.target.value)}
+							onChange={(event) => {
+								setFieldError(null);
+								setCode(event.target.value);
+							}}
 							className="h-11 w-full text-md border border-default"
 							spellCheck={false}
 							autoCapitalize="off"
 							autoCorrect="off"
-							maxLength={40}
+							maxLength={48}
 							dir="ltr"
 						/>
 						<FieldError>{fieldError}</FieldError>
