@@ -65,11 +65,12 @@
 		"permissionDenied": "L'accès à la caméra a été refusé. Autorisez l'accès puis réessayez.",
 		"retry": "Réessayer",
 		"scanQr": "Scanner le QR",
-		"scannerHint": "La caméra lit le QR code du billet.",
+		"scannerHint": "Pointez la caméra vers le QR code du participant.",
 		"scannerTitle": "Scanner le QR du billet",
 		"submit": "Valider",
 		"submitting": "Validation...",
 		"successMessage": "{{name}} — {{email}}",
+		"successEvent": "{{event}}",
 		"successTitle": "Billet validé",
 		"title": "Valider un billet"
 	},

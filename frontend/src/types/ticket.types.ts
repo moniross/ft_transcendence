@@ -16,6 +16,7 @@ export interface OrganizerTicket {
 	cancelled_at: string | null;
 	created_at: string;
 	updated_at: string;
+	events?: { title: string };
 }
 
 export interface TicketEventSummary {

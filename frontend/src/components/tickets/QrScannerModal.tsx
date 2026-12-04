@@ -9,12 +9,20 @@ import { Button } from "@/components/ui";
 interface QrScannerModalProps {
 	isOpen: boolean;
 	onClose: () => void;
+	onRetry?: () => void;
 	onDecode: (value: string) => boolean;
+	error?: string | null;
 }
 
 type ScannerError = "permissionDenied" | "noCamera" | "cameraUnavailable";
 
-export const QrScannerModal = ({ isOpen, onClose, onDecode }: QrScannerModalProps) => {
+export const QrScannerModal = ({
+	isOpen,
+	onClose,
+	onRetry,
+	onDecode,
+	error: externalError,
+}: QrScannerModalProps) => {
 	const { t } = useTranslation();
 	const videoRef = useRef<HTMLVideoElement>(null);
 	const controlsRef = useRef<{ stop: () => void } | null>(null);
@@ -136,7 +144,7 @@ export const QrScannerModal = ({ isOpen, onClose, onDecode }: QrScannerModalProp
 		};
 	}, [isOpen, onDecode, retryToken, stopCamera]);
 
-	const errorMessage = error ? t(`CheckIn.${error}`) : null;
+	const errorMessage = error ? t(`CheckIn.${error}`) : externalError;
 
 	return (
 		<Modal
@@ -182,6 +190,7 @@ export const QrScannerModal = ({ isOpen, onClose, onDecode }: QrScannerModalProp
 									variant="secondary"
 									onClick={() => {
 										setError(null);
+										onRetry?.();
 										setRetryToken((token) => token + 1);
 									}}
 								>

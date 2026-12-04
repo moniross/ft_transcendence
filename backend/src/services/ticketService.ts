@@ -92,6 +92,7 @@ async function updateTicketById(ticketId: string, userId: string, new_status: ti
 		const ticket = await db.tickets.findUniqueOrThrow({
 			where: { id: ticketId },
 			omit: { stripe_session_id: true },
+			include: { events: { select: { title: true } } },
 		});
 
 		let organizerId: string | null = null;

@@ -65,11 +65,12 @@
 		"permissionDenied": "تم رفض إذن الكاميرا. اسمح بالوصول إلى الكاميرا ثم أعد المحاولة.",
 		"retry": "إعادة المحاولة",
 		"scanQr": "مسح QR",
-		"scannerHint": "تقرأ الكاميرا رمز QR الخاص بالتذكرة.",
+		"scannerHint": "وجّه الكاميرا نحو رمز QR الخاص بالحاضر.",
 		"scannerTitle": "مسح رمز QR للتذكرة",
 		"submit": "تحقق",
 		"submitting": "جارٍ التحقق...",
 		"successMessage": "{{name}} — {{email}}",
+		"successEvent": "{{event}}",
 		"successTitle": "تم التحقق من التذكرة",
 		"title": "التحقق من تذكرة"
 	},

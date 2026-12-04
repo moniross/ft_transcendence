@@ -21,11 +21,19 @@ export const TicketCheckIn = ({ className, showHeading = true }: TicketCheckInPr
 	const [searchParams, setSearchParams] = useSearchParams();
 	const [code, setCode] = useState("");
 	const [fieldError, setFieldError] = useState<string | null>(null);
+	const [scannerError, setScannerError] = useState<string | null>(null);
 	const [result, setResult] = useState<OrganizerTicket | null>(null);
 	const [error, setError] = useState<string | null>(null);
 	const [scannerOpen, setScannerOpen] = useState(false);
 	const inputRef = useRef<HTMLInputElement>(null);
 	const mutation = useCheckInTicket();
+	useEffect(() => {
+		if (!result) {
+			return;
+		}
+		const timeout = window.setTimeout(() => setResult(null), 8000);
+		return () => window.clearTimeout(timeout);
+	}, [result]);
 	useEffect(() => {
 		const queryCode = searchParams.get("code");
 		if (queryCode === null) {
@@ -66,13 +74,14 @@ export const TicketCheckIn = ({ className, showHeading = true }: TicketCheckInPr
 			const validation = getCheckInSchema(t).safeParse({ ticketCode });
 			if (!validation.success) {
 				if (/^tck_/i.test(ticketCode)) {
-					setFieldError(validation.error.issues[0]?.message ?? t("CheckIn.invalidCode"));
+					setScannerError(t("CheckIn.invalidCode"));
 				}
 				return false;
 			}
 
 			setCode(validation.data.ticketCode);
 			setFieldError(null);
+			setScannerError(null);
 			setScannerOpen(false);
 			requestAnimationFrame(() => inputRef.current?.focus());
 			return true;
@@ -166,7 +175,10 @@ export const TicketCheckIn = ({ className, showHeading = true }: TicketCheckInPr
 						<Button
 							type="button"
 							variant="secondary"
-							onClick={() => setScannerOpen(true)}
+							onClick={() => {
+								setScannerError(null);
+								setScannerOpen(true);
+							}}
 						>
 							<LuScanLine aria-hidden="true" />
 							{t("CheckIn.scanQr")}
@@ -177,10 +189,17 @@ export const TicketCheckIn = ({ className, showHeading = true }: TicketCheckInPr
 				{result && (
 					<div role="status" className="mt-4">
 						<Alert variant="success" title={t("CheckIn.successTitle")}>
-							{t("CheckIn.successMessage", {
-								name: `${result.first_name} ${result.last_name}`,
-								email: result.email,
-							})}
+							<div>
+								{t("CheckIn.successMessage", {
+									name: `${result.first_name} ${result.last_name}`,
+									email: result.email,
+								})}
+							</div>
+							{result.events?.title && (
+								<div className="mt-1 text-sm text-secondary">
+									{t("CheckIn.successEvent", { event: result.events.title })}
+								</div>
+							)}
 						</Alert>
 					</div>
 				)}
@@ -196,7 +215,9 @@ export const TicketCheckIn = ({ className, showHeading = true }: TicketCheckInPr
 				<QrScannerModal
 					isOpen={scannerOpen}
 					onClose={() => setScannerOpen(false)}
+					onRetry={() => setScannerError(null)}
 					onDecode={handleDecode}
+					error={scannerError}
 				/>
 			)}
 		</section>

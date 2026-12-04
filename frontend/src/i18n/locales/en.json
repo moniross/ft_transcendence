@@ -65,11 +65,12 @@
 		"permissionDenied": "Camera permission was denied. Allow camera access and try again.",
 		"retry": "Retry",
 		"scanQr": "Scan QR",
-		"scannerHint": "The camera reads the ticket QR code.",
+		"scannerHint": "Point the camera at the attendee's QR code.",
 		"scannerTitle": "Scan ticket QR code",
 		"submit": "Check in",
 		"submitting": "Checking in...",
 		"successMessage": "{{name}} — {{email}}",
+		"successEvent": "{{event}}",
 		"successTitle": "Ticket checked in",
 		"title": "Check in a ticket"
 	},
