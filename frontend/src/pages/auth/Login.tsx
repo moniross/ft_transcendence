@@ -82,7 +82,8 @@ export const Login = () => {
 			setApiToken(accessToken);
 			const user = await fetchMyProfile();
 			login(user, accessToken);
-			const destination = location.state?.from?.pathname || ROUTES.HOME;
+			const from = location.state?.from;
+			const destination = from ? `${from.pathname}${from.search}` : ROUTES.HOME;
 			navigate(destination, { replace: true });
 		} catch (err) {
 			if (axios.isAxiosError(err)) {

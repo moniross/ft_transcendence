@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { QRCodeSVG } from "qrcode.react";
 
 import { Button } from "@/components/ui";
+import { ROUTES } from "@/constants";
 import type { UserTicket } from "@/types";
 
 interface TicketQrModalProps {
@@ -12,6 +13,9 @@ interface TicketQrModalProps {
 
 export const TicketQrModal = ({ ticket, onClose }: TicketQrModalProps) => {
 	const { t } = useTranslation();
+	const checkInUrl = ticket
+		? `${window.location.origin}${ROUTES.DASHBOARD_MY_TICKETS}?code=${encodeURIComponent(ticket.ticket_code)}`
+		: "";
 
 	return (
 		<Modal
@@ -42,7 +46,7 @@ export const TicketQrModal = ({ ticket, onClose }: TicketQrModalProps) => {
 									{/* Keep a light background for scanning in every theme. */}
 									<QRCodeSVG
 										className="rounded-md"
-										value={ticket.ticket_code}
+										value={checkInUrl}
 										size={220}
 										level="M"
 										marginSize={4}

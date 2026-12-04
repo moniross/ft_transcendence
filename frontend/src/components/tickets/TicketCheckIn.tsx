@@ -1,9 +1,12 @@
 import { FieldError, Form, Input, Label, TextField } from "@heroui/react";
 import axios from "axios";
-import { useRef, useState } from "react";
+import { LuScanLine } from "react-icons/lu";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
 import { Alert, Button } from "@/components/ui";
+import { QrScannerModal } from "@/components/tickets/QrScannerModal";
 import { useCheckInTicket } from "@/hooks";
 import type { OrganizerTicket } from "@/types";
 import { getCheckInSchema } from "@/validations/ticketValidation";
@@ -15,12 +18,67 @@ interface TicketCheckInProps {
 
 export const TicketCheckIn = ({ className, showHeading = true }: TicketCheckInProps) => {
 	const { t } = useTranslation();
+	const [searchParams, setSearchParams] = useSearchParams();
 	const [code, setCode] = useState("");
 	const [fieldError, setFieldError] = useState<string | null>(null);
 	const [result, setResult] = useState<OrganizerTicket | null>(null);
 	const [error, setError] = useState<string | null>(null);
+	const [scannerOpen, setScannerOpen] = useState(false);
 	const inputRef = useRef<HTMLInputElement>(null);
 	const mutation = useCheckInTicket();
+	useEffect(() => {
+		const queryCode = searchParams.get("code");
+		if (queryCode === null) {
+			return;
+		}
+
+		const validation = getCheckInSchema(t).safeParse({ ticketCode: queryCode });
+		if (validation.success) {
+			// URL changes are external input; apply each arrival to the controlled field.
+			// eslint-disable-next-line react-hooks/set-state-in-effect
+			setCode(validation.data.ticketCode);
+			setFieldError(null);
+		} else {
+			setCode("");
+			setFieldError(validation.error.issues[0]?.message ?? t("CheckIn.invalidCode"));
+		}
+
+		const nextSearchParams = new URLSearchParams(searchParams);
+		nextSearchParams.delete("code");
+		setSearchParams(nextSearchParams, { replace: true });
+	}, [searchParams, setSearchParams, t]);
+	const handleDecode = useCallback(
+		(value: string) => {
+			const trimmedValue = value.trim();
+			let ticketCode: string;
+			if (/^tck_/i.test(trimmedValue)) {
+				ticketCode = trimmedValue;
+			} else {
+				try {
+					ticketCode = new URL(trimmedValue).searchParams.get("code") ?? "";
+				} catch {
+					return false;
+				}
+				if (!ticketCode) {
+					return false;
+				}
+			}
+			const validation = getCheckInSchema(t).safeParse({ ticketCode });
+			if (!validation.success) {
+				if (/^tck_/i.test(ticketCode)) {
+					setFieldError(validation.error.issues[0]?.message ?? t("CheckIn.invalidCode"));
+				}
+				return false;
+			}
+
+			setCode(validation.data.ticketCode);
+			setFieldError(null);
+			setScannerOpen(false);
+			requestAnimationFrame(() => inputRef.current?.focus());
+			return true;
+		},
+		[t],
+	);
 
 	const handleSubmit = (event: React.SyntheticEvent<HTMLFormElement>) => {
 		event.preventDefault();
@@ -84,20 +142,31 @@ export const TicketCheckIn = ({ className, showHeading = true }: TicketCheckInPr
 						<Label className="text-md font-medium text-default">
 							{t("CheckIn.codeLabel")}
 						</Label>
-						<Input
-							ref={inputRef}
-							name="ticketCode"
-							autoComplete="off"
-							placeholder={t("CheckIn.codePlaceholder")}
-							value={code}
-							onChange={(event) => setCode(event.target.value)}
-							className="h-11 text-md border border-default"
-							spellCheck={false}
-							autoCapitalize="off"
-							autoCorrect="off"
-							maxLength={40}
-							dir="ltr"
-						/>
+						<div className="flex items-start gap-2">
+							<Input
+								ref={inputRef}
+								name="ticketCode"
+								autoComplete="off"
+								placeholder={t("CheckIn.codePlaceholder")}
+								value={code}
+								onChange={(event) => setCode(event.target.value)}
+								className="h-11 text-md border border-default"
+								spellCheck={false}
+								autoCapitalize="off"
+								autoCorrect="off"
+								maxLength={40}
+								dir="ltr"
+							/>
+							<Button
+								type="button"
+								variant="secondary"
+								className="shrink-0"
+								onClick={() => setScannerOpen(true)}
+							>
+								<LuScanLine aria-hidden="true" />
+								{t("CheckIn.scanQr")}
+							</Button>
+						</div>
 						<FieldError>{fieldError}</FieldError>
 					</TextField>
 
@@ -124,6 +193,13 @@ export const TicketCheckIn = ({ className, showHeading = true }: TicketCheckInPr
 					</div>
 				)}
 			</div>
+			{scannerOpen && (
+				<QrScannerModal
+					isOpen={scannerOpen}
+					onClose={() => setScannerOpen(false)}
+					onDecode={handleDecode}
+				/>
+			)}
 		</section>
 	);
 };
