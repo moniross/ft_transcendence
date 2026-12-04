@@ -59,7 +59,7 @@
 		"invalidCode": "This doesn't look like a ticket code.",
 		"noCamera": "No camera was found on this device.",
 		"notFound": "No ticket matches this code for your events.",
-		"notOpen": "Check-in is not available for this event.",
+		"notOpen": "Check-in opens on the day of the event.",
 		"pageSubtitle": "Validate attendee codes at the door.",
 		"pageTitle": "Check in tickets",
 		"permissionDenied": "Camera permission was denied. Allow camera access and try again.",

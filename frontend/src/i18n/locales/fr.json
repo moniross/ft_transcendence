@@ -59,7 +59,7 @@
 		"invalidCode": "Ceci ne ressemble pas à un code de billet.",
 		"noCamera": "Aucune caméra n'a été détectée sur cet appareil.",
 		"notFound": "Aucun billet ne correspond à ce code pour vos événements.",
-		"notOpen": "La validation n'est pas disponible pour cet événement.",
+		"notOpen": "L’enregistrement ouvre le jour de l’événement.",
 		"pageSubtitle": "Contrôlez les codes des participants à l'entrée.",
 		"pageTitle": "Valider les billets",
 		"permissionDenied": "L'accès à la caméra a été refusé. Autorisez l'accès puis réessayez.",

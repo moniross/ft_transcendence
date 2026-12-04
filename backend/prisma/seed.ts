@@ -1,4 +1,4 @@
-import { createHash } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import type { Prisma } from "@prisma/client";
 import bcrypt from "bcrypt";
 
@@ -817,6 +817,21 @@ async function main() {
 			organizer_id: organizer2.id,
 			category_id: categoryId("Gaming & Esports"),
 		},
+		{
+			title: "Community Tech Meetup",
+			event_desc: "Meet local developers for an evening of practical talks and conversation.",
+			cover_image: null,
+			start_date: new Date(Date.now() + 2 * 60 * 60 * 1000),
+			end_date: new Date(Date.now() + 6 * 60 * 60 * 1000),
+			event_location: "Casablanca - Community Lab",
+			event_capacity: 50,
+			remaining_tickets: 49,
+			price: 0,
+			event_status: "published" as const,
+			rejection_reason: null,
+			organizer_id: organizer.id,
+			category_id: categoryId("Tech & Coding"),
+		},
 	];
 	for (const event of events) {
 		const existing = await prisma.events.findFirst({
@@ -830,6 +845,37 @@ async function main() {
 		}
 	}
 	console.log(`Seeded ${events.length} events`);
+
+	const checkInEvent = await prisma.events.findFirst({
+		where: { title: "Community Tech Meetup", organizer_id: organizer.id },
+		select: { id: true },
+	});
+	const attendee = await prisma.users.findUnique({
+		where: { email: "user@email.com" },
+		select: { id: true, display_name: true, email: true },
+	});
+	if (!checkInEvent || !attendee) {
+		throw new Error("check-in event or attendee not found for demo ticket");
+	}
+	const existingCheckInTicket = await prisma.tickets.findFirst({
+		where: { event_id: checkInEvent.id, user_id: attendee.id, status: "active" },
+	});
+	if (!existingCheckInTicket) {
+		const [firstName, ...surnameParts] = attendee.display_name.trim().split(/\s+/);
+		const lastName = surnameParts.join(" ") || firstName;
+		await prisma.tickets.create({
+			data: {
+				event_id: checkInEvent.id,
+				user_id: attendee.id,
+				first_name: firstName,
+				last_name: lastName,
+				email: attendee.email,
+				status: "active",
+				ticket_code: `tck_${randomUUID()}`,
+				amount_paid: null,
+			},
+		});
+	}
 
 	// The remaining_tickets literals above are display values with no tickets
 	// behind them, so the first capacity edit hands back phantom seats. Recompute
