@@ -142,37 +142,36 @@ export const TicketCheckIn = ({ className, showHeading = true }: TicketCheckInPr
 						<Label className="text-md font-medium text-default">
 							{t("CheckIn.codeLabel")}
 						</Label>
-						<div className="flex items-start gap-2">
-							<Input
-								ref={inputRef}
-								name="ticketCode"
-								autoComplete="off"
-								placeholder={t("CheckIn.codePlaceholder")}
-								value={code}
-								onChange={(event) => setCode(event.target.value)}
-								className="h-11 text-md border border-default"
-								spellCheck={false}
-								autoCapitalize="off"
-								autoCorrect="off"
-								maxLength={40}
-								dir="ltr"
-							/>
-							<Button
-								type="button"
-								variant="secondary"
-								className="shrink-0"
-								onClick={() => setScannerOpen(true)}
-							>
-								<LuScanLine aria-hidden="true" />
-								{t("CheckIn.scanQr")}
-							</Button>
-						</div>
+						<Input
+							ref={inputRef}
+							name="ticketCode"
+							autoComplete="off"
+							placeholder={t("CheckIn.codePlaceholder")}
+							value={code}
+							onChange={(event) => setCode(event.target.value)}
+							className="h-11 w-full text-md border border-default"
+							spellCheck={false}
+							autoCapitalize="off"
+							autoCorrect="off"
+							maxLength={40}
+							dir="ltr"
+						/>
 						<FieldError>{fieldError}</FieldError>
 					</TextField>
 
-					<Button type="submit" isPending={mutation.isPending}>
-						{mutation.isPending ? t("CheckIn.submitting") : t("CheckIn.submit")}
-					</Button>
+					<div className="flex flex-wrap items-center gap-2">
+						<Button type="submit" isPending={mutation.isPending}>
+							{mutation.isPending ? t("CheckIn.submitting") : t("CheckIn.submit")}
+						</Button>
+						<Button
+							type="button"
+							variant="secondary"
+							onClick={() => setScannerOpen(true)}
+						>
+							<LuScanLine aria-hidden="true" />
+							{t("CheckIn.scanQr")}
+						</Button>
+					</div>
 				</Form>
 
 				{result && (
