@@ -1,43 +1,26 @@
-import { useEffect, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+
 import i18n from "@/i18n";
 import { fetchCategories } from "@/services/categoryService";
 import { getApiErrorMessage } from "@/utils/apiError";
-import type { Category } from "@/types";
 
 export const useCategories = () => {
-	const [categories, setCategories] = useState<Category[]>([]);
-	const [loading, setLoading] = useState(true);
-	const [error, setError] = useState<string | null>(null);
+	const {
+		data: categories = [],
+		isPending: loading,
+		error,
+		refetch,
+	} = useQuery({
+		queryKey: ["categories"],
+		queryFn: () => fetchCategories(),
+	});
 
-	useEffect(() => {
-		let active = true;
-
-		const loadCategories = async () => {
-			try {
-				const data = await fetchCategories();
-
-				if (active) {
-					setCategories(data);
-				}
-			} catch (error) {
-				if (!active) {
-					return;
-				}
-				setError(getApiErrorMessage(error, i18n.t("UseCategories.error")));
-			}
-			if (active) {
-				setLoading(false);
-			}
-		};
-
-		loadCategories();
-
-		return () => {
-			active = false;
-		};
-	}, []);
-
-	return { categories, loading, error };
+	return {
+		categories,
+		loading,
+		error: error ? getApiErrorMessage(error, i18n.t("UseCategories.error")) : null,
+		refetch,
+	};
 };
 
 export default useCategories;

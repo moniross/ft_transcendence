@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="ar" dir="rtl" width="520" height="228" viewBox="0 0 520 228" fill="none">
+	<text
+		x="520"
+		y="58"
+		direction="rtl"
+		unicode-bidi="embed"
+		text-anchor="start"
+		fill="#F0F6FC"
+		font-family="Sora, Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif"
+		font-size="64"
+		font-weight="700"
+	>اكتشف تجربتك</text>
+	<text
+		x="520"
+		y="126"
+		direction="rtl"
+		unicode-bidi="embed"
+		text-anchor="start"
+		fill="#F0F6FC"
+		font-family="Sora, Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif"
+		font-size="64"
+		font-weight="700"
+	>القادمة</text>
+	<text
+		x="520"
+		y="196"
+		direction="rtl"
+		unicode-bidi="embed"
+		text-anchor="start"
+		fill="#8476EE"
+		font-family="Sora, Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif"
+		font-size="64"
+		font-weight="700"
+	>التي لا تُنسى.</text>
+	<path
+		d="M160 218 Q339 206 518 218"
+		stroke="#FF745D"
+		stroke-width="4"
+		stroke-linecap="round"
+	/>
+</svg>

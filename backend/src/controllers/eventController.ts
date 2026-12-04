@@ -76,7 +76,7 @@ async function getEvent(req: Request, res: Response) {
 		if (!event) {
 			return res.status(404).json({ status: "error", message: "Event not found" });
 		}
-		const isPublic = event.is_published && event.event_status === "published";
+		const isPublic = event.event_status === "published";
 		const isOwner = req.user && req.user.id === event.organizer_id;
 
 		if (!isPublic && !isOwner) {

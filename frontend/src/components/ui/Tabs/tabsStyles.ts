@@ -49,7 +49,7 @@ export const tabsStyles = tv({
 		},
 		fitContent: {
 			true: {
-				tabListContainer: "w-fit",
+				tabListContainer: "w-fit max-w-full",
 				tab: "w-fit",
 			},
 		},

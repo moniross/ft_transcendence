@@ -12,6 +12,7 @@ interface DataCardProps {
 	event: OrganizerEvent;
 	loading: string | null;
 	isDeleting: boolean;
+	onView: (event: OrganizerEvent) => void;
 	onSubmit: (id: string) => void;
 	onPublish: (id: string) => void;
 	onUnpublish: (id: string) => void;
@@ -22,6 +23,7 @@ export const DataCard = ({
 	event,
 	loading,
 	isDeleting,
+	onView,
 	onSubmit,
 	onPublish,
 	onUnpublish,
@@ -117,6 +119,7 @@ export const DataCard = ({
 					event={event}
 					loading={loading}
 					isDeleting={isDeleting}
+					onView={onView}
 					onSubmit={onSubmit}
 					onPublish={onPublish}
 					onUnpublish={onUnpublish}

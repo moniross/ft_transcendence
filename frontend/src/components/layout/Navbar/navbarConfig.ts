@@ -24,17 +24,11 @@ const navigationLinks = (t: (key: string) => string): Record<UserRole, TabItem[]
 		ariaLabel: t("Navbar.adminDashboard"),
 	};
 
-	const systemStatus = {
-		id: ROUTES.SYSTEM_STATUS,
-		label: t("Navbar.systemStatus"),
-		ariaLabel: t("Navbar.systemStatus"),
-	};
-
 	return {
 		GUEST: [discover],
 		USER: [discover, myTickets],
 		ORGANIZER: [discover, dashboard],
-		ADMIN: [discover, adminDashboard, systemStatus],
+		ADMIN: [discover, adminDashboard],
 	};
 };
 

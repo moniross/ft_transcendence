@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="218" height="176" viewBox="0 0 218 176" role="img" aria-labelledby="title">
+  <title id="title">Event ticket</title>
+  <path fill="#5847D8" d="M44 30C54 19 74 16 90 14C109 12 127 18 142 31C160 47 170 60 172 82C176 104 162 126 143 137C125 147 92 146 73 135C54 123 45 103 40 83C35 64 29 44 44 30Z"/>
+  <path fill="#FF745D" d="M71 45C78 34 94 28 108 31C136 35 157 46 168 67C177 84 182 104 178 121C174 139 165 153 147 150C133 148 116 145 99 141C82 137 69 125 63 110C53 87 56 62 71 45Z"/>
+  <path fill="#8476EE" d="M58 49C67 42 82 40 98 42C117 43 135 51 145 66C154 79 161 96 157 110C153 122 141 126 128 126L89 126C72 126 60 120 52 108C44 95 42 80 46 66C48 59 52 53 58 49Z"/>
+  <g fill="none" stroke="#FFF" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke-width="3.3" d="M90 64H120V72C117.2 72 115.8 74.1 115.8 77S117.2 82 120 82V90H90V82C92.8 82 94.2 79.9 94.2 77S92.8 72 90 72Z"/>
+    <path stroke-width="2.5" d="M106 65.5V69M106 75V79M106 85V89"/>
+  </g>
+</svg>

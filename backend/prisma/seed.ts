@@ -1,7 +1,8 @@
 import { createHash } from "node:crypto";
-import { prisma } from "../src/config/prisma.js";
+import type { Prisma } from "@prisma/client";
 import bcrypt from "bcrypt";
-import { Prisma } from "@prisma/client";
+
+import { prisma } from "../src/config/prisma.js";
 
 async function main() {
 	console.log("Starting database seeding...");
@@ -11,6 +12,7 @@ async function main() {
 	}
 	const hashedPassword = await bcrypt.hash(password, 10);
 
+	// 1. Seed Users
 	const users: Prisma.usersCreateInput[] = [
 		{
 			email: "user@email.com",
@@ -27,8 +29,8 @@ async function main() {
 			username: "admin",
 			display_name: "admin_name",
 			bio: "lorm epsum.",
-			user_lang: "en" as const,
-			user_role: "ADMIN" as const,
+			user_lang: "en",
+			user_role: "ADMIN",
 		},
 		{
 			email: "admin2@email.com",
@@ -36,8 +38,8 @@ async function main() {
 			username: "admin2",
 			display_name: "admin2_name",
 			bio: "lorm epsum.",
-			user_lang: "ar" as const,
-			user_role: "ADMIN" as const,
+			user_lang: "ar",
+			user_role: "ADMIN",
 		},
 		{
 			email: "organizer@email.com",
@@ -45,8 +47,8 @@ async function main() {
 			username: "organizer",
 			display_name: "organizer_name",
 			bio: "lorm epsum.",
-			user_lang: "en" as const,
-			user_role: "ORGANIZER" as const,
+			user_lang: "en",
+			user_role: "ORGANIZER",
 		},
 		{
 			email: "organizer2@email.com",
@@ -54,8 +56,8 @@ async function main() {
 			display_name: "organizer2_name",
 			username: "organizer2",
 			bio: "lorm epsum.",
-			user_lang: "en" as const,
-			user_role: "ORGANIZER" as const,
+			user_lang: "en",
+			user_role: "ORGANIZER",
 		},
 		{
 			email: "user@email.com",
@@ -72,8 +74,8 @@ async function main() {
 			username: "mait-you",
 			display_name: "Mohamed Ait Youssef",
 			bio: "lorm epsum.",
-			user_lang: "en" as const,
-			user_role: "USER" as const,
+			user_lang: "en",
+			user_role: "USER",
 		},
 		{
 			email: "muidbell@email.com",
@@ -81,8 +83,8 @@ async function main() {
 			username: "muidbell",
 			display_name: "Mustapha Idbella",
 			bio: "lorm epsum.",
-			user_lang: "en" as const,
-			user_role: "USER" as const,
+			user_lang: "en",
+			user_role: "USER",
 		},
 		{
 			email: "mofouzi@email.com",
@@ -90,8 +92,8 @@ async function main() {
 			username: "mofouzi",
 			display_name: "Monir Fouzi",
 			bio: "lorm epsum.",
-			user_lang: "en" as const,
-			user_role: "USER" as const,
+			user_lang: "en",
+			user_role: "USER",
 		},
 		{
 			email: "ariyad@email.com",
@@ -99,8 +101,8 @@ async function main() {
 			username: "ariyad",
 			display_name: "Abderrahmane Riyad",
 			bio: "lorm epsum.",
-			user_lang: "en" as const,
-			user_role: "USER" as const,
+			user_lang: "en",
+			user_role: "USER",
 		},
 		{
 			email: "nadia@email.com",
@@ -108,8 +110,8 @@ async function main() {
 			username: "nadia",
 			display_name: "Nadia Fassi",
 			bio: "lorm epsum.",
-			user_lang: "en" as const,
-			user_role: "USER" as const,
+			user_lang: "en",
+			user_role: "USER",
 		},
 		{
 			email: "hamza@email.com",
@@ -117,8 +119,8 @@ async function main() {
 			username: "hamza",
 			display_name: "Hamza Kettani",
 			bio: "lorm epsum.",
-			user_lang: "en" as const,
-			user_role: "USER" as const,
+			user_lang: "en",
+			user_role: "USER",
 		},
 		{
 			email: "leila@email.com",
@@ -126,8 +128,8 @@ async function main() {
 			username: "leila",
 			display_name: "Leila Bennani",
 			bio: "lorm epsum.",
-			user_lang: "en" as const,
-			user_role: "USER" as const,
+			user_lang: "en",
+			user_role: "USER",
 		},
 		{
 			email: "tarik@email.com",
@@ -135,8 +137,8 @@ async function main() {
 			username: "tarik",
 			display_name: "Tarik Ouazzani",
 			bio: "lorm epsum.",
-			user_lang: "en" as const,
-			user_role: "USER" as const,
+			user_lang: "en",
+			user_role: "USER",
 		},
 		{
 			email: "zineb@email.com",
@@ -144,8 +146,8 @@ async function main() {
 			username: "zineb",
 			display_name: "Zineb Lahlou",
 			bio: "lorm epsum.",
-			user_lang: "en" as const,
-			user_role: "USER" as const,
+			user_lang: "en",
+			user_role: "USER",
 		},
 		{
 			email: "meriem@email.com",
@@ -153,8 +155,8 @@ async function main() {
 			username: "meriem",
 			display_name: "Meriem Skalli",
 			bio: "lorm epsum.",
-			user_lang: "fr" as const,
-			user_role: "USER" as const,
+			user_lang: "fr",
+			user_role: "USER",
 		},
 	];
 	for (const user of users) {
@@ -162,6 +164,7 @@ async function main() {
 	}
 	console.log(`Seeded ${users.length} users`);
 
+	// 2. Seed Categories
 	const categories: Prisma.categoriesCreateInput[] = [
 		{
 			categorie_name: "Tech & Coding",
@@ -218,6 +221,7 @@ async function main() {
 		return category.id;
 	};
 
+	// 3. Seed Events
 	const events: Prisma.eventsUncheckedCreateInput[] = [
 		{
 			title: "1337 Hackathon",
@@ -230,7 +234,6 @@ async function main() {
 			event_capacity: 50,
 			remaining_tickets: 12,
 			price: 0.0,
-			is_published: true,
 			event_status: "published" as const,
 			rejection_reason: null,
 			organizer_id: organizer.id,
@@ -247,7 +250,6 @@ async function main() {
 			event_capacity: 40,
 			remaining_tickets: 40,
 			price: 0.0,
-			is_published: false,
 			event_status: "draft" as const,
 			rejection_reason: null,
 			organizer_id: organizer.id,
@@ -264,7 +266,6 @@ async function main() {
 			event_capacity: 60,
 			remaining_tickets: 60,
 			price: 15.0,
-			is_published: false,
 			event_status: "pending" as const,
 			rejection_reason: null,
 			organizer_id: organizer.id,
@@ -281,7 +282,6 @@ async function main() {
 			event_capacity: 80,
 			remaining_tickets: 80,
 			price: 25.0,
-			is_published: true,
 			event_status: "published" as const,
 			rejection_reason: null,
 			organizer_id: organizer2.id,
@@ -297,7 +297,6 @@ async function main() {
 			event_capacity: 35,
 			remaining_tickets: 35,
 			price: 5.0,
-			is_published: false,
 			event_status: "rejected" as const,
 			rejection_reason: "Please clarify the event schedule and overnight safety plan.",
 			organizer_id: organizer.id,
@@ -314,7 +313,6 @@ async function main() {
 			event_capacity: 100,
 			remaining_tickets: 45,
 			price: 50.0,
-			is_published: false,
 			event_status: "suspended" as const,
 			rejection_reason: null,
 			organizer_id: organizer.id,
@@ -331,7 +329,6 @@ async function main() {
 			event_capacity: 150,
 			remaining_tickets: 0,
 			price: 0.0,
-			is_published: false,
 			event_status: "completed" as const,
 			rejection_reason: null,
 			organizer_id: organizer.id,
@@ -348,7 +345,6 @@ async function main() {
 			event_capacity: 32,
 			remaining_tickets: 32,
 			price: 5.0,
-			is_published: true,
 			event_status: "published" as const,
 			rejection_reason: null,
 			organizer_id: organizer.id,
@@ -365,7 +361,6 @@ async function main() {
 			event_capacity: 100,
 			remaining_tickets: 100,
 			price: 0.0,
-			is_published: true,
 			event_status: "published" as const,
 			rejection_reason: null,
 			organizer_id: organizer2.id,
@@ -382,7 +377,6 @@ async function main() {
 			event_capacity: 120,
 			remaining_tickets: 74,
 			price: 20.0,
-			is_published: true,
 			event_status: "published" as const,
 			rejection_reason: null,
 			organizer_id: organizer.id,
@@ -399,7 +393,6 @@ async function main() {
 			event_capacity: 90,
 			remaining_tickets: 68,
 			price: 0.0,
-			is_published: true,
 			event_status: "published" as const,
 			rejection_reason: null,
 			organizer_id: organizer2.id,
@@ -416,7 +409,6 @@ async function main() {
 			event_capacity: 70,
 			remaining_tickets: 70,
 			price: 10.0,
-			is_published: true,
 			event_status: "published" as const,
 			rejection_reason: null,
 			organizer_id: organizer.id,
@@ -433,7 +425,6 @@ async function main() {
 			event_capacity: 64,
 			remaining_tickets: 38,
 			price: 12.0,
-			is_published: true,
 			event_status: "published" as const,
 			rejection_reason: null,
 			organizer_id: organizer2.id,
@@ -450,7 +441,6 @@ async function main() {
 			event_capacity: 85,
 			remaining_tickets: 85,
 			price: 0.0,
-			is_published: true,
 			event_status: "published" as const,
 			rejection_reason: null,
 			organizer_id: organizer.id,
@@ -466,7 +456,6 @@ async function main() {
 			event_capacity: 48,
 			remaining_tickets: 29,
 			price: 8.0,
-			is_published: true,
 			event_status: "published" as const,
 			rejection_reason: null,
 			organizer_id: organizer2.id,
@@ -483,7 +472,6 @@ async function main() {
 			event_capacity: 55,
 			remaining_tickets: 55,
 			price: 0.0,
-			is_published: true,
 			event_status: "published" as const,
 			rejection_reason: null,
 			organizer_id: organizer.id,
@@ -500,7 +488,6 @@ async function main() {
 			event_capacity: 40,
 			remaining_tickets: 40,
 			price: 0.0,
-			is_published: true,
 			event_status: "published" as const,
 			rejection_reason: null,
 			organizer_id: organizer2.id,
@@ -517,11 +504,318 @@ async function main() {
 			event_capacity: 45,
 			remaining_tickets: 45,
 			price: 18.0,
-			is_published: true,
 			event_status: "published" as const,
 			rejection_reason: null,
 			organizer_id: organizer.id,
 			category_id: categoryId("Music & Concerts"),
+		},
+		{
+			title: "React Basics Workshop",
+			event_desc: "Build a small event card with React components and props.",
+			cover_image: "https://images.unsplash.com/photo-1504384308090-c894fdcc538d",
+			start_date: new Date("2026-12-08T14:00:00Z"),
+			end_date: new Date("2026-12-08T17:00:00Z"),
+			event_location: "1337 Khouribga - Lab Room",
+			event_capacity: 32,
+			remaining_tickets: 24,
+			price: 0,
+			event_status: "published",
+			rejection_reason: null,
+			organizer_id: organizer.id,
+			category_id: categoryId("Tech & Coding"),
+		},
+		{
+			title: "Weekend Rocket League Cup",
+			event_desc: "Team up for a two-versus-two tournament with a group stage and finals.",
+			cover_image: "https://images.unsplash.com/photo-1550745165-9bc0b252726f",
+			start_date: new Date("2026-12-12T15:00:00Z"),
+			end_date: new Date("2026-12-12T18:00:00Z"),
+			event_location: "Khouribga - Student Lounge",
+			event_capacity: 48,
+			remaining_tickets: 8,
+			price: 20,
+			event_status: "published",
+			rejection_reason: null,
+			organizer_id: organizer.id,
+			category_id: categoryId("Gaming & Esports"),
+		},
+		{
+			title: "Build Your First REST API",
+			event_desc: "Build a small event API with Express and test it with sample requests.",
+			cover_image: "https://images.unsplash.com/photo-1556761175-4b46a572b786",
+			start_date: new Date("2026-12-14T10:00:00Z"),
+			end_date: new Date("2026-12-14T13:00:00Z"),
+			event_location: "Casablanca - Community Lab",
+			event_capacity: 30,
+			remaining_tickets: 18,
+			price: 35,
+			event_status: "published",
+			rejection_reason: null,
+			organizer_id: organizer2.id,
+			category_id: categoryId("Tech & Coding"),
+		},
+		{
+			title: "Indie Game Demo Night",
+			event_desc:
+				"Try short games made by local developers and share feedback with the teams.",
+			cover_image: "https://images.unsplash.com/photo-1534158914592-062992fbe900",
+			start_date: new Date("2026-12-17T17:00:00Z"),
+			end_date: new Date("2026-12-17T20:00:00Z"),
+			event_location: "Rabat - Makerspace",
+			event_capacity: 90,
+			remaining_tickets: 54,
+			price: 0,
+			event_status: "published",
+			rejection_reason: null,
+			organizer_id: organizer2.id,
+			category_id: categoryId("Gaming & Esports"),
+		},
+		{
+			title: "Git and GitHub Study Session",
+			event_desc:
+				"Practice branches, pull requests, and resolving merge conflicts with a partner.",
+			cover_image: null,
+			start_date: new Date("2026-12-19T11:00:00Z"),
+			end_date: new Date("2026-12-19T14:00:00Z"),
+			event_location: "1337 Khouribga - Cluster 1",
+			event_capacity: 25,
+			remaining_tickets: 0,
+			price: 0,
+			event_status: "published",
+			rejection_reason: null,
+			organizer_id: organizer.id,
+			category_id: categoryId("Tech & Coding"),
+		},
+		{
+			title: "Chess Blitz Open",
+			event_desc: "Play a series of five-minute chess games. Beginners are welcome.",
+			cover_image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe",
+			start_date: new Date("2026-12-22T16:00:00Z"),
+			end_date: new Date("2026-12-22T19:00:00Z"),
+			event_location: "Beni Mellal - Community Center",
+			event_capacity: 40,
+			remaining_tickets: 23,
+			price: 10,
+			event_status: "published",
+			rejection_reason: null,
+			organizer_id: organizer.id,
+			category_id: categoryId("Gaming & Esports"),
+		},
+		{
+			title: "Design Systems with Tailwind CSS",
+			event_desc: "Build accessible buttons and cards using shared color and spacing tokens.",
+			cover_image: "https://images.unsplash.com/photo-1504384308090-c894fdcc538d",
+			start_date: new Date("2026-12-23T14:00:00Z"),
+			end_date: new Date("2026-12-23T17:00:00Z"),
+			event_location: "Virtual / Online Stage",
+			event_capacity: 60,
+			remaining_tickets: 38,
+			price: 45,
+			event_status: "published",
+			rejection_reason: null,
+			organizer_id: organizer2.id,
+			category_id: categoryId("Tech & Coding"),
+		},
+		{
+			title: "Speedrunning Meetup",
+			event_desc:
+				"Watch live runs, compare routes, and try a beginner-friendly timed challenge.",
+			cover_image: "https://images.unsplash.com/photo-1550745165-9bc0b252726f",
+			start_date: new Date("2026-12-26T14:00:00Z"),
+			end_date: new Date("2026-12-26T17:00:00Z"),
+			event_location: "Casablanca - Gaming Lounge",
+			event_capacity: 24,
+			remaining_tickets: 4,
+			price: 0,
+			event_status: "published",
+			rejection_reason: null,
+			organizer_id: organizer2.id,
+			category_id: categoryId("Gaming & Esports"),
+		},
+		{
+			title: "PostgreSQL Query Lab",
+			event_desc: "Practice joins, indexes, and pagination with a sample events database.",
+			cover_image: "https://images.unsplash.com/photo-1556761175-4b46a572b786",
+			start_date: new Date("2026-12-28T10:00:00Z"),
+			end_date: new Date("2026-12-28T13:00:00Z"),
+			event_location: "1337 Khouribga - Lab Room",
+			event_capacity: 40,
+			remaining_tickets: 27,
+			price: 30,
+			event_status: "published",
+			rejection_reason: null,
+			organizer_id: organizer.id,
+			category_id: categoryId("Tech & Coding"),
+		},
+		{
+			title: "Pixel Art for Game Developers",
+			event_desc:
+				"Create a small sprite sheet and animate a character in a hands-on session.",
+			cover_image: null,
+			start_date: new Date("2026-12-29T14:00:00Z"),
+			end_date: new Date("2026-12-29T17:00:00Z"),
+			event_location: "Rabat - Creative Studio",
+			event_capacity: 20,
+			remaining_tickets: 0,
+			price: 50,
+			event_status: "published",
+			rejection_reason: null,
+			organizer_id: organizer.id,
+			category_id: categoryId("Gaming & Esports"),
+		},
+		{
+			title: "Docker for Local Development",
+			event_desc: "Run a frontend, backend, and database together with Docker Compose.",
+			cover_image: "https://images.unsplash.com/photo-1515187029135-18ee286d815b",
+			start_date: new Date("2027-01-04T14:00:00Z"),
+			end_date: new Date("2027-01-04T17:00:00Z"),
+			event_location: "1337 Khouribga - Cluster 2",
+			event_capacity: 35,
+			remaining_tickets: 30,
+			price: 0,
+			event_status: "published",
+			rejection_reason: null,
+			organizer_id: organizer2.id,
+			category_id: categoryId("Tech & Coding"),
+		},
+		{
+			title: "Community LAN Party",
+			event_desc: "Drop in for friendly team games and short community tournaments.",
+			cover_image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe",
+			start_date: new Date("2027-01-08T16:00:00Z"),
+			end_date: new Date("2027-01-08T19:00:00Z"),
+			event_location: "Khouribga - Student Lounge",
+			event_capacity: 64,
+			remaining_tickets: 49,
+			price: 25,
+			event_status: "published",
+			rejection_reason: null,
+			organizer_id: organizer2.id,
+			category_id: categoryId("Gaming & Esports"),
+		},
+		{
+			title: "TypeScript for React Developers",
+			event_desc: "Practice typing component props, API responses, and custom hooks.",
+			cover_image: "https://images.unsplash.com/photo-1504384308090-c894fdcc538d",
+			start_date: new Date("2027-01-09T10:00:00Z"),
+			end_date: new Date("2027-01-09T13:00:00Z"),
+			event_location: "Casablanca - Community Lab",
+			event_capacity: 42,
+			remaining_tickets: 12,
+			price: 40,
+			event_status: "published",
+			rejection_reason: null,
+			organizer_id: organizer.id,
+			category_id: categoryId("Tech & Coding"),
+		},
+		{
+			title: "Fighting Game Beginner Bracket",
+			event_desc:
+				"Learn basic controls, practice with a partner, and join a friendly bracket.",
+			cover_image: "https://images.unsplash.com/photo-1550745165-9bc0b252726f",
+			start_date: new Date("2027-01-10T15:00:00Z"),
+			end_date: new Date("2027-01-10T18:00:00Z"),
+			event_location: "Marrakech - Gaming Lounge",
+			event_capacity: 32,
+			remaining_tickets: 27,
+			price: 15,
+			event_status: "published",
+			rejection_reason: null,
+			organizer_id: organizer.id,
+			category_id: categoryId("Gaming & Esports"),
+		},
+		{
+			title: "Web Accessibility Clinic",
+			event_desc:
+				"Use keyboard navigation and a screen reader to review a sample event website.",
+			cover_image: null,
+			start_date: new Date("2027-01-12T14:00:00Z"),
+			end_date: new Date("2027-01-12T17:00:00Z"),
+			event_location: "Virtual / Online Stage",
+			event_capacity: 75,
+			remaining_tickets: 52,
+			price: 0,
+			event_status: "published",
+			rejection_reason: null,
+			organizer_id: organizer2.id,
+			category_id: categoryId("Tech & Coding"),
+		},
+		{
+			title: "Co-op Puzzle Night",
+			event_desc:
+				"Solve short puzzle games in small teams. Come with friends or join a group on arrival.",
+			cover_image: "https://images.unsplash.com/photo-1534158914592-062992fbe900",
+			start_date: new Date("2027-01-14T17:00:00Z"),
+			end_date: new Date("2027-01-14T20:00:00Z"),
+			event_location: "Rabat - Makerspace",
+			event_capacity: 28,
+			remaining_tickets: 10,
+			price: 0,
+			event_status: "published",
+			rejection_reason: null,
+			organizer_id: organizer2.id,
+			category_id: categoryId("Gaming & Esports"),
+		},
+		{
+			title: "Frontend Performance Lab",
+			event_desc: "Measure page load times, optimize event images, and compare the results.",
+			cover_image: "https://images.unsplash.com/photo-1515187029135-18ee286d815b",
+			start_date: new Date("2027-01-16T10:00:00Z"),
+			end_date: new Date("2027-01-16T13:00:00Z"),
+			event_location: "1337 Khouribga - Auditorium",
+			event_capacity: 55,
+			remaining_tickets: 19,
+			price: 60,
+			event_status: "published",
+			rejection_reason: null,
+			organizer_id: organizer.id,
+			category_id: categoryId("Tech & Coding"),
+		},
+		{
+			title: "Retro Arcade High Score Challenge",
+			event_desc: "Play classic arcade games and try to reach the weekly leaderboard.",
+			cover_image: null,
+			start_date: new Date("2027-01-17T14:00:00Z"),
+			end_date: new Date("2027-01-17T17:00:00Z"),
+			event_location: "Casablanca - Gaming Lounge",
+			event_capacity: 45,
+			remaining_tickets: 3,
+			price: 20,
+			event_status: "published",
+			rejection_reason: null,
+			organizer_id: organizer.id,
+			category_id: categoryId("Gaming & Esports"),
+		},
+		{
+			title: "Build a Multilingual React Page",
+			event_desc:
+				"Add English, French, and Arabic translations and test the right-to-left layout.",
+			cover_image: "https://images.unsplash.com/photo-1504384308090-c894fdcc538d",
+			start_date: new Date("2027-01-20T14:00:00Z"),
+			end_date: new Date("2027-01-20T17:00:00Z"),
+			event_location: "1337 Khouribga - Cluster 1",
+			event_capacity: 36,
+			remaining_tickets: 36,
+			price: 0,
+			event_status: "published",
+			rejection_reason: null,
+			organizer_id: organizer2.id,
+			category_id: categoryId("Tech & Coding"),
+		},
+		{
+			title: "Game Audio Workshop",
+			event_desc: "Create sound effects for a small game and test them in a playable demo.",
+			cover_image: "https://images.unsplash.com/photo-1550745165-9bc0b252726f",
+			start_date: new Date("2027-01-23T11:00:00Z"),
+			end_date: new Date("2027-01-23T14:00:00Z"),
+			event_location: "Marrakech - Creative Studio",
+			event_capacity: 20,
+			remaining_tickets: 11,
+			price: 75,
+			event_status: "published",
+			rejection_reason: null,
+			organizer_id: organizer2.id,
+			category_id: categoryId("Gaming & Esports"),
 		},
 	];
 	for (const event of events) {
@@ -536,6 +830,22 @@ async function main() {
 		}
 	}
 	console.log(`Seeded ${events.length} events`);
+
+	// The remaining_tickets literals above are display values with no tickets
+	// behind them, so the first capacity edit hands back phantom seats. Recompute
+	// from the rows that actually exist.
+	await prisma.$executeRaw`
+		UPDATE events e
+		SET remaining_tickets = GREATEST(
+			e.event_capacity - (
+				SELECT count(*) FROM tickets t
+				WHERE t.event_id = e.id AND t.status <> 'cancelled'
+			),
+			0
+		)
+		WHERE e.event_capacity IS NOT NULL
+	`;
+	console.log("Recomputed remaining tickets from sold tickets");
 
 	const demoIds = [
 		"user@email.com:event_reminder",
@@ -559,15 +869,12 @@ async function main() {
 			id: true,
 			title: true,
 			organizer_id: true,
-			is_published: true,
 			event_status: true,
 		},
 	});
 	await prisma.tickets.deleteMany({ where: { ticket_code: { startsWith: "DEMO-" } } });
 	await prisma.notifications.deleteMany({ where: { id: { in: demoIds } } });
-	const publishedEvents = seededEvents.filter(
-		(event) => event.is_published && event.event_status === "published",
-	);
+	const publishedEvents = seededEvents.filter((event) => event.event_status === "published");
 	const pendingEvents = seededEvents.filter((event) => event.event_status === "pending");
 	const organizerPublished = publishedEvents.filter(
 		(event) => event.organizer_id === organizerUser.id,

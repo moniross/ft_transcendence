@@ -1,7 +1,9 @@
 import { useState } from "react";
+import { Modal } from "@heroui/react";
 import { useTranslation } from "react-i18next";
 import { LuPlus } from "react-icons/lu";
 import { useNavigate, useSearchParams } from "react-router-dom";
+import { EventDetailsModal } from "@/components/events/EventDetailsModal";
 import { Tabs, Pagination, Alert, Button } from "@/components/ui";
 import { ROUTES } from "@/constants";
 import { useOrganizerEvents } from "@/hooks/events/useOrganizerEvents";
@@ -9,6 +11,7 @@ import { PageHeader } from "@/components/layout/dashboard/PageHeader";
 import { DataToolbar, type SortOption } from "@/components/layout/dashboard/events/DataToolbar";
 import { DeleteModal } from "@/components/layout/dashboard/events/DeleteModal";
 import { DataTable } from "@/components/layout/dashboard/events/DataTable";
+import type { OrganizerEvent } from "@/types";
 
 const VALID_STATUS_TABS = new Set([
 	"all",
@@ -47,6 +50,8 @@ export const MyEvents = () => {
 	});
 	const [currentPage, setCurrentPage] = useState(1);
 	const [sortBy, setSortBy] = useState<SortOption>("newest");
+	const [eventToView, setEventToView] = useState<OrganizerEvent | null>(null);
+	const [isDetailsOpen, setIsDetailsOpen] = useState(false);
 
 	const filteredEvents = events.filter((event) => {
 		const matchTab = activeTab === "all" || event.event_status === activeTab;
@@ -132,6 +137,10 @@ export const MyEvents = () => {
 				skeletonCount={limit}
 				loading={loading}
 				isDeleting={isDeleting}
+				onView={(event) => {
+					setEventToView(event);
+					setIsDetailsOpen(true);
+				}}
 				onSubmit={handleSubmit}
 				onPublish={handlePublish}
 				onUnpublish={handleUnpublish}
@@ -157,6 +166,10 @@ export const MyEvents = () => {
 					setCurrentPage(1);
 				}}
 			/>
+
+			<Modal isOpen={isDetailsOpen} onOpenChange={setIsDetailsOpen}>
+				{eventToView && <EventDetailsModal event={eventToView} />}
+			</Modal>
 		</>
 	);
 };

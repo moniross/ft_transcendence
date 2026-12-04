@@ -4,7 +4,7 @@ import { LuChevronDown } from "react-icons/lu";
 
 import { Button } from "@/components/ui";
 import type { EventFilterState } from "@/hooks";
-import type { Category, EventSort } from "@/types";
+import type { EventSort } from "@/types";
 
 interface FilterOption {
 	id: string;
@@ -50,12 +50,11 @@ const FilterDropdown = ({ label, ariaLabel, options, onSelect }: FilterDropdownP
 
 export interface EventFilterBarProps {
 	state: EventFilterState;
-	categories: Category[];
 	onChange: <K extends keyof EventFilterState>(key: K, value: EventFilterState[K]) => void;
 	onClear: () => void;
 }
 
-export const EventFilterBar = ({ state, categories, onChange, onClear }: EventFilterBarProps) => {
+export const EventFilterBar = ({ state, onChange, onClear }: EventFilterBarProps) => {
 	const { t } = useTranslation();
 
 	const priceOptions: FilterOption[] = [
@@ -78,15 +77,6 @@ export const EventFilterBar = ({ state, categories, onChange, onClear }: EventFi
 		{ id: "price:desc", label: t("EventFilters.sortPriceDesc") },
 		{ id: "created_at:desc", label: t("EventFilters.sortCreatedAtDesc") },
 	];
-
-	const categoryOptions: FilterOption[] = [
-		{ id: "all", label: t("EventFilters.allCategories") },
-		...categories.map((category) => ({ id: category.id, label: category.categorie_name })),
-	];
-
-	const selectedCategory =
-		categories.find((category) => category.id === state.categoryId)?.categorie_name ??
-		t("EventFilters.allCategories");
 
 	const priceRange = state.price.kind === "range" ? state.price : null;
 	const dateRange = state.date.kind === "range" ? state.date : null;
@@ -141,13 +131,6 @@ export const EventFilterBar = ({ state, categories, onChange, onClear }: EventFi
 
 	return (
 		<div className="flex flex-wrap items-center gap-2">
-			<FilterDropdown
-				label={selectedCategory}
-				ariaLabel={t("EventFilters.category")}
-				options={categoryOptions}
-				onSelect={(id) => onChange("categoryId", id === "all" ? undefined : id)}
-			/>
-
 			<FilterDropdown
 				label={priceOptions.find((option) => option.id === state.price.kind)?.label ?? ""}
 				ariaLabel={t("EventFilters.price")}

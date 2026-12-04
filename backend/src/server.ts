@@ -1,5 +1,6 @@
 import app from "./app.js";
 import { initEventCronJob } from "./jobs/eventStatusJob.js";
+import { initCheckoutSweepJob } from "./jobs/checkoutSweepJob.js";
 import { connectRedis } from "./config/redis.js";
 import { createServer } from "node:http";
 import { initSocket } from "./config/socket.js";
@@ -23,6 +24,7 @@ server.listen(PORT, async () => {
 		console.log(`[CRON] auto completed ${count} events`);
 	}
 	initEventCronJob();
+	initCheckoutSweepJob();
 });
 
 export { io };

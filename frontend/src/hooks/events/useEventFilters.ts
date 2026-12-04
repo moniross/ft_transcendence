@@ -16,7 +16,6 @@ export type DateFilterState =
 
 export interface EventFilterState {
 	q: string;
-	categoryId?: string;
 	location: string;
 	price: PriceFilterState;
 	date: DateFilterState;
@@ -25,7 +24,6 @@ export interface EventFilterState {
 
 const initialState: EventFilterState = {
 	q: "",
-	categoryId: undefined,
 	location: "",
 	price: { kind: "any" },
 	date: { kind: "any" },
@@ -49,9 +47,6 @@ export const useEventFilters = () => {
 
 		if (debouncedQuery.trim()) {
 			next.q = debouncedQuery.trim();
-		}
-		if (state.categoryId) {
-			next.categoryId = state.categoryId;
 		}
 		if (debouncedLocation.trim()) {
 			next.location = debouncedLocation.trim();

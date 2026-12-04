@@ -10,19 +10,24 @@ interface MainLayoutProps {
 }
 
 const MainLayout = ({ children }: MainLayoutProps) => {
-	const location = useLocation();
+	const location = useLocation().pathname;
+	const isAuthPage = location.startsWith(ROUTES.LOGIN) || location.startsWith(ROUTES.SIGNUP);
 	const isDashboard =
-		location.pathname.startsWith(ROUTES.ADMIN_DASHBOARD) ||
-		location.pathname.startsWith(ROUTES.DASHBOARD);
+		location.startsWith(ROUTES.ADMIN_DASHBOARD) || location.startsWith(ROUTES.DASHBOARD);
 
-	const isAuthPage =
-		location.pathname.startsWith(ROUTES.LOGIN) || location.pathname.startsWith(ROUTES.SIGNUP);
 	return (
-		<div
-			className={`flex min-h-screen flex-col bg-linear-to-br from-surface-sunken via-primary/20 to-surface-raised ${isAuthPage ? "" : "pb-14 md:pb-0"}`}
-		>
+		<div className={`flex min-h-screen flex-col ${isAuthPage ? "" : "pb-14 md:pb-0"}`}>
 			{!isAuthPage && <Navbar />}
-			<main className="flex flex-1 flex-col">{children}</main>
+			<main
+				className="relative isolate flex flex-1 flex-col
+				pattern-grid-xl bg-position-[-1px_-6px]
+				before:absolute before:inset-0 before:-z-10 before:bg-linear-to-t
+				before:from-surface before:from-30%
+				before:via-surface/95 before:via-80%
+				before:to-surface/80 before:to-130%"
+			>
+				{children}
+			</main>
 			{!isDashboard && !isAuthPage && <Footer />}
 		</div>
 	);

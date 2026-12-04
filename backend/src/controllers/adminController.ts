@@ -305,10 +305,10 @@ async function adminRestoreEvent(req: Request, res: Response) {
 		if (!event) {
 			return res.status(404).json({ status: "error", message: "event not found" });
 		}
-		if (event.event_status !== "suspended" && event.event_status !== "rejected") {
+		if (event.event_status !== "suspended") {
 			return res.status(400).json({
 				status: "error",
-				message: "Event must be in suspended or rejected status to be restored",
+				message: "Event must be in suspended status to be restored",
 				data: event,
 			});
 		}

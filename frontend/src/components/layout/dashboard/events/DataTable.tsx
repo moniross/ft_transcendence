@@ -17,6 +17,7 @@ interface DataTableProps {
 	skeletonCount?: number;
 	loading: string | null;
 	isDeleting: boolean;
+	onView: (event: OrganizerEvent) => void;
 	onSubmit: (id: string) => void;
 	onPublish: (id: string) => void;
 	onUnpublish: (id: string) => void;
@@ -30,6 +31,7 @@ export const DataTable = ({
 	skeletonCount = 4,
 	loading,
 	isDeleting,
+	onView,
 	onSubmit,
 	onPublish,
 	onUnpublish,
@@ -158,6 +160,7 @@ export const DataTable = ({
 													event={eventInfo}
 													loading={loading}
 													isDeleting={isDeleting}
+													onView={onView}
 													onSubmit={onSubmit}
 													onPublish={onPublish}
 													onUnpublish={onUnpublish}
@@ -180,6 +183,7 @@ export const DataTable = ({
 						event={eventInfo}
 						loading={loading}
 						isDeleting={isDeleting}
+						onView={onView}
 						onSubmit={onSubmit}
 						onPublish={onPublish}
 						onUnpublish={onUnpublish}

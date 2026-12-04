@@ -65,7 +65,7 @@ export const useOrganizerEvents = () => {
 			setEvents((prevEvents) =>
 				prevEvents.map((event) =>
 					event.id === eventId
-						? { ...event, event_status: "published" as EventStatus, is_published: true }
+						? { ...event, event_status: "published" as EventStatus }
 						: event,
 				),
 			);
@@ -88,7 +88,7 @@ export const useOrganizerEvents = () => {
 			setEvents((prevEvents) =>
 				prevEvents.map((event) =>
 					event.id === eventId
-						? { ...event, event_status: "draft" as EventStatus, is_published: false }
+						? { ...event, event_status: "draft" as EventStatus }
 						: event,
 				),
 			);

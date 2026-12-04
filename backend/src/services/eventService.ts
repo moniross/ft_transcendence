@@ -22,9 +22,9 @@ const eventWithDetailsSelect = {
 	start_date: true,
 	end_date: true,
 	event_location: true,
+	event_capacity: true,
 	remaining_tickets: true,
 	price: true,
-	is_published: true,
 	event_status: true,
 	organizer_id: true,
 	category_id: true,
@@ -111,7 +111,6 @@ function buildEventWhere(query: EventQueryInput): Prisma.eventsWhereInput {
 	}
 
 	return {
-		is_published: true,
 		event_status: "published",
 		...(filters.length > 0 ? { AND: filters } : {}),
 	};
@@ -159,7 +158,6 @@ async function fetchEventsByOrganizer(organizerId: string): Promise<OrganizerEve
 			event_capacity: true,
 			remaining_tickets: true,
 			price: true,
-			is_published: true,
 			event_status: true,
 			rejection_reason: true,
 			organizer_id: true,
@@ -203,7 +201,6 @@ async function createEventRecord({
 	eventLocation,
 	eventCapacity,
 	price = 0.0,
-	isPublished = false,
 	categoryId = null,
 	organizerId,
 }: CreateEventParams): Promise<Event> {
@@ -218,7 +215,6 @@ async function createEventRecord({
 			event_capacity: eventCapacity,
 			remaining_tickets: eventCapacity ?? null,
 			price,
-			is_published: isPublished,
 			category_id: categoryId,
 			organizer_id: organizerId,
 		},
@@ -259,7 +255,6 @@ async function updateEventRecord(id: string, data: Partial<CreateEventParams>): 
 				event_capacity: data.eventCapacity,
 				remaining_tickets: remainingTickets,
 				price: data.price,
-				is_published: data.isPublished,
 				category_id: data.categoryId,
 			},
 		});
@@ -346,7 +341,6 @@ async function publishEventRecord(id: string): Promise<Event | null> {
 			},
 			data: {
 				event_status: "published",
-				is_published: true,
 			},
 		});
 		return { ...event, price: event.price.toString() };
@@ -367,7 +361,6 @@ async function unpublishEventRecord(id: string): Promise<Event | null> {
 			},
 			data: {
 				event_status: "draft",
-				is_published: false,
 			},
 		});
 		return { ...event, price: event.price.toString() };
@@ -387,7 +380,6 @@ async function autoCompleteEvent(): Promise<number> {
 		},
 		data: {
 			event_status: "completed",
-			is_published: false,
 		},
 	});
 	return result.count;

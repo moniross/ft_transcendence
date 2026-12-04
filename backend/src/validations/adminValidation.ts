@@ -38,7 +38,11 @@ export const EventQuerySchema = paginationQuerySchema.extend({
 });
 
 export const rejectEventSchema = z.object({
-	reason: z.string().trim().min(5).max(500),
+	reason: z
+		.string()
+		.trim()
+		.min(5, "Rejection reason must be at least 5 characters")
+		.max(500, "Rejection reason must be at most 500 characters"),
 });
 
 export const rangeSchema = z.enum(["7d", "30d", "90d"]).default("7d");

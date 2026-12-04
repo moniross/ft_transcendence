@@ -20,8 +20,9 @@ function canCancelTicket(status: ticket_status, event: { event_status: string; s
 async function fetchUserTickets(userId: string, query: TicketQuery) {
 	const [tickets, meta] = await prisma.tickets
 		.paginate({
-			where: { user_id: userId },
+			where: { user_id: userId, status: { not: "pending" } },
 			orderBy: { created_at: "desc" },
+			omit: { stripe_session_id: true },
 			include: {
 				events: {
 					select: {
@@ -55,7 +56,9 @@ async function fetchUserTicketById(ticketId: string, userId: string) {
 		where: {
 			id: ticketId,
 			user_id: userId,
+			status: { not: "pending" },
 		},
+		omit: { stripe_session_id: true },
 		include: {
 			events: true,
 		},
@@ -175,8 +178,14 @@ async function createTicketRecord(ticketData: ticketPurchaseForm, userId: string
 		if (!event) {
 			throw new AppError(404, `${STATUS_CODES[404]}`);
 		}
-		if (!event.is_published || event.event_status !== "published") {
+		if (event.event_status !== "published") {
 			throw new AppError(400, "Event is not available for booking");
+		}
+		if (event.start_date <= new Date()) {
+			throw new AppError(400, "Event has already started");
+		}
+		if (event.price.gt(0)) {
+			throw new AppError(400, "Paid events must be purchased through checkout");
 		}
 		if (event.remaining_tickets !== null && event.remaining_tickets <= 0) {
 			throw new AppError(409, "No tickets remaining for this event");
@@ -244,8 +253,9 @@ async function createTicketRecord(ticketData: ticketPurchaseForm, userId: string
 async function fetchOrganizerTickets(organizerId: string, query: TicketQuery) {
 	const [tickets, meta] = await prisma.tickets
 		.paginate({
-			where: { events: { organizer_id: organizerId } },
+			where: { events: { organizer_id: organizerId }, status: { not: "pending" } },
 			orderBy: { created_at: "desc" },
+			omit: { stripe_session_id: true },
 		})
 		.withPages({ page: query.page, limit: query.limit, includePageCount: true });
 	return { tickets, pageCount: meta.pageCount, totalCount: meta.totalCount };
@@ -255,10 +265,12 @@ async function fetchOrganizerTicketById(ticketId: string, organizerId: string) {
 	return prisma.tickets.findFirst({
 		where: {
 			id: ticketId,
+			status: { not: "pending" },
 			events: {
 				organizer_id: organizerId,
 			},
 		},
+		omit: { stripe_session_id: true },
 	});
 }
 

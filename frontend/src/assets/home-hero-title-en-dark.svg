@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="228" viewBox="0 0 520 228" fill="none">
+	<text
+		x="0"
+		y="62"
+		fill="#F0F6FC"
+		font-family="Sora, Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif"
+		font-size="68"
+		font-weight="700"
+		letter-spacing="-1.8"
+	>
+		Find your next
+	</text>
+	<text
+		x="0"
+		y="134"
+		fill="#8476EE"
+		font-family="Sora, Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif"
+		font-size="68"
+		font-weight="700"
+		letter-spacing="-1.8"
+	>
+		unforgettable
+	</text>
+	<path
+		d="M2 154 Q232 140 464 154"
+		stroke="#FF745D"
+		stroke-width="4"
+		stroke-linecap="round"
+	/>
+	<text
+		x="0"
+		y="212"
+		fill="#F0F6FC"
+		font-family="Sora, Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif"
+		font-size="68"
+		font-weight="700"
+		letter-spacing="-1.8"
+	>
+		experience.
+	</text>
+</svg>

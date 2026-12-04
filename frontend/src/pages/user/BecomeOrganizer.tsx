@@ -31,7 +31,7 @@ export const BecomeOrganizer = () => {
 	};
 
 	return (
-		<section className="flex flex-1 items-center justify-center bg-surface px-4 py-10 md:px-8 md:py-16 lg:py-24">
+		<section className="flex flex-1 items-center justify-center px-4 py-10 md:px-8 md:py-16 lg:py-24">
 			<div className="mx-auto grid w-full max-w-5xl gap-10 lg:grid-cols-5 lg:gap-16">
 				<div className="flex flex-col gap-8 lg:col-span-2 lg:pt-4">
 					<div className="flex flex-col gap-3">

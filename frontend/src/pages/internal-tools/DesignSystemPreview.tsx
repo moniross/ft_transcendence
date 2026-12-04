@@ -70,7 +70,7 @@ export const DesignSystemPreview = () => {
 	const [formError, setFormError] = useState(false);
 
 	return (
-		<div className="min-h-screen bg-surface px-4 py-8 sm:py-12 md:px-8 lg:px-12">
+		<div className="min-h-screen px-4 py-8 sm:py-12 md:px-8 lg:px-12">
 			<div className="mx-auto max-w-6xl space-y-8 sm:space-y-12">
 				{/* Top Bar with Quick Controls */}
 				<header className="flex flex-col gap-4 border-b-thin border-default pb-8">
