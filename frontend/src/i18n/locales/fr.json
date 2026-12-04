@@ -350,11 +350,6 @@
 		"search": "Rechercher",
 		"signup": "S'inscrire"
 	},
-	"OrganizerTickets": {
-		"badge": "Espace organisateur",
-		"title": "Billets & Contrôle d'accès",
-		"description": "Gérez les billets vendus pour vos événements, suivez les entrées des participants et scannez les QR codes."
-	},
 	"NotFound": {
 		"badge": "Erreur 404",
 		"description": "La page que vous recherchez n'existe pas ou a peut-être été déplacée.",
@@ -469,7 +464,6 @@
 		"expand": "Agrandir la barre",
 		"guest": "Invité",
 		"myEvents": "Mes événements",
-		"myTickets": "Billets des événements",
 		"organizerMenu": "Menu organisateur",
 		"overview": "Aperçu",
 		"systemStatus": "État du système",

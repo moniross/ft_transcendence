@@ -350,11 +350,6 @@
 		"search": "Search",
 		"signup": "Sign up"
 	},
-	"OrganizerTickets": {
-		"badge": "Organizer Workspace",
-		"title": "Event Tickets & Check-In",
-		"description": "Manage tickets sold for your events, track attendee check-ins, and scan QR codes."
-	},
 	"NotFound": {
 		"badge": "Error 404",
 		"description": "The page you are looking for does not exist or may have been moved.",
@@ -469,7 +464,6 @@
 		"expand": "Expand Sidebar",
 		"guest": "Guest",
 		"myEvents": "My Events",
-		"myTickets": "Event Tickets",
 		"organizerMenu": "Organizer menu",
 		"overview": "Overview",
 		"systemStatus": "System Status",
