@@ -73,9 +73,7 @@ export const TicketCheckIn = ({ className, showHeading = true }: TicketCheckInPr
 			}
 			const validation = getCheckInSchema(t).safeParse({ ticketCode });
 			if (!validation.success) {
-				if (/^tck_/i.test(ticketCode)) {
-					setScannerError(t("CheckIn.invalidCode"));
-				}
+				setScannerError(t("CheckIn.invalidCode"));
 				return false;
 			}
 
