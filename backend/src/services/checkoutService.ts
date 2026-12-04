@@ -25,7 +25,7 @@ async function findPendingTicket(userId: string, eventId: string) {
 }
 
 function successUrl(frontendUrl: string, eventId: string, sessionId: string) {
-	return `${frontendUrl}/events/${eventId}?checkout=success&session_id=${sessionId}`;
+	return `${frontendUrl}/?event=${eventId}&checkout=success&session_id=${sessionId}`;
 }
 
 // The pending ticket is the checkout's identity, not a request id kept in the
@@ -194,8 +194,8 @@ async function createCheckoutSession(
 				},
 			},
 		],
-		success_url: `${frontendUrl}/events/${event.id}?checkout=success&session_id={CHECKOUT_SESSION_ID}`,
-		cancel_url: `${frontendUrl}/events/${event.id}?checkout=cancelled`,
+		success_url: `${frontendUrl}/?event=${event.id}&checkout=success&session_id={CHECKOUT_SESSION_ID}`,
+		cancel_url: `${frontendUrl}/?event=${event.id}&checkout=cancelled`,
 		client_reference_id: userId,
 		metadata: { userId, eventId: event.id, ticketId: ticket.id },
 	};

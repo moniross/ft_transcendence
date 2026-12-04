@@ -1,15 +1,15 @@
 import { useEffect, useRef, useState } from "react";
-import { Dropdown } from "@heroui/react";
+import { Dropdown, Modal } from "@heroui/react";
 import { isAxiosError } from "axios";
 import { useTranslation } from "react-i18next";
-import { Link } from "react-router-dom";
 import { LuEllipsisVertical, LuMapPin } from "react-icons/lu";
 
-import { Button, Chip, Pagination, ResultsState } from "@/components/ui";
+import { EventDetailsModal } from "@/components/events/EventDetailsModal";
+import { EventModalMessage } from "@/components/events/EventModalMessage";
+import { Alert, Button, Chip, Pagination, ResultsState } from "@/components/ui";
 import { CancelTicketModal } from "@/components/tickets/CancelTicketModal";
 import { TicketQrModal } from "@/components/tickets/TicketQrModal";
-import { ROUTES } from "@/constants";
-import { useCancelTicket, useMyTickets } from "@/hooks";
+import { useCancelTicket, useEventDetails, useMyTickets } from "@/hooks";
 import type { UserTicket } from "@/types";
 
 export const MyTickets = () => {
@@ -18,10 +18,28 @@ export const MyTickets = () => {
 	const [qrTicket, setQrTicket] = useState<UserTicket | null>(null);
 	const [cancelTicket, setCancelTicket] = useState<UserTicket | null>(null);
 	const [cancelErrorMessage, setCancelErrorMessage] = useState<string | null>(null);
+	const [selectedEvent, setSelectedEvent] = useState<{
+		eventId: string;
+		ticketId: string;
+	} | null>(null);
 	const focusAfterCancelRef = useRef<string | null>(null);
 	const actionTriggerRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+	const eventTriggerRefs = useRef<Record<string, HTMLButtonElement | null>>({});
 	const { tickets, loading, error, refetch, meta } = useMyTickets({ page });
 	const { mutate: cancelTicketMutation, isPending: isCancelling } = useCancelTicket();
+	const {
+		event,
+		loading: eventLoading,
+		error: eventError,
+	} = useEventDetails(selectedEvent?.eventId);
+
+	const closeEventModal = () => {
+		const ticketId = selectedEvent?.ticketId;
+		setSelectedEvent(null);
+		if (ticketId) {
+			requestAnimationFrame(() => eventTriggerRefs.current[ticketId]?.focus());
+		}
+	};
 
 	useEffect(() => {
 		const ticketId = focusAfterCancelRef.current;
@@ -112,13 +130,22 @@ export const MyTickets = () => {
 											t("MyTickets.locationNotProvided")}
 									</span>
 								</p>
-								<Link
-									to={ROUTES.EVENT_DETAILS.replace(":id", ticket.event_id)}
+								<button
+									type="button"
+									onClick={() =>
+										setSelectedEvent({
+											eventId: ticket.event_id,
+											ticketId: ticket.id,
+										})
+									}
 									aria-label={`${t("MyTickets.viewEvent")}: ${ticket.events.title}`}
+									ref={(element) => {
+										eventTriggerRefs.current[ticket.id] = element;
+									}}
 									className="mt-3 inline-block text-sm font-medium text-primary underline-offset-4 hover:underline"
 								>
 									{t("MyTickets.viewEvent")}
-								</Link>
+								</button>
 							</div>
 							<div className="mt-4 flex items-center justify-between gap-2 md:mt-0 md:justify-end">
 								<Chip
@@ -181,6 +208,22 @@ export const MyTickets = () => {
 				<Pagination page={page} totalPages={meta.totalPages} onPageChange={setPage} />
 			</div>
 			<TicketQrModal ticket={qrTicket} onClose={() => setQrTicket(null)} />
+			<Modal
+				isOpen={Boolean(selectedEvent)}
+				onOpenChange={(open) => !open && closeEventModal()}
+			>
+				{eventLoading ? (
+					<EventModalMessage label={eventError ?? t("MyTickets.loadingEvent")}>
+						<p className="text-secondary">{t("MyTickets.loadingEvent")}</p>
+					</EventModalMessage>
+				) : eventError ? (
+					<EventModalMessage label={eventError ?? t("MyTickets.loadingEvent")}>
+						<Alert variant="danger">{eventError}</Alert>
+					</EventModalMessage>
+				) : event ? (
+					<EventDetailsModal event={event} />
+				) : null}
+			</Modal>
 			<CancelTicketModal
 				ticket={cancelTicket}
 				isCancelling={isCancelling}

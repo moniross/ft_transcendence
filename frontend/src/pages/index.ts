@@ -5,7 +5,6 @@ export * from "./user/MyTickets";
 export * from "./notifications/NotificationsPage";
 export * from "./user/BecomeOrganizer";
 export * from "./organizer/Dashboard";
-export * from "./events/EventDetails";
 export * from "./admin/AdminDashboard";
 export * from "./admin/Users";
 export * from "./admin/Events";

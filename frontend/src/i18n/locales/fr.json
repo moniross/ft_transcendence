@@ -82,20 +82,14 @@
 	},
 	"EventDetails": {
 		"about": "À propos de l'événement",
-		"arrivalNotice": "Veuillez arriver 15 minutes avant le début de l'événement pour l'enregistrement et le placement.",
 		"capacity": "Capacité",
 		"close": "Fermer",
-		"contactOrganizer": "Contacter l'organisateur",
 		"ends": "Fin",
-		"errorTitle": "Impossible d'afficher l'événement",
 		"free": "Gratuit",
-		"loading": "Chargement de l'événement...",
 		"location": "Lieu",
 		"locationNotProvided": "Lieu non renseigné",
 		"noDescription": "Aucune description fournie.",
-		"notFound": "Événement introuvable.",
 		"organizer": "Organisateur",
-		"price": "Prix",
 		"remainingTickets": "Billets restants",
 		"soldOut": "Complet",
 		"starts": "Début",
@@ -199,6 +193,7 @@
 		"loading": "Chargement..."
 	},
 	"Home": {
+		"loadingEvent": "Chargement de l’événement...",
 		"badge": "Accueil",
 		"description": "Recherchez ce dont vous avez besoin ou commencez à explorer la plateforme.",
 		"eventsEmpty": "Aucun événement disponible.",
@@ -299,6 +294,7 @@
 		"tabSuspended": "Suspendu"
 	},
 	"MyTickets": {
+		"loadingEvent": "Chargement de l’événement...",
 		"actions": "Actions du billet",
 		"badge": "Mes billets",
 		"cancelDialogCancelling": "Annulation...",

@@ -82,20 +82,14 @@
 	},
 	"EventDetails": {
 		"about": "عن الفعالية",
-		"arrivalNotice": "يُرجى الحضور قبل 15 دقيقة من بدء الفعالية لتسجيل الدخول والجلوس.",
 		"capacity": "السعة",
 		"close": "إغلاق",
-		"contactOrganizer": "التواصل مع المنظم",
 		"ends": "ينتهي",
-		"errorTitle": "تعذّر عرض الفعالية",
 		"free": "مجاني",
-		"loading": "جاري تحميل الفعالية...",
 		"location": "الموقع",
 		"locationNotProvided": "الموقع غير محدد",
 		"noDescription": "لا يوجد وصف متاح.",
-		"notFound": "الفعالية غير موجودة.",
 		"organizer": "المنظم",
-		"price": "السعر",
 		"remainingTickets": "التذاكر المتبقية",
 		"soldOut": "نفدت التذاكر",
 		"starts": "يبدأ",
@@ -202,6 +196,7 @@
 		"loading": "جاري التحميل..."
 	},
 	"Home": {
+		"loadingEvent": "جارٍ تحميل الفعالية...",
 		"badge": "الرئيسية",
 		"description": "ابحث عما تحتاجه، أو ابدأ في استكشاف المنصة.",
 		"eventsEmpty": "لا توجد فعاليات متاحة.",
@@ -306,6 +301,7 @@
 		"tabSuspended": "معلقة"
 	},
 	"MyTickets": {
+		"loadingEvent": "جارٍ تحميل الفعالية...",
 		"actions": "إجراءات التذكرة",
 		"badge": "تذاكري",
 		"cancelDialogCancelling": "جارٍ الإلغاء...",

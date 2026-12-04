@@ -82,20 +82,14 @@
 	},
 	"EventDetails": {
 		"about": "About this event",
-		"arrivalNotice": "Please arrive 15 minutes before the event starts for check-in and seating.",
 		"capacity": "Capacity",
 		"close": "Close",
-		"contactOrganizer": "Contact organizer",
 		"ends": "Ends",
-		"errorTitle": "Unable to display event",
 		"free": "Free",
-		"loading": "Loading event...",
 		"location": "Location",
 		"locationNotProvided": "Location not provided",
 		"noDescription": "No description provided.",
-		"notFound": "Event not found.",
 		"organizer": "Organizer",
-		"price": "Price",
 		"remainingTickets": "Remaining tickets",
 		"soldOut": "Sold out",
 		"starts": "Starts",
@@ -200,6 +194,7 @@
 	},
 	"Home": {
 		"badge": "Home",
+		"loadingEvent": "Loading event...",
 		"description": "Search for what you need, or start exploring the platform.",
 		"eventsEmpty": "No events available.",
 		"eventsError": "Failed to load events.",
@@ -299,6 +294,7 @@
 		"tabSuspended": "Suspended"
 	},
 	"MyTickets": {
+		"loadingEvent": "Loading event...",
 		"actions": "Ticket actions",
 		"badge": "My Tickets",
 		"cancelDialogCancelling": "Cancelling...",

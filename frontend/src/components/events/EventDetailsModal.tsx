@@ -1,14 +1,17 @@
-import { useContext, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { Modal, OverlayTriggerStateContext } from "@heroui/react";
+import { isAxiosError } from "axios";
 import { useTranslation } from "react-i18next";
 import { LuCalendar, LuClock, LuMapPin, LuTicket, LuUsers } from "react-icons/lu";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 
-import { Avatar, Chip } from "@/components/ui";
+import { Alert, Avatar, Chip } from "@/components/ui";
 import { PurchaseForm } from "@/components/events/PurchaseForm";
 import { ROUTES } from "@/constants";
 import { useAuth, useLanguage } from "@/hooks";
-import type { Event, OrganizerEvent } from "@/types";
+import { fetchCheckoutTicket } from "@/services/checkoutService";
+import type { Event, OrganizerEvent, PurchasedTicket } from "@/types";
+import { getApiErrorMessage } from "@/utils/apiError";
 import { formatDate } from "@/utils/formatDate";
 import formatPrice from "@/utils/formatPrice";
 
@@ -22,14 +25,59 @@ const formatFullDateTime = (
 
 export interface EventDetailsModalProps {
 	event: Event | OrganizerEvent;
+	cancelledCheckout?: boolean;
+	checkoutSessionId?: string;
 }
 
-export const EventDetailsModal = ({ event }: EventDetailsModalProps) => {
+export const EventDetailsModal = ({
+	event,
+	cancelledCheckout = false,
+	checkoutSessionId,
+}: EventDetailsModalProps) => {
 	const { t } = useTranslation();
+	const routeLocation = useLocation();
 	const { language } = useLanguage();
-	const { user } = useAuth();
+	const { user, isAuthenticated } = useAuth();
 	const [failedCover, setFailedCover] = useState<string | null>(null);
+	const [checkoutResult, setCheckoutResult] = useState<{
+		sessionId: string;
+		ticket?: PurchasedTicket;
+		pending?: boolean;
+		error?: string;
+	} | null>(null);
 	const overlayState = useContext(OverlayTriggerStateContext);
+	const activeCheckoutResult =
+		checkoutResult?.sessionId === checkoutSessionId ? checkoutResult : null;
+
+	useEffect(() => {
+		if (!checkoutSessionId || !isAuthenticated) {
+			return;
+		}
+
+		void fetchCheckoutTicket(checkoutSessionId)
+			.then((ticket) => setCheckoutResult({ sessionId: checkoutSessionId, ticket }))
+			.catch((error: unknown) => {
+				const status = isAxiosError(error) ? error.response?.status : undefined;
+				if (status === 402) {
+					setCheckoutResult({ sessionId: checkoutSessionId, pending: true });
+					return;
+				}
+				const message =
+					status === 403
+						? t("EventDetails.purchase.notYourCheckout")
+						: status === 404
+							? t("EventDetails.purchase.checkoutNotFound")
+							: status === 409
+								? t("EventDetails.purchase.paymentMismatch")
+								: status === 502
+									? t("EventDetails.purchase.paymentUnavailable")
+									: getApiErrorMessage(
+											error,
+											t("EventDetails.purchase.errorTitle"),
+										);
+				setCheckoutResult({ sessionId: checkoutSessionId, error: message });
+			});
+	}, [checkoutSessionId, isAuthenticated, t]);
 
 	const cover = event.cover_image;
 	const category = event.categories?.categorie_name ?? t("EventDetails.uncategorized");
@@ -128,6 +176,61 @@ export const EventDetailsModal = ({ event }: EventDetailsModalProps) => {
 						)}
 
 						<div className="flex flex-col gap-5 p-5 sm:p-6">
+							{checkoutSessionId && !isAuthenticated && (
+								<Alert variant="secondary">
+									{t("EventDetails.purchase.loginToSeeTicket")}{" "}
+									<Link
+										className="underline"
+										to={ROUTES.LOGIN}
+										state={{ from: routeLocation }}
+									>
+										{t("EventDetails.purchase.loginRequired")}
+									</Link>
+								</Alert>
+							)}
+							{activeCheckoutResult?.ticket && (
+								<div role="status" aria-live="polite">
+									<Alert
+										variant="success"
+										title={t("EventDetails.purchase.successTitle")}
+									>
+										{t("EventDetails.purchase.successBody", {
+											code: activeCheckoutResult.ticket.ticket_code,
+										})}{" "}
+										<Link className="ms-2 underline" to={ROUTES.MY_TICKETS}>
+											{t("EventDetails.purchase.viewTickets")}
+										</Link>
+									</Alert>
+								</div>
+							)}
+							{activeCheckoutResult?.pending && (
+								<div role="status" aria-live="polite">
+									<Alert
+										variant="primary"
+										title={t("EventDetails.purchase.pendingTitle")}
+									>
+										{t("EventDetails.purchase.pendingBody")}
+									</Alert>
+								</div>
+							)}
+							{activeCheckoutResult?.error && (
+								<div role="status" aria-live="polite">
+									<Alert
+										variant="danger"
+										title={t("EventDetails.purchase.errorTitle")}
+									>
+										{activeCheckoutResult.error}
+									</Alert>
+								</div>
+							)}
+							{cancelledCheckout && (
+								<Alert
+									variant="primary"
+									title={t("EventDetails.purchase.cancelledTitle")}
+								>
+									{t("EventDetails.purchase.cancelledBody")}
+								</Alert>
+							)}
 							<Modal.Header className="flex flex-col gap-3 p-0 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
 								<Modal.Heading className="font-display text-2xl font-bold leading-tight text-default">
 									{event.title}
@@ -211,7 +314,10 @@ export const EventDetailsModal = ({ event }: EventDetailsModalProps) => {
 
 							{user?.user_role === "USER" && (
 								<div className="border-t-thin border-secondary pt-4">
-									<PurchaseForm event={event} />
+									<PurchaseForm
+										event={event}
+										purchased={Boolean(activeCheckoutResult?.ticket)}
+									/>
 								</div>
 							)}
 						</div>
