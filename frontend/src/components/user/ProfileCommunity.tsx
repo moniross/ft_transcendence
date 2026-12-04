@@ -17,7 +17,6 @@ export const ProfileCommunity = ({ user }: ProfileCommunityProps) => {
 	const memberSince = `${joined.day} ${joined.month} ${joined.year}`;
 
 	const communityStats = [
-		{ label: t("ProfileCommunity.friends"), value: 254 },
 		{ label: t("ProfileCommunity.events"), value: 86 },
 		{ label: t("ProfileCommunity.tickets"), value: 76 },
 	];

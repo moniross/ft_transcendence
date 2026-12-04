@@ -98,26 +98,6 @@ model users {
   events          events[]
   notifications   notifications[]
   tickets         tickets[]
-
-  friendships_low       friendships[] @relation("FriendshipLow")
-  friendships_high      friendships[] @relation("FriendshipHigh")
-  friendships_requested friendships[] @relation("FriendshipRequester")
-}
-
-model friendships {
-  id           String                  @id @default(uuid()) @db.Uuid
-  user_low_id  String                  @db.Uuid
-  user_high_id String                  @db.Uuid
-  requester_id String                  @db.Uuid
-  status       friendships_status_enum @default(PENDING)
-  created_at   DateTime                @default(now()) @db.Timestamptz(6)
-  updated_at   DateTime                @default(now()) @updatedAt @db.Timestamptz(6)
-
-  user_low  users @relation("FriendshipLow", fields: [user_low_id], references: [id], onDelete: Cascade)
-  user_high users @relation("FriendshipHigh", fields: [user_high_id], references: [id], onDelete: Cascade)
-  requester users @relation("FriendshipRequester", fields: [requester_id], references: [id], onDelete: Cascade)
-
-  @@unique([user_low_id, user_high_id])
 }
 
 enum event_status_enum {
@@ -159,10 +139,4 @@ enum user_theme_enum {
   light
   dark
   system
-}
-
-enum friendships_status_enum {
-  PENDING
-  ACCEPTED
-  BLOCKED
 }

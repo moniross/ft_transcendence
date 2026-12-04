@@ -14,7 +14,6 @@ import { CreateEvent } from "./pages/organizer/CreateEvent";
 const Home = lazy(() => import("@/pages/Home"));
 const Profile = lazy(() => import("@/pages/user/Profile"));
 const PublicProfile = lazy(() => import("@/pages/user/PublicProfile"));
-const Friends = lazy(() => import("@/pages/user/Friends"));
 const MyTickets = lazy(() => import("@/pages/user/MyTickets"));
 const Notifications = lazy(() => import("@/pages/notifications/NotificationsPage"));
 const BecomeOrganizer = lazy(() => import("@/pages/user/BecomeOrganizer"));
@@ -64,14 +63,6 @@ const App = () => {
 							}
 						/>
 						<Route path={ROUTES.PUBLIC_PROFILE} element={<PublicProfile />} />
-						<Route
-							path={ROUTES.FRIENDS}
-							element={
-								<ProtectedRoute>
-									<Friends />
-								</ProtectedRoute>
-							}
-						/>
 						<Route
 							path={ROUTES.MY_TICKETS}
 							element={

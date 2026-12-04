@@ -73,17 +73,6 @@
 		"successTitle": "تم التحقق من التذكرة",
 		"title": "التحقق من تذكرة"
 	},
-	"DiscoverModal": {
-		"accept": "قبول",
-		"addFriend": "إضافة صديق",
-		"cancel": "إلغاء",
-		"emptyDiscover": "لا يوجد مستخدمون متاحون.",
-		"emptyNoSearchResults": "لا يوجد مستخدمون يطابقون بحثك.",
-		"errorTitle": "حدث خطأ ما",
-		"reject": "رفض",
-		"searchPlaceholder": "ابحث عن المستخدمين...",
-		"unfriend": "إلغاء الصداقة"
-	},
 	"EventCard": {
 		"free": "مجاني",
 		"locationNotProvided": "الموقع غير محدد",
@@ -207,18 +196,6 @@
 	"FormatPrice": {
 		"currencyAmount": "{{amount}} د.م.",
 		"free": "مجاني"
-	},
-	"Friends": {
-		"description": "أدر أصدقاءك وطلباتك وتواصل مع مستخدمين آخرين.",
-		"errorTitle": "حدث خطأ ما",
-		"tabsFriends": "الأصدقاء",
-		"tabsIncoming": "الطلبات",
-		"tabsOutgoing": "المرسلة",
-		"title": "الأصدقاء"
-	},
-	"FriendsListTab": {
-		"emptyFriends": "ليس لديك أي أصدقاء بعد.",
-		"unfriend": "إلغاء الصداقة"
 	},
 	"GuestRoute": {
 		"loading": "جاري التحميل..."
@@ -373,10 +350,6 @@
 	"OAuthCallback": {
 		"completingGoogle": "جاري إكمال تسجيل الدخول بواسطة Google..."
 	},
-	"OutgoingRequestsTab": {
-		"cancel": "إلغاء",
-		"emptyOutgoing": "لا توجد طلبات صداقة مرسلة."
-	},
 	"Pagination": {
 		"next": "التالي",
 		"previous": "السابق"
@@ -410,7 +383,6 @@
 		"community": "المجتمع",
 		"email": "البريد الإلكتروني",
 		"events": "الفعاليات",
-		"friends": "الأصدقاء",
 		"memberSince": "عضو منذ",
 		"tickets": "التذاكر"
 	},
@@ -428,7 +400,6 @@
 	},
 	"ProfileMenu": {
 		"createEvent": "إنشاء فعالية",
-		"friends": "الأصدقاء",
 		"logout": "تسجيل الخروج",
 		"profile": "الملف الشخصي"
 	},

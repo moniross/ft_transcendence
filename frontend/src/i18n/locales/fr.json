@@ -73,17 +73,6 @@
 		"successTitle": "Billet validé",
 		"title": "Valider un billet"
 	},
-	"DiscoverModal": {
-		"accept": "Accepter",
-		"addFriend": "Ajouter un ami",
-		"cancel": "Annuler",
-		"emptyDiscover": "Aucun utilisateur disponible.",
-		"emptyNoSearchResults": "Aucun utilisateur ne correspond à votre recherche.",
-		"errorTitle": "Une erreur est survenue",
-		"reject": "Refuser",
-		"searchPlaceholder": "Rechercher des utilisateurs...",
-		"unfriend": "Retirer l'ami"
-	},
 	"EventCard": {
 		"free": "Gratuit",
 		"locationNotProvided": "Lieu non renseigné",
@@ -204,18 +193,6 @@
 	"FormatPrice": {
 		"currencyAmount": "{{amount}} MAD",
 		"free": "Gratuit"
-	},
-	"Friends": {
-		"description": "Gérez vos amis, vos demandes et connectez-vous avec d'autres utilisateurs.",
-		"errorTitle": "Une erreur est survenue",
-		"tabsFriends": "Amis",
-		"tabsIncoming": "Demandes",
-		"tabsOutgoing": "Envoyées",
-		"title": "Amis"
-	},
-	"FriendsListTab": {
-		"emptyFriends": "Vous n'avez pas encore d'amis.",
-		"unfriend": "Retirer l'ami"
 	},
 	"GuestRoute": {
 		"loading": "Chargement..."
@@ -366,10 +343,6 @@
 	"OAuthCallback": {
 		"completingGoogle": "Connexion avec Google en cours..."
 	},
-	"OutgoingRequestsTab": {
-		"cancel": "Annuler",
-		"emptyOutgoing": "Aucune demande d'ami envoyée."
-	},
 	"Pagination": {
 		"next": "Suivant",
 		"previous": "Précédent"
@@ -403,7 +376,6 @@
 		"community": "Communauté",
 		"email": "E-mail",
 		"events": "Événements",
-		"friends": "Amis",
 		"memberSince": "Membre depuis",
 		"tickets": "Billets"
 	},
@@ -421,7 +393,6 @@
 	},
 	"ProfileMenu": {
 		"createEvent": "Créer un événement",
-		"friends": "Amis",
 		"logout": "Se déconnecter",
 		"profile": "Profil"
 	},

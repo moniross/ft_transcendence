@@ -2,7 +2,6 @@ export type * from "./api.types";
 export type * from "./category.types";
 export type * from "./checkout.types";
 export type * from "./event.types";
-export type * from "./friendship.types";
 export type * from "./navigation.types";
 export type * from "./user.types";
 export type * from "./health.types";

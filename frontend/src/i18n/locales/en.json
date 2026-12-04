@@ -73,17 +73,6 @@
 		"successTitle": "Ticket checked in",
 		"title": "Check in a ticket"
 	},
-	"DiscoverModal": {
-		"accept": "Accept",
-		"addFriend": "Add Friend",
-		"cancel": "Cancel",
-		"emptyDiscover": "No users available.",
-		"emptyNoSearchResults": "No users match your search.",
-		"errorTitle": "Something went wrong",
-		"reject": "Reject",
-		"searchPlaceholder": "Search users...",
-		"unfriend": "Unfriend"
-	},
 	"EventCard": {
 		"free": "Free",
 		"locationNotProvided": "Location not provided",
@@ -204,18 +193,6 @@
 	"FormatPrice": {
 		"currencyAmount": "{{amount}} MAD",
 		"free": "Free"
-	},
-	"Friends": {
-		"description": "Manage your friends, requests, and connect with other users.",
-		"errorTitle": "Something went wrong",
-		"tabsFriends": "Friends",
-		"tabsIncoming": "Requests",
-		"tabsOutgoing": "Sent",
-		"title": "Friends"
-	},
-	"FriendsListTab": {
-		"emptyFriends": "You don't have any friends yet.",
-		"unfriend": "Unfriend"
 	},
 	"GuestRoute": {
 		"loading": "Loading..."
@@ -366,10 +343,6 @@
 	"OAuthCallback": {
 		"completingGoogle": "Completing Google login..."
 	},
-	"OutgoingRequestsTab": {
-		"cancel": "Cancel",
-		"emptyOutgoing": "No sent friend requests."
-	},
 	"Pagination": {
 		"next": "Next",
 		"previous": "Previous"
@@ -403,7 +376,6 @@
 		"community": "Community",
 		"email": "Email",
 		"events": "Events",
-		"friends": "Friends",
 		"memberSince": "Member since",
 		"tickets": "Tickets"
 	},
@@ -421,7 +393,6 @@
 	},
 	"ProfileMenu": {
 		"createEvent": "Create event",
-		"friends": "Friends",
 		"logout": "Log out",
 		"profile": "Profile"
 	},
