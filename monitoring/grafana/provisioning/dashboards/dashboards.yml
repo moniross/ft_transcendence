@@ -1,0 +1,11 @@
+apiVersion: 1
+
+providers:
+    - name: eventra-monitoring
+      orgId: 1
+      folder: Eventra
+      type: file
+      allowUiUpdates: false
+      updateIntervalSeconds: 30
+      options:
+          path: /var/lib/grafana/dashboards

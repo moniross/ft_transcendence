@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import axios from "axios";
 import { useTranslation } from "react-i18next";
 import { Table } from "@heroui/react";
+import { EventCoverImage } from "@/components/events/EventCoverImage";
 import { Avatar, Chip, Alert, Button, Pagination, ResultsState, Tabs } from "@/components/ui";
 import { PageHeader } from "@/components/layout/dashboard/PageHeader";
 import { statusMap } from "@/components/layout/dashboard/constants";
@@ -231,9 +232,13 @@ export const Events = () => {
 											<Table.Row key={event.id}>
 												<Table.Cell className="font-medium">
 													<div className="flex items-center gap-3">
-														{event.cover_image && (
-															<img
-																src={event.cover_image}
+														{event.cover_path && (
+															<EventCoverImage
+																src={event.cover_path}
+																isPublished={
+																	event.event_status ===
+																	"published"
+																}
 																alt={event.title}
 																className="size-10 rounded-lg object-cover "
 															/>
@@ -266,7 +271,7 @@ export const Events = () => {
 														<Avatar
 															name={event.users.display_name}
 															src={
-																event.users.avatar_url ?? undefined
+																event.users.avatar_path ?? undefined
 															}
 															size="sm"
 														/>
@@ -415,9 +420,10 @@ export const Events = () => {
 							>
 								<div className="flex items-start justify-between gap-3">
 									<div className="flex items-center gap-3 min-w-0">
-										{event.cover_image && (
-											<img
-												src={event.cover_image}
+										{event.cover_path && (
+											<EventCoverImage
+												src={event.cover_path}
+												isPublished={event.event_status === "published"}
 												alt={event.title}
 												className="size-12 rounded-lg object-cover "
 											/>

@@ -1,0 +1,183 @@
+apiVersion: 1
+groups:
+    - orgId: 1
+      name: monitoring
+      folder: Eventra
+      interval: 1m
+      rules:
+          - uid: bg66uxzf6kvswb
+            title: BackendDown
+            condition: C
+            data:
+                - refId: A
+                  relativeTimeRange:
+                      from: 600
+                      to: 0
+                  datasourceUid: prometheus
+                  model:
+                      editorMode: code
+                      expr: up{job="express"} or vector(0)
+                      instant: true
+                      intervalMs: 1000
+                      legendFormat: __auto
+                      maxDataPoints: 43200
+                      range: false
+                      refId: A
+                - refId: C
+                  queryType: expression
+                  datasourceUid: __expr__
+                  model:
+                      conditions:
+                          - evaluator:
+                                params:
+                                    - 1
+                                type: lt
+                            operator:
+                                type: and
+                            query:
+                                params:
+                                    - C
+                            reducer:
+                                params: []
+                                type: last
+                            type: query
+                      datasource:
+                          type: __expr__
+                          uid: __expr__
+                      expression: A
+                      intervalMs: 1000
+                      maxDataPoints: 43200
+                      refId: C
+                      type: threshold
+            noDataState: NoData
+            execErrState: Error
+            for: 1m
+            annotations:
+                description: Prometheus cannot scrape the Express backend for at least one minute. Check the backend container and its logs.
+                summary: Express backend is unavailable.
+            isPaused: false
+            notification_settings:
+                receiver: empty
+          - uid: ag66v3v2pcmwwa
+            title: PostgreSQLDown
+            condition: C
+            data:
+                - refId: A
+                  relativeTimeRange:
+                      from: 600
+                      to: 0
+                  datasourceUid: prometheus
+                  model:
+                      editorMode: code
+                      expr: min(pg_up{job="postgres"}) or vector(0)
+                      instant: true
+                      intervalMs: 1000
+                      legendFormat: __auto
+                      maxDataPoints: 43200
+                      range: false
+                      refId: A
+                - refId: C
+                  queryType: expression
+                  datasourceUid: __expr__
+                  model:
+                      conditions:
+                          - evaluator:
+                                params:
+                                    - 1
+                                type: lt
+                            operator:
+                                type: and
+                            query:
+                                params:
+                                    - C
+                            reducer:
+                                params: []
+                                type: last
+                            type: query
+                      datasource:
+                          type: __expr__
+                          uid: __expr__
+                      expression: A
+                      intervalMs: 1000
+                      maxDataPoints: 43200
+                      refId: C
+                      type: threshold
+            noDataState: NoData
+            execErrState: Error
+            for: 1m
+            annotations:
+                description: The PostgreSQL exporter cannot connect to the database, or the database availability metric is missing.
+                summary: PostgreSQL monitoring reports a failure.
+            isPaused: false
+            notification_settings:
+                receiver: empty
+          - uid: bg66v9vv5lrlsd
+            title: HighHTTPErrorRate
+            condition: C
+            data:
+                - refId: A
+                  relativeTimeRange:
+                      from: 600
+                      to: 0
+                  datasourceUid: prometheus
+                  model:
+                      editorMode: code
+                      expr: |-
+                          (
+                            (
+                              100 *
+                              (
+                                sum(rate(http_requests_total{job="express",status_code=~"5.."}[5m]))
+                                or vector(0)
+                              )
+                              /
+                              clamp_min(
+                                sum(rate(http_requests_total{job="express"}[5m]))
+                                or vector(0),
+                                0.000001
+                              )
+                            )
+                            and sum(rate(http_requests_total{job="express"}[5m])) > 0.05
+                          )
+                          or vector(0)
+                      instant: true
+                      intervalMs: 1000
+                      legendFormat: __auto
+                      maxDataPoints: 43200
+                      range: false
+                      refId: A
+                - refId: C
+                  queryType: expression
+                  datasourceUid: __expr__
+                  model:
+                      conditions:
+                          - evaluator:
+                                params:
+                                    - 5
+                                type: gt
+                            operator:
+                                type: and
+                            query:
+                                params:
+                                    - C
+                            reducer:
+                                params: []
+                                type: last
+                            type: query
+                      datasource:
+                          type: __expr__
+                          uid: __expr__
+                      expression: A
+                      intervalMs: 1000
+                      maxDataPoints: 43200
+                      refId: C
+                      type: threshold
+            noDataState: NoData
+            execErrState: Error
+            for: 2m
+            annotations:
+                description: More than 5% of Express HTTP requests are returning 5xx errors for at least two minutes.
+                summary: High HTTP server error rate detected.
+            isPaused: false
+            notification_settings:
+                receiver: empty

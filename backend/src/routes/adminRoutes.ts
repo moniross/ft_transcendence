@@ -16,6 +16,9 @@ import {
 	adminDeleteEvent,
 	adminGetStatus,
 	adminDashboard,
+	adminGetOrganizerApplications,
+	adminApproveApplication,
+	adminRejectApplication,
 } from "../controllers/adminController.js";
 
 const router = express.Router();
@@ -34,5 +37,24 @@ router.patch("/events/:id/reject", authenticateUser, authorizeRoles("ADMIN"), ad
 router.patch("/events/:id/suspend", authenticateUser, authorizeRoles("ADMIN"), adminSuspendEvent);
 router.patch("/events/:id/restore", authenticateUser, authorizeRoles("ADMIN"), adminRestoreEvent);
 router.delete("/events/:id", authenticateUser, authorizeRoles("ADMIN"), adminDeleteEvent);
+
+router.get(
+	"/organizer-applications",
+	authenticateUser,
+	authorizeRoles("ADMIN"),
+	adminGetOrganizerApplications,
+);
+router.patch(
+	"/organizer-applications/:id/approve",
+	authenticateUser,
+	authorizeRoles("ADMIN"),
+	adminApproveApplication,
+);
+router.patch(
+	"/organizer-applications/:id/reject",
+	authenticateUser,
+	authorizeRoles("ADMIN"),
+	adminRejectApplication,
+);
 
 export default router;

@@ -1,83 +1,118 @@
 import { z } from "zod";
 
-export const createEventSchema = z
-	.object({
-		title: z
-			.string()
-			.trim()
-			.min(1, "Title is required")
-			.min(3, "Title must be at least 3 characters")
-			.max(255, "Title must be less than 255 characters"),
+type Translator = (key: string) => string;
 
-		categoryId: z.string().trim().min(1, "Please select a category"),
+const getEventFormSchema = (t: Translator) =>
+	z
+		.object({
+			title: z
+				.string()
+				.trim()
+				.min(1, t("EventForm.validation.titleRequired"))
+				.min(3, t("EventForm.validation.titleMin"))
+				.max(255, t("EventForm.validation.titleMax")),
 
-		eventDesc: z
-			.string()
-			.trim()
-			.max(1000, "Description must be less than 1000 characters")
-			.optional()
-			.nullable()
-			.or(z.literal("")),
+			categoryId: z.string().trim().min(1, t("EventForm.validation.categoryRequired")),
 
-		coverImage: z
-			.string()
-			.trim()
-			.refine((val) => !val || val.startsWith("/api/uploads/"), {
-				message: "Invalid image URL or upload path",
-			})
-			.optional()
-			.nullable()
-			.or(z.literal("")),
+			eventDesc: z
+				.string()
+				.trim()
+				.max(1000, t("EventForm.validation.descriptionMax"))
+				.optional()
+				.nullable()
+				.or(z.literal("")),
 
-		startDate: z
-			.string()
-			.min(1, "Start date is required")
-			.refine((val) => !val || !isNaN(new Date(val).getTime()), {
-				message: "Invalid date format",
-			})
-			.refine((val) => !val || new Date(val) > new Date(), {
-				message: "Event start date must be in the future",
-			}),
+			coverPath: z
+				.string()
+				.trim()
+				.refine((val) => !val || val.startsWith("/api/uploads/events/"), {
+					message: t("EventForm.validation.invalidImage"),
+				})
+				.optional()
+				.nullable()
+				.or(z.literal("")),
 
-		endDate: z
-			.string()
-			.min(1, "End date is required")
-			.refine((val) => !val || !isNaN(new Date(val).getTime()), {
-				message: "Invalid date format",
-			})
-			.refine((val) => !val || new Date(val) > new Date(), {
-				message: "Event end date must be in the future",
-			}),
+			startDate: z
+				.string()
+				.min(1, t("EventForm.validation.startRequired"))
+				.refine((val) => !val || !isNaN(new Date(val).getTime()), {
+					message: t("EventForm.validation.invalidDate"),
+				}),
 
-		eventLocation: z
-			.string()
-			.trim()
-			.min(1, "Location is required")
-			.max(255, "Location must be less than 255 characters"),
+			endDate: z
+				.string()
+				.min(1, t("EventForm.validation.endRequired"))
+				.refine((val) => !val || !isNaN(new Date(val).getTime()), {
+					message: t("EventForm.validation.invalidDate"),
+				}),
 
-		eventCapacity: z
-			.number()
-			.int("Capacity must be an integer")
-			.positive("Capacity must be greater than 0")
-			.optional()
-			.nullable(),
+			eventLocation: z
+				.string()
+				.trim()
+				.min(1, t("EventForm.validation.locationRequired"))
+				.max(255, t("EventForm.validation.locationMax")),
 
-		price: z.number("Price must be a number").min(0, "Price cannot be negative").default(0),
-	})
-	.refine(
-		(data) => {
-			if (!data.startDate || !data.endDate) {
-				return true;
-			}
-			const start = new Date(data.startDate).getTime();
-			const end = new Date(data.endDate).getTime();
-			if (isNaN(start) || isNaN(end)) {
-				return true;
-			}
-			return end > start;
-		},
-		{
-			message: "End date must be after start date",
+			eventCapacity: z
+				.number()
+				.int(t("EventForm.validation.capacityInteger"))
+				.positive(t("EventForm.validation.capacityPositive"))
+				.optional()
+				.nullable(),
+
+			price: z
+				.number(t("EventForm.validation.priceNumber"))
+				.min(0, t("EventForm.validation.priceNegative"))
+				.default(0),
+		})
+		.refine(
+			(data) => {
+				if (!data.startDate || !data.endDate) {
+					return true;
+				}
+				const start = new Date(data.startDate).getTime();
+				const end = new Date(data.endDate).getTime();
+				if (isNaN(start) || isNaN(end)) {
+					return true;
+				}
+				return end > start;
+			},
+			{
+				message: t("EventForm.validation.endBeforeStart"),
+				path: ["endDate"],
+			},
+		);
+
+export const getCreateEventSchema = (t: Translator) =>
+	getEventFormSchema(t)
+		.refine((data) => !data.startDate || new Date(data.startDate) > new Date(), {
+			message: t("EventForm.validation.startInFuture"),
+			path: ["startDate"],
+		})
+		.refine((data) => !data.endDate || new Date(data.endDate) > new Date(), {
+			message: t("EventForm.validation.endInFuture"),
 			path: ["endDate"],
-		},
-	);
+		});
+
+const toMinutes = (value: string) => Math.floor(new Date(value).getTime() / 60000);
+
+export const getUpdateEventSchema = (
+	t: Translator,
+	original: { startDate: string; endDate: string },
+) =>
+	getEventFormSchema(t)
+		.refine(
+			(data) =>
+				!data.startDate ||
+				new Date(data.startDate) > new Date() ||
+				!original.startDate ||
+				toMinutes(data.startDate) === toMinutes(original.startDate),
+			{ message: t("EventForm.validation.startInFuture"), path: ["startDate"] },
+		)
+		.refine(
+			(data) =>
+				!data.endDate ||
+				new Date(data.endDate) > new Date() ||
+				!original.endDate ||
+				toMinutes(data.endDate) === toMinutes(original.endDate),
+			{ message: t("EventForm.validation.endInFuture"), path: ["endDate"] },
+		);

@@ -1,0 +1,1121 @@
+{
+	"apiVersion": "dashboard.grafana.app/v2",
+	"kind": "Dashboard",
+	"metadata": {
+		"name": "eventra-app-monitoring",
+		"namespace": "default",
+		"uid": "eea7b392-a126-4570-a839-23b5263ccc88"
+	},
+	"spec": {
+		"annotations": [
+			{
+				"kind": "AnnotationQuery",
+				"spec": {
+					"query": {
+						"kind": "DataQuery",
+						"group": "grafana",
+						"version": "v0",
+						"datasource": {
+							"name": "-- Grafana --"
+						},
+						"spec": {}
+					},
+					"enable": true,
+					"hide": true,
+					"iconColor": "rgba(0, 211, 255, 1)",
+					"name": "Annotations & Alerts",
+					"builtIn": true
+				}
+			}
+		],
+		"cursorSync": "Off",
+		"description": "Monitors Express.js HTTP request rates, server errors, response latency, status codes, and Node.js memory usage using Prometheus metrics.",
+		"editable": true,
+		"elements": {
+			"panel-1": {
+				"kind": "Panel",
+				"spec": {
+					"id": 1,
+					"title": "HTTP Request Rate (RPS)",
+					"description": "Real-time rate of incoming HTTP requests per second processed by the Express backend.\nWhat this indicates: Shows how busy the backend currently is.\na steady baseline reflects normal traffic; sharp spikes indicate sudden load surges or traffic bursts, while an unexpected drop toward zero signals an outage, crash, or upstream proxy issue.",
+					"links": [],
+					"data": {
+						"kind": "QueryGroup",
+						"spec": {
+							"queries": [
+								{
+									"kind": "PanelQuery",
+									"spec": {
+										"query": {
+											"kind": "DataQuery",
+											"group": "prometheus",
+											"version": "v0",
+											"datasource": {
+												"name": "prometheus"
+											},
+											"spec": {
+												"editorMode": "code",
+												"expr": "sum(rate(http_requests_total{job=\"express\"}[5m]))",
+												"legendFormat": "Total RPS",
+												"range": true
+											}
+										},
+										"refId": "A",
+										"hidden": false
+									}
+								},
+								{
+									"kind": "PanelQuery",
+									"spec": {
+										"query": {
+											"kind": "DataQuery",
+											"group": "prometheus",
+											"version": "v0",
+											"datasource": {
+												"name": "prometheus"
+											},
+											"spec": {
+												"editorMode": "code",
+												"expr": "round(sum by (method, route, status_code) (increase(http_requests_total{job=\"express\"}[5m]))) > 0",
+												"instant": false,
+												"interval": "",
+												"legendFormat": "{{method}} {{route}} ({{status_code}}) [5m]",
+												"range": true
+											}
+										},
+										"refId": "B",
+										"hidden": false
+									}
+								}
+							],
+							"transformations": [],
+							"queryOptions": {}
+						}
+					},
+					"vizConfig": {
+						"kind": "VizConfig",
+						"group": "timeseries",
+						"version": "13.3.2",
+						"spec": {
+							"options": {
+								"legend": {
+									"calcs": [],
+									"displayMode": "list",
+									"placement": "bottom",
+									"showLegend": true
+								},
+								"tooltip": {
+									"hideZeros": false,
+									"mode": "multi",
+									"sort": "none"
+								}
+							},
+							"fieldConfig": {
+								"defaults": {
+									"unit": "reqps",
+									"decimals": 4,
+									"thresholds": {
+										"mode": "absolute",
+										"steps": [
+											{
+												"value": 0,
+												"color": "green"
+											},
+											{
+												"value": 80,
+												"color": "red"
+											}
+										]
+									},
+									"color": {
+										"mode": "palette-classic"
+									},
+									"custom": {
+										"axisBorderShow": false,
+										"axisCenteredZero": false,
+										"axisColorMode": "text",
+										"axisLabel": "",
+										"axisPlacement": "auto",
+										"barAlignment": 0,
+										"barWidthFactor": 0.6,
+										"drawStyle": "line",
+										"fillOpacity": 0,
+										"gradientMode": "none",
+										"hideFrom": {
+											"legend": false,
+											"tooltip": false,
+											"viz": false
+										},
+										"insertNulls": false,
+										"lineInterpolation": "linear",
+										"lineWidth": 1,
+										"pointSize": 5,
+										"scaleDistribution": {
+											"type": "linear"
+										},
+										"showPoints": "auto",
+										"showValues": false,
+										"spanNulls": false,
+										"stacking": {
+											"group": "A",
+											"mode": "none"
+										},
+										"thresholdsStyle": {
+											"mode": "off"
+										}
+									}
+								},
+								"overrides": [
+									{
+										"matcher": {
+											"id": "byFrameRefID",
+											"options": "B"
+										},
+										"properties": [
+											{
+												"id": "custom.hideFrom",
+												"value": {
+													"legend": true,
+													"tooltip": false,
+													"viz": true
+												}
+											},
+											{
+												"id": "unit",
+												"value": "short"
+											},
+											{
+												"id": "decimals",
+												"value": 0
+											}
+										]
+									}
+								]
+							}
+						}
+					}
+				}
+			},
+			"panel-2": {
+				"kind": "Panel",
+				"spec": {
+					"id": 2,
+					"title": "HTTP Server Error Rate (5xx)",
+					"description": "Percentage of incoming HTTP requests returning 5xx server errors over a 5-minute rolling window.\nWhat this indicates: Measures backend stability and reliability. A flat 0% baseline means the Express server is healthy; any spike above 1%–5% signals unhandled exceptions, database/Redis failures, or upstream timeouts requiring immediate investigation.",
+					"links": [],
+					"data": {
+						"kind": "QueryGroup",
+						"spec": {
+							"queries": [
+								{
+									"kind": "PanelQuery",
+									"spec": {
+										"query": {
+											"kind": "DataQuery",
+											"group": "prometheus",
+											"version": "v0",
+											"datasource": {
+												"name": "prometheus"
+											},
+											"spec": {
+												"editorMode": "code",
+												"expr": "100 * (\n  sum(rate(http_requests_total{job=\"express\",status_code=~\"5..\"}[5m]))\n  or vector(0)\n) / clamp_min(\n  sum(rate(http_requests_total{job=\"express\"}[5m]))\n  or vector(0),\n  0.000001\n)",
+												"legendFormat": "Error Rate (%)",
+												"range": true
+											}
+										},
+										"refId": "A",
+										"hidden": false
+									}
+								},
+								{
+									"kind": "PanelQuery",
+									"spec": {
+										"query": {
+											"kind": "DataQuery",
+											"group": "prometheus",
+											"version": "v0",
+											"datasource": {
+												"name": "prometheus"
+											},
+											"spec": {
+												"editorMode": "code",
+												"expr": "round(sum by (method, route, status_code) (increase(http_requests_total{job=\"express\", status_code=~\"5..\"}[5m]))) > 0",
+												"instant": false,
+												"legendFormat": "{{method}} {{route}} ({{status_code}}) [5m]",
+												"range": true
+											}
+										},
+										"refId": "B",
+										"hidden": false
+									}
+								}
+							],
+							"transformations": [],
+							"queryOptions": {}
+						}
+					},
+					"vizConfig": {
+						"kind": "VizConfig",
+						"group": "timeseries",
+						"version": "13.3.2",
+						"spec": {
+							"options": {
+								"legend": {
+									"calcs": ["lastNotNull", "max"],
+									"displayMode": "table",
+									"enableFacetedFilter": true,
+									"placement": "bottom",
+									"showLegend": true
+								},
+								"tooltip": {
+									"hideZeros": false,
+									"mode": "single",
+									"sort": "none"
+								}
+							},
+							"fieldConfig": {
+								"defaults": {
+									"unit": "percent",
+									"decimals": 2,
+									"min": 0,
+									"thresholds": {
+										"mode": "absolute",
+										"steps": [
+											{
+												"value": 0,
+												"color": "green"
+											},
+											{
+												"value": 1,
+												"color": "#EAB839"
+											},
+											{
+												"value": 5,
+												"color": "red"
+											}
+										]
+									},
+									"color": {
+										"mode": "thresholds"
+									},
+									"custom": {
+										"axisBorderShow": false,
+										"axisCenteredZero": false,
+										"axisColorMode": "text",
+										"axisLabel": "",
+										"axisPlacement": "auto",
+										"barAlignment": 0,
+										"barWidthFactor": 0.6,
+										"drawStyle": "line",
+										"fillOpacity": 15,
+										"gradientMode": "none",
+										"hideFrom": {
+											"legend": false,
+											"tooltip": false,
+											"viz": false
+										},
+										"insertNulls": false,
+										"lineInterpolation": "linear",
+										"lineWidth": 2,
+										"pointSize": 5,
+										"scaleDistribution": {
+											"type": "linear"
+										},
+										"showPoints": "auto",
+										"showValues": false,
+										"spanNulls": false,
+										"stacking": {
+											"group": "A",
+											"mode": "none"
+										},
+										"thresholdsStyle": {
+											"mode": "off"
+										}
+									}
+								},
+								"overrides": [
+									{
+										"matcher": {
+											"id": "byFrameRefID",
+											"options": "B"
+										},
+										"properties": [
+											{
+												"id": "custom.hideFrom",
+												"value": {
+													"legend": true,
+													"tooltip": false,
+													"viz": true
+												}
+											},
+											{
+												"id": "unit",
+												"value": "short"
+											},
+											{
+												"id": "decimals",
+												"value": 0
+											}
+										]
+									}
+								]
+							}
+						}
+					}
+				}
+			},
+			"panel-3": {
+				"kind": "Panel",
+				"spec": {
+					"id": 3,
+					"title": "Average HTTP Request Latency",
+					"description": "Average request processing duration inside the Express middleware over a 5-minute rolling window (excludes client network and Nginx proxy overhead).\nWhat this indicates: Measures how fast the backend responds to requests. A low, steady baseline (under 100–200 ms) reflects healthy performance; gradual climbs or sharp spikes point to slow database queries, Redis bottlenecks, heavy CPU work, or upstream delays.",
+					"links": [],
+					"data": {
+						"kind": "QueryGroup",
+						"spec": {
+							"queries": [
+								{
+									"kind": "PanelQuery",
+									"spec": {
+										"query": {
+											"kind": "DataQuery",
+											"group": "prometheus",
+											"version": "v0",
+											"datasource": {
+												"name": "prometheus"
+											},
+											"spec": {
+												"editorMode": "code",
+												"expr": "sum(rate(http_request_duration_seconds_sum{job=\"express\"}[5m]))\n/\n(sum(rate(http_request_duration_seconds_count{job=\"express\"}[5m])) > 0)",
+												"interval": "",
+												"legendFormat": "Avg Latency",
+												"range": true
+											}
+										},
+										"refId": "A",
+										"hidden": false
+									}
+								},
+								{
+									"kind": "PanelQuery",
+									"spec": {
+										"query": {
+											"kind": "DataQuery",
+											"group": "prometheus",
+											"version": "v0",
+											"datasource": {
+												"name": "prometheus"
+											},
+											"spec": {
+												"editorMode": "code",
+												"expr": "sum by (method, route) (rate(http_request_duration_seconds_sum{job=\"express\"}[5m]))\n/\n(sum by (method, route) (rate(http_request_duration_seconds_count{job=\"express\"}[5m])) > 0)",
+												"instant": false,
+												"legendFormat": "__auto",
+												"range": true
+											}
+										},
+										"refId": "B",
+										"hidden": false
+									}
+								}
+							],
+							"transformations": [],
+							"queryOptions": {}
+						}
+					},
+					"vizConfig": {
+						"kind": "VizConfig",
+						"group": "timeseries",
+						"version": "13.3.2",
+						"spec": {
+							"options": {
+								"legend": {
+									"calcs": ["lastNotNull", "max", "mean"],
+									"displayMode": "table",
+									"enableFacetedFilter": true,
+									"placement": "bottom",
+									"showLegend": true
+								},
+								"tooltip": {
+									"hideZeros": false,
+									"mode": "multi",
+									"sort": "none"
+								}
+							},
+							"fieldConfig": {
+								"defaults": {
+									"unit": "s",
+									"decimals": 1,
+									"min": 0,
+									"thresholds": {
+										"mode": "absolute",
+										"steps": [
+											{
+												"value": 0,
+												"color": "green"
+											},
+											{
+												"value": 200,
+												"color": "#EAB839"
+											},
+											{
+												"value": 500,
+												"color": "red"
+											}
+										]
+									},
+									"color": {
+										"mode": "thresholds"
+									},
+									"custom": {
+										"axisBorderShow": false,
+										"axisCenteredZero": false,
+										"axisColorMode": "text",
+										"axisLabel": "",
+										"axisPlacement": "auto",
+										"barAlignment": 0,
+										"barWidthFactor": 0.6,
+										"drawStyle": "line",
+										"fillOpacity": 15,
+										"gradientMode": "none",
+										"hideFrom": {
+											"legend": false,
+											"tooltip": false,
+											"viz": false
+										},
+										"insertNulls": false,
+										"lineInterpolation": "linear",
+										"lineWidth": 2,
+										"pointSize": 5,
+										"scaleDistribution": {
+											"type": "linear"
+										},
+										"showPoints": "auto",
+										"showValues": false,
+										"spanNulls": false,
+										"stacking": {
+											"group": "A",
+											"mode": "none"
+										},
+										"thresholdsStyle": {
+											"mode": "off"
+										}
+									},
+									"fieldMinMax": false
+								},
+								"overrides": [
+									{
+										"matcher": {
+											"id": "byFrameRefID",
+											"options": "B"
+										},
+										"properties": [
+											{
+												"id": "custom.hideFrom",
+												"value": {
+													"legend": true,
+													"tooltip": false,
+													"viz": true
+												}
+											}
+										]
+									}
+								]
+							}
+						}
+					}
+				}
+			},
+			"panel-4": {
+				"kind": "Panel",
+				"spec": {
+					"id": 4,
+					"title": "P95 HTTP Request Latency",
+					"description": "Estimated 95th percentile request processing duration inside the Express middleware over a 5-minute rolling window (95% of requests complete at or below this latency).\nWhat this indicates: Exposes slow \"tail\" requests that average latency hides. If P95 spikes while average latency stays low, a specific route or heavy query is slowing down a subset of users even though overall performance looks healthy.",
+					"links": [],
+					"data": {
+						"kind": "QueryGroup",
+						"spec": {
+							"queries": [
+								{
+									"kind": "PanelQuery",
+									"spec": {
+										"query": {
+											"kind": "DataQuery",
+											"group": "prometheus",
+											"version": "v0",
+											"datasource": {
+												"name": "prometheus"
+											},
+											"spec": {
+												"editorMode": "code",
+												"expr": "histogram_quantile(\n  0.95,\n  sum by (le) (\n    rate(http_request_duration_seconds_bucket{job=\"express\"}[5m])\n  )\n)",
+												"legendFormat": "P95 Latency",
+												"range": true
+											}
+										},
+										"refId": "A",
+										"hidden": false
+									}
+								},
+								{
+									"kind": "PanelQuery",
+									"spec": {
+										"query": {
+											"kind": "DataQuery",
+											"group": "prometheus",
+											"version": "v0",
+											"datasource": {
+												"name": "prometheus"
+											},
+											"spec": {
+												"editorMode": "code",
+												"expr": "histogram_quantile(0.95, sum by (le, method, route) (rate(http_request_duration_seconds_bucket{job=\"express\"}[5m])))",
+												"instant": false,
+												"legendFormat": "{{method}} {{route}}",
+												"range": true
+											}
+										},
+										"refId": "B",
+										"hidden": false
+									}
+								}
+							],
+							"transformations": [],
+							"queryOptions": {}
+						}
+					},
+					"vizConfig": {
+						"kind": "VizConfig",
+						"group": "timeseries",
+						"version": "13.3.2",
+						"spec": {
+							"options": {
+								"legend": {
+									"calcs": ["lastNotNull", "max", "mean"],
+									"displayMode": "table",
+									"placement": "bottom",
+									"showLegend": true
+								},
+								"tooltip": {
+									"hideZeros": false,
+									"mode": "multi",
+									"sort": "none"
+								}
+							},
+							"fieldConfig": {
+								"defaults": {
+									"unit": "s",
+									"decimals": 1,
+									"min": 0,
+									"thresholds": {
+										"mode": "absolute",
+										"steps": [
+											{
+												"value": 0,
+												"color": "green"
+											},
+											{
+												"value": 1,
+												"color": "red"
+											},
+											{
+												"value": 250,
+												"color": "#EAB839"
+											}
+										]
+									},
+									"color": {
+										"mode": "thresholds"
+									},
+									"custom": {
+										"axisBorderShow": false,
+										"axisCenteredZero": false,
+										"axisColorMode": "text",
+										"axisLabel": "",
+										"axisPlacement": "auto",
+										"barAlignment": 0,
+										"barWidthFactor": 0.6,
+										"drawStyle": "line",
+										"fillOpacity": 15,
+										"gradientMode": "none",
+										"hideFrom": {
+											"legend": false,
+											"tooltip": false,
+											"viz": false
+										},
+										"insertNulls": false,
+										"lineInterpolation": "linear",
+										"lineWidth": 2,
+										"pointSize": 5,
+										"scaleDistribution": {
+											"type": "linear"
+										},
+										"showPoints": "auto",
+										"showValues": false,
+										"spanNulls": false,
+										"stacking": {
+											"group": "A",
+											"mode": "none"
+										},
+										"thresholdsStyle": {
+											"mode": "off"
+										}
+									}
+								},
+								"overrides": [
+									{
+										"matcher": {
+											"id": "byFrameRefID",
+											"options": "B"
+										},
+										"properties": [
+											{
+												"id": "custom.hideFrom",
+												"value": {
+													"legend": true,
+													"tooltip": false,
+													"viz": true
+												}
+											}
+										]
+									}
+								]
+							}
+						}
+					}
+				}
+			},
+			"panel-5": {
+				"kind": "Panel",
+				"spec": {
+					"id": 5,
+					"title": "Node.js Memory Usage (RSS)",
+					"description": "Resident Set Size (RSS) memory allocated to the Express Node.js process (process_resident_memory_bytes{job=\"express\"}), including V8 heap, code segment, and C++ buffers.\nWhat this indicates: Tracks overall process memory footprint. Normal traffic produces minor sawtooth waves as V8 garbage collection runs; a continuous upward climb that never drops back down indicates a memory leak or sustained heavy workload that could trigger an out-of-memory (OOM) restart.",
+					"links": [],
+					"data": {
+						"kind": "QueryGroup",
+						"spec": {
+							"queries": [
+								{
+									"kind": "PanelQuery",
+									"spec": {
+										"query": {
+											"kind": "DataQuery",
+											"group": "prometheus",
+											"version": "v0",
+											"datasource": {
+												"name": "prometheus"
+											},
+											"spec": {
+												"editorMode": "code",
+												"expr": "process_resident_memory_bytes{job=\"express\"}",
+												"legendFormat": "Resident Memory (RSS)",
+												"range": true
+											}
+										},
+										"refId": "A",
+										"hidden": false
+									}
+								},
+								{
+									"kind": "PanelQuery",
+									"spec": {
+										"query": {
+											"kind": "DataQuery",
+											"group": "prometheus",
+											"version": "v0",
+											"datasource": {
+												"name": "prometheus"
+											},
+											"spec": {
+												"editorMode": "code",
+												"expr": "nodejs_heap_size_used_bytes{job=\"express\"}",
+												"instant": false,
+												"legendFormat": "V8 Heap Used",
+												"range": true
+											}
+										},
+										"refId": "B",
+										"hidden": false
+									}
+								}
+							],
+							"transformations": [],
+							"queryOptions": {}
+						}
+					},
+					"vizConfig": {
+						"kind": "VizConfig",
+						"group": "timeseries",
+						"version": "13.3.2",
+						"spec": {
+							"options": {
+								"legend": {
+									"calcs": ["lastNotNull", "max", "mean"],
+									"displayMode": "table",
+									"enableFacetedFilter": false,
+									"placement": "bottom",
+									"showLegend": true
+								},
+								"tooltip": {
+									"hideZeros": false,
+									"mode": "multi",
+									"sort": "none"
+								}
+							},
+							"fieldConfig": {
+								"defaults": {
+									"unit": "decbytes",
+									"decimals": 1,
+									"min": 0,
+									"thresholds": {
+										"mode": "absolute",
+										"steps": [
+											{
+												"value": 0,
+												"color": "green"
+											},
+											{
+												"value": 250000000,
+												"color": "#EAB839"
+											},
+											{
+												"value": 450000000,
+												"color": "red"
+											}
+										]
+									},
+									"color": {
+										"mode": "thresholds"
+									},
+									"custom": {
+										"axisBorderShow": false,
+										"axisCenteredZero": false,
+										"axisColorMode": "text",
+										"axisLabel": "",
+										"axisPlacement": "auto",
+										"barAlignment": 0,
+										"barWidthFactor": 0.6,
+										"drawStyle": "line",
+										"fillOpacity": 15,
+										"gradientMode": "none",
+										"hideFrom": {
+											"legend": false,
+											"tooltip": false,
+											"viz": false
+										},
+										"insertNulls": false,
+										"lineInterpolation": "linear",
+										"lineWidth": 2,
+										"pointSize": 5,
+										"scaleDistribution": {
+											"type": "linear"
+										},
+										"showPoints": "auto",
+										"showValues": false,
+										"spanNulls": false,
+										"stacking": {
+											"group": "A",
+											"mode": "none"
+										},
+										"thresholdsStyle": {
+											"mode": "off"
+										}
+									}
+								},
+								"overrides": [
+									{
+										"matcher": {
+											"id": "byFrameRefID",
+											"options": "B"
+										},
+										"properties": [
+											{
+												"id": "custom.hideFrom",
+												"value": {
+													"legend": true,
+													"tooltip": false,
+													"viz": true
+												}
+											}
+										]
+									}
+								]
+							}
+						}
+					}
+				}
+			},
+			"panel-6": {
+				"kind": "Panel",
+				"spec": {
+					"id": 6,
+					"title": "HTTP Responses by Status Code",
+					"description": "Rate of incoming HTTP requests per second grouped by response status code (sum by (status_code) (rate(http_requests_total{job=\"express\"}[5m]))).\nWhat this indicates: Shows the breakdown of healthy vs. failing responses. 2xx and 3xx codes reflect normal traffic and caching; spikes in 4xx indicate client errors, unauthorized requests (401/403), or missing routes (404), while any 5xx line signals backend server errors.",
+					"links": [],
+					"data": {
+						"kind": "QueryGroup",
+						"spec": {
+							"queries": [
+								{
+									"kind": "PanelQuery",
+									"spec": {
+										"query": {
+											"kind": "DataQuery",
+											"group": "prometheus",
+											"version": "v0",
+											"datasource": {
+												"name": "prometheus"
+											},
+											"spec": {
+												"editorMode": "code",
+												"expr": "sum by (status_code) (\n  rate(http_requests_total{job=\"express\"}[5m])\n)",
+												"legendFormat": "{{status_code}}",
+												"range": true
+											}
+										},
+										"refId": "A",
+										"hidden": false
+									}
+								},
+								{
+									"kind": "PanelQuery",
+									"spec": {
+										"query": {
+											"kind": "DataQuery",
+											"group": "prometheus",
+											"version": "v0",
+											"datasource": {
+												"name": "prometheus"
+											},
+											"spec": {
+												"editorMode": "code",
+												"exemplar": false,
+												"expr": "round(sum by (method, route, status_code) (increase(http_requests_total{job=\"express\"}[5m]))) > 0",
+												"instant": false,
+												"legendFormat": "{{method}} {{route}} ({{status_code}}) [5m]",
+												"range": true
+											}
+										},
+										"refId": "B",
+										"hidden": false
+									}
+								}
+							],
+							"transformations": [],
+							"queryOptions": {}
+						}
+					},
+					"vizConfig": {
+						"kind": "VizConfig",
+						"group": "timeseries",
+						"version": "13.3.2",
+						"spec": {
+							"options": {
+								"legend": {
+									"calcs": ["lastNotNull", "max"],
+									"displayMode": "table",
+									"enableFacetedFilter": false,
+									"placement": "bottom",
+									"showLegend": true
+								},
+								"tooltip": {
+									"hideZeros": false,
+									"mode": "multi",
+									"sort": "none"
+								}
+							},
+							"fieldConfig": {
+								"defaults": {
+									"unit": "reqps",
+									"decimals": 3,
+									"min": 0,
+									"thresholds": {
+										"mode": "absolute",
+										"steps": [
+											{
+												"value": 0,
+												"color": "green"
+											},
+											{
+												"value": 80,
+												"color": "red"
+											}
+										]
+									},
+									"color": {
+										"mode": "palette-classic"
+									},
+									"custom": {
+										"axisBorderShow": false,
+										"axisCenteredZero": false,
+										"axisColorMode": "text",
+										"axisLabel": "",
+										"axisPlacement": "auto",
+										"barAlignment": 0,
+										"barWidthFactor": 0.6,
+										"drawStyle": "line",
+										"fillOpacity": 10,
+										"gradientMode": "none",
+										"hideFrom": {
+											"legend": false,
+											"tooltip": false,
+											"viz": false
+										},
+										"insertNulls": false,
+										"lineInterpolation": "linear",
+										"lineWidth": 2,
+										"pointSize": 5,
+										"scaleDistribution": {
+											"type": "linear"
+										},
+										"showPoints": "auto",
+										"showValues": false,
+										"spanNulls": false,
+										"stacking": {
+											"group": "A",
+											"mode": "none"
+										},
+										"thresholdsStyle": {
+											"mode": "off"
+										}
+									}
+								},
+								"overrides": [
+									{
+										"matcher": {
+											"id": "byFrameRefID",
+											"options": "B"
+										},
+										"properties": [
+											{
+												"id": "custom.hideFrom",
+												"value": {
+													"legend": true,
+													"tooltip": false,
+													"viz": true
+												}
+											},
+											{
+												"id": "unit",
+												"value": "short"
+											},
+											{
+												"id": "decimals",
+												"value": 0
+											}
+										]
+									}
+								]
+							}
+						}
+					}
+				}
+			}
+		},
+		"layout": {
+			"kind": "AutoGridLayout",
+			"spec": {
+				"maxColumnCount": 3,
+				"columnWidthMode": "standard",
+				"rowHeightMode": "standard",
+				"items": [
+					{
+						"kind": "AutoGridLayoutItem",
+						"spec": {
+							"element": {
+								"kind": "ElementReference",
+								"name": "panel-1"
+							}
+						}
+					},
+					{
+						"kind": "AutoGridLayoutItem",
+						"spec": {
+							"element": {
+								"kind": "ElementReference",
+								"name": "panel-2"
+							}
+						}
+					},
+					{
+						"kind": "AutoGridLayoutItem",
+						"spec": {
+							"element": {
+								"kind": "ElementReference",
+								"name": "panel-3"
+							}
+						}
+					},
+					{
+						"kind": "AutoGridLayoutItem",
+						"spec": {
+							"element": {
+								"kind": "ElementReference",
+								"name": "panel-4"
+							}
+						}
+					},
+					{
+						"kind": "AutoGridLayoutItem",
+						"spec": {
+							"element": {
+								"kind": "ElementReference",
+								"name": "panel-5"
+							}
+						}
+					},
+					{
+						"kind": "AutoGridLayoutItem",
+						"spec": {
+							"element": {
+								"kind": "ElementReference",
+								"name": "panel-6"
+							}
+						}
+					}
+				]
+			}
+		},
+		"links": [],
+		"liveNow": false,
+		"preload": false,
+		"tags": [],
+		"timeSettings": {
+			"timezone": "browser",
+			"from": "now/d",
+			"to": "now/d",
+			"autoRefresh": "10s",
+			"autoRefreshIntervals": [
+				"5s",
+				"10s",
+				"30s",
+				"1m",
+				"5m",
+				"15m",
+				"30m",
+				"1h",
+				"2h",
+				"1d"
+			],
+			"hideTimepicker": false,
+			"fiscalYearStartMonth": 0
+		},
+		"title": "Eventra - Application Monitoring",
+		"variables": [],
+		"preferences": {
+			"layout": {
+				"kind": "AutoGridLayout",
+				"spec": {
+					"maxColumnCount": 3,
+					"columnWidthMode": "standard",
+					"rowHeightMode": "standard",
+					"items": []
+				}
+			}
+		}
+	}
+}

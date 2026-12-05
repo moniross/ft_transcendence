@@ -227,7 +227,8 @@ async function main() {
 			title: "1337 Hackathon",
 			event_desc:
 				"Build and present a practical web platform during this collaborative hackathon. Mentors will guide teams through kubernetes deployment.",
-			cover_image: "https://images.unsplash.com/photo-1504384308090-c894fdcc538d",
+			cover_path:
+				"https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1080&q=85",
 			start_date: new Date("2026-12-01T10:00:00Z"),
 			end_date: new Date("2026-12-02T18:00:00Z"),
 			event_location: "Casablanca - Innovation Hub",
@@ -243,7 +244,8 @@ async function main() {
 			title: "AI Agents & Deep Learning Workshop",
 			event_desc:
 				"A hands-on introduction to autonomous agents and neural network prototyping.",
-			cover_image: "https://images.unsplash.com/photo-1511512578047-dfb367046420",
+			cover_path:
+				"https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1080&q=85",
 			start_date: new Date("2026-11-29T14:00:00Z"),
 			end_date: new Date("2026-11-29T18:00:00Z"),
 			event_location: "Rabat - Digital Center",
@@ -259,7 +261,8 @@ async function main() {
 			title: "Cybersecurity & Ethical Hacking Bootcamp",
 			event_desc:
 				"Three days of penetration testing, network defense, and responsible disclosure practice.",
-			cover_image: "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3",
+			cover_path:
+				"https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=1080&q=85",
 			start_date: new Date("2026-12-06T09:00:00Z"),
 			end_date: new Date("2026-12-08T17:00:00Z"),
 			event_location: "Marrakech - Medina Hall",
@@ -275,7 +278,8 @@ async function main() {
 			title: "Cloud Architecture with Kubernetes",
 			event_desc:
 				"Explore container orchestration, microservices deployment, and resilient DevOps pipelines.",
-			cover_image: "https://images.unsplash.com/photo-1461896836934-ffe607ba8211",
+			cover_path:
+				"https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=1080&q=85",
 			start_date: new Date("2026-12-10T10:00:00Z"),
 			end_date: new Date("2026-12-10T16:00:00Z"),
 			event_location: "Online",
@@ -290,7 +294,8 @@ async function main() {
 		{
 			title: "Midnight Retro Gaming Jam",
 			event_desc: "An all-night retro speedrunning and pixel art game development gathering.",
-			cover_image: "https://images.unsplash.com/photo-1540575467063-178a50c2df87",
+			cover_path:
+				"https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1080&q=85",
 			start_date: new Date("2026-09-12T20:00:00Z"),
 			end_date: new Date("2026-09-13T06:00:00Z"),
 			event_location: "Casablanca - Student Lounge",
@@ -306,7 +311,8 @@ async function main() {
 			title: "Crypto & High-Frequency Trading Seminar",
 			event_desc:
 				"A seminar on algorithmic trading strategies and decentralized finance protocols.",
-			cover_image: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3",
+			cover_path:
+				"https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1080&q=85",
 			start_date: new Date("2026-12-15T10:00:00Z"),
 			end_date: new Date("2026-12-15T15:00:00Z"),
 			event_location: "Online",
@@ -322,7 +328,8 @@ async function main() {
 			title: "Web3 & Solidity Devcon 2026",
 			event_desc:
 				"A developer conference exploring smart contracts and decentralized applications.",
-			cover_image: "https://images.unsplash.com/photo-1504384308090-c894fdcc538d",
+			cover_path:
+				"https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1080&q=85",
 			start_date: new Date("2026-09-20T09:00:00Z"),
 			end_date: new Date("2026-09-21T18:00:00Z"),
 			event_location: "Rabat - Convention Center",
@@ -338,7 +345,8 @@ async function main() {
 			title: "Ping Pong Championship 2026",
 			event_desc:
 				"A single-elimination table tennis tournament with prizes for the top finalists.",
-			cover_image: "https://images.unsplash.com/photo-1511512578047-dfb367046420",
+			cover_path:
+				"https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1080&q=85",
 			start_date: new Date("2026-12-20T18:00:00Z"),
 			end_date: new Date("2026-12-20T23:00:00Z"),
 			event_location: "Marrakech - Sports Complex",
@@ -354,7 +362,8 @@ async function main() {
 			title: "Open Source Day 2026",
 			event_desc:
 				"A community day celebrating open source contributions, demos, and mentoring sessions.",
-			cover_image: "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3",
+			cover_path:
+				"https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=1080&q=85",
 			start_date: new Date("2026-12-23T09:00:00Z"),
 			end_date: new Date("2026-12-23T17:00:00Z"),
 			event_location: "Casablanca - Main Hall",
@@ -370,7 +379,8 @@ async function main() {
 			title: "Frontend Futures Summit",
 			event_desc:
 				"A practical summit on modern frontend architecture, tooling, and accessible interfaces.",
-			cover_image: "https://images.unsplash.com/photo-1461896836934-ffe607ba8211",
+			cover_path:
+				"https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=1080&q=85",
 			start_date: new Date("2027-01-05T09:00:00Z"),
 			end_date: new Date("2027-01-05T17:00:00Z"),
 			event_location: "Rabat - Cultural Center",
@@ -386,7 +396,8 @@ async function main() {
 			title: "Indie Game Showcase 2026",
 			event_desc:
 				"Meet local game makers, play upcoming releases, and join a friendly speedrun challenge.",
-			cover_image: "https://images.unsplash.com/photo-1540575467063-178a50c2df87",
+			cover_path:
+				"https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1080&q=85",
 			start_date: new Date("2027-01-09T13:00:00Z"),
 			end_date: new Date("2027-01-09T20:00:00Z"),
 			event_location: "Marrakech - Medina Hall",
@@ -402,7 +413,8 @@ async function main() {
 			title: "Data Engineering Exchange",
 			event_desc:
 				"Talks and hands-on sessions on reliable data platforms, streaming systems, and orchestration.",
-			cover_image: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3",
+			cover_path:
+				"https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1080&q=85",
 			start_date: new Date("2027-01-14T10:00:00Z"),
 			end_date: new Date("2027-01-14T16:00:00Z"),
 			event_location: "Online",
@@ -418,7 +430,8 @@ async function main() {
 			title: "Esports Strategy Arena",
 			event_desc:
 				"Team strategy workshops and friendly competitive matches across popular esports titles.",
-			cover_image: "https://images.unsplash.com/photo-1504384308090-c894fdcc538d",
+			cover_path:
+				"https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1080&q=85",
 			start_date: new Date("2027-01-19T11:00:00Z"),
 			end_date: new Date("2027-01-19T19:00:00Z"),
 			event_location: "Casablanca - Gaming Lab",
@@ -434,7 +447,8 @@ async function main() {
 			title: "Secure Software Builders Forum",
 			event_desc:
 				"Engineering sessions on threat modeling, secure code, and modern application defense.",
-			cover_image: "https://images.unsplash.com/photo-1511512578047-dfb367046420",
+			cover_path:
+				"https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1080&q=85",
 			start_date: new Date("2027-01-24T09:30:00Z"),
 			end_date: new Date("2027-01-24T16:30:00Z"),
 			event_location: "Rabat - Auditorium",
@@ -449,7 +463,8 @@ async function main() {
 		{
 			title: "Tabletop Tactics & Tournament Day",
 			event_desc: "A full day of tabletop game tournaments, demos, and community play.",
-			cover_image: "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3",
+			cover_path:
+				"https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=1080&q=85",
 			start_date: new Date("2027-02-02T10:00:00Z"),
 			end_date: new Date("2027-02-02T18:00:00Z"),
 			event_location: "Marrakech - Medina Hall",
@@ -465,7 +480,8 @@ async function main() {
 			title: "Open Source Maintainers Meetup",
 			event_desc:
 				"Maintainers share release practices, project health, and collaboration tips.",
-			cover_image: "https://images.unsplash.com/photo-1461896836934-ffe607ba8211",
+			cover_path:
+				"https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=1080&q=85",
 			start_date: new Date("2027-02-08T10:00:00Z"),
 			end_date: new Date("2027-02-08T15:00:00Z"),
 			event_location: "1337 Khouribga",
@@ -481,7 +497,8 @@ async function main() {
 			title: "Autumn Game Dev Playtest Night",
 			event_desc:
 				"Playtest works in progress and exchange practical feedback with fellow developers.",
-			cover_image: "https://images.unsplash.com/photo-1540575467063-178a50c2df87",
+			cover_path:
+				"https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1080&q=85",
 			start_date: new Date("2027-02-16T17:00:00Z"),
 			end_date: new Date("2027-02-16T22:00:00Z"),
 			event_location: "Rabat - Gaming Lab",
@@ -497,7 +514,8 @@ async function main() {
 			title: "Next-Gen Networked Games Lab",
 			event_desc:
 				"A technical lab exploring multiplayer networking, latency, and game server design.",
-			cover_image: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3",
+			cover_path:
+				"https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1080&q=85",
 			start_date: new Date("2027-02-25T09:00:00Z"),
 			end_date: new Date("2027-02-25T17:00:00Z"),
 			event_location: "Marrakech - Medina Hall",
@@ -512,7 +530,8 @@ async function main() {
 		{
 			title: "React Basics Workshop",
 			event_desc: "Build a small event card with React components and props.",
-			cover_image: "https://images.unsplash.com/photo-1504384308090-c894fdcc538d",
+			cover_path:
+				"https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1080&q=85",
 			start_date: new Date("2026-12-08T14:00:00Z"),
 			end_date: new Date("2026-12-08T17:00:00Z"),
 			event_location: "1337 Khouribga - Lab Room",
@@ -527,7 +546,8 @@ async function main() {
 		{
 			title: "Weekend Rocket League Cup",
 			event_desc: "Team up for a two-versus-two tournament with a group stage and finals.",
-			cover_image: "https://images.unsplash.com/photo-1550745165-9bc0b252726f",
+			cover_path:
+				"https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1080&q=85",
 			start_date: new Date("2026-12-12T15:00:00Z"),
 			end_date: new Date("2026-12-12T18:00:00Z"),
 			event_location: "Khouribga - Student Lounge",
@@ -542,7 +562,8 @@ async function main() {
 		{
 			title: "Build Your First REST API",
 			event_desc: "Build a small event API with Express and test it with sample requests.",
-			cover_image: "https://images.unsplash.com/photo-1556761175-4b46a572b786",
+			cover_path:
+				"https://images.unsplash.com/photo-1556761175-4b46a572b786?auto=format&fit=crop&w=1080&q=85",
 			start_date: new Date("2026-12-14T10:00:00Z"),
 			end_date: new Date("2026-12-14T13:00:00Z"),
 			event_location: "Casablanca - Community Lab",
@@ -558,7 +579,8 @@ async function main() {
 			title: "Indie Game Demo Night",
 			event_desc:
 				"Try short games made by local developers and share feedback with the teams.",
-			cover_image: "https://images.unsplash.com/photo-1534158914592-062992fbe900",
+			cover_path:
+				"https://images.unsplash.com/photo-1534158914592-062992fbe900?auto=format&fit=crop&w=1080&q=85",
 			start_date: new Date("2026-12-17T17:00:00Z"),
 			end_date: new Date("2026-12-17T20:00:00Z"),
 			event_location: "Rabat - Makerspace",
@@ -574,7 +596,7 @@ async function main() {
 			title: "Git and GitHub Study Session",
 			event_desc:
 				"Practice branches, pull requests, and resolving merge conflicts with a partner.",
-			cover_image: null,
+			cover_path: null,
 			start_date: new Date("2026-12-19T11:00:00Z"),
 			end_date: new Date("2026-12-19T14:00:00Z"),
 			event_location: "1337 Khouribga - Cluster 1",
@@ -589,7 +611,8 @@ async function main() {
 		{
 			title: "Chess Blitz Open",
 			event_desc: "Play a series of five-minute chess games. Beginners are welcome.",
-			cover_image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe",
+			cover_path:
+				"https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1080&q=85",
 			start_date: new Date("2026-12-22T16:00:00Z"),
 			end_date: new Date("2026-12-22T19:00:00Z"),
 			event_location: "Beni Mellal - Community Center",
@@ -604,7 +627,8 @@ async function main() {
 		{
 			title: "Design Systems with Tailwind CSS",
 			event_desc: "Build accessible buttons and cards using shared color and spacing tokens.",
-			cover_image: "https://images.unsplash.com/photo-1504384308090-c894fdcc538d",
+			cover_path:
+				"https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1080&q=85",
 			start_date: new Date("2026-12-23T14:00:00Z"),
 			end_date: new Date("2026-12-23T17:00:00Z"),
 			event_location: "Virtual / Online Stage",
@@ -620,7 +644,8 @@ async function main() {
 			title: "Speedrunning Meetup",
 			event_desc:
 				"Watch live runs, compare routes, and try a beginner-friendly timed challenge.",
-			cover_image: "https://images.unsplash.com/photo-1550745165-9bc0b252726f",
+			cover_path:
+				"https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1080&q=85",
 			start_date: new Date("2026-12-26T14:00:00Z"),
 			end_date: new Date("2026-12-26T17:00:00Z"),
 			event_location: "Casablanca - Gaming Lounge",
@@ -635,7 +660,8 @@ async function main() {
 		{
 			title: "PostgreSQL Query Lab",
 			event_desc: "Practice joins, indexes, and pagination with a sample events database.",
-			cover_image: "https://images.unsplash.com/photo-1556761175-4b46a572b786",
+			cover_path:
+				"https://images.unsplash.com/photo-1556761175-4b46a572b786?auto=format&fit=crop&w=1080&q=85",
 			start_date: new Date("2026-12-28T10:00:00Z"),
 			end_date: new Date("2026-12-28T13:00:00Z"),
 			event_location: "1337 Khouribga - Lab Room",
@@ -651,7 +677,7 @@ async function main() {
 			title: "Pixel Art for Game Developers",
 			event_desc:
 				"Create a small sprite sheet and animate a character in a hands-on session.",
-			cover_image: null,
+			cover_path: null,
 			start_date: new Date("2026-12-29T14:00:00Z"),
 			end_date: new Date("2026-12-29T17:00:00Z"),
 			event_location: "Rabat - Creative Studio",
@@ -666,7 +692,8 @@ async function main() {
 		{
 			title: "Docker for Local Development",
 			event_desc: "Run a frontend, backend, and database together with Docker Compose.",
-			cover_image: "https://images.unsplash.com/photo-1515187029135-18ee286d815b",
+			cover_path:
+				"https://images.unsplash.com/photo-1515187029135-18ee286d815b?auto=format&fit=crop&w=1080&q=85",
 			start_date: new Date("2027-01-04T14:00:00Z"),
 			end_date: new Date("2027-01-04T17:00:00Z"),
 			event_location: "1337 Khouribga - Cluster 2",
@@ -681,7 +708,8 @@ async function main() {
 		{
 			title: "Community LAN Party",
 			event_desc: "Drop in for friendly team games and short community tournaments.",
-			cover_image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe",
+			cover_path:
+				"https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1080&q=85",
 			start_date: new Date("2027-01-08T16:00:00Z"),
 			end_date: new Date("2027-01-08T19:00:00Z"),
 			event_location: "Khouribga - Student Lounge",
@@ -696,7 +724,8 @@ async function main() {
 		{
 			title: "TypeScript for React Developers",
 			event_desc: "Practice typing component props, API responses, and custom hooks.",
-			cover_image: "https://images.unsplash.com/photo-1504384308090-c894fdcc538d",
+			cover_path:
+				"https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1080&q=85",
 			start_date: new Date("2027-01-09T10:00:00Z"),
 			end_date: new Date("2027-01-09T13:00:00Z"),
 			event_location: "Casablanca - Community Lab",
@@ -712,7 +741,8 @@ async function main() {
 			title: "Fighting Game Beginner Bracket",
 			event_desc:
 				"Learn basic controls, practice with a partner, and join a friendly bracket.",
-			cover_image: "https://images.unsplash.com/photo-1550745165-9bc0b252726f",
+			cover_path:
+				"https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1080&q=85",
 			start_date: new Date("2027-01-10T15:00:00Z"),
 			end_date: new Date("2027-01-10T18:00:00Z"),
 			event_location: "Marrakech - Gaming Lounge",
@@ -728,7 +758,7 @@ async function main() {
 			title: "Web Accessibility Clinic",
 			event_desc:
 				"Use keyboard navigation and a screen reader to review a sample event website.",
-			cover_image: null,
+			cover_path: null,
 			start_date: new Date("2027-01-12T14:00:00Z"),
 			end_date: new Date("2027-01-12T17:00:00Z"),
 			event_location: "Virtual / Online Stage",
@@ -744,7 +774,8 @@ async function main() {
 			title: "Co-op Puzzle Night",
 			event_desc:
 				"Solve short puzzle games in small teams. Come with friends or join a group on arrival.",
-			cover_image: "https://images.unsplash.com/photo-1534158914592-062992fbe900",
+			cover_path:
+				"https://images.unsplash.com/photo-1534158914592-062992fbe900?auto=format&fit=crop&w=1080&q=85",
 			start_date: new Date("2027-01-14T17:00:00Z"),
 			end_date: new Date("2027-01-14T20:00:00Z"),
 			event_location: "Rabat - Makerspace",
@@ -759,7 +790,8 @@ async function main() {
 		{
 			title: "Frontend Performance Lab",
 			event_desc: "Measure page load times, optimize event images, and compare the results.",
-			cover_image: "https://images.unsplash.com/photo-1515187029135-18ee286d815b",
+			cover_path:
+				"https://images.unsplash.com/photo-1515187029135-18ee286d815b?auto=format&fit=crop&w=1080&q=85",
 			start_date: new Date("2027-01-16T10:00:00Z"),
 			end_date: new Date("2027-01-16T13:00:00Z"),
 			event_location: "1337 Khouribga - Auditorium",
@@ -774,7 +806,7 @@ async function main() {
 		{
 			title: "Retro Arcade High Score Challenge",
 			event_desc: "Play classic arcade games and try to reach the weekly leaderboard.",
-			cover_image: null,
+			cover_path: null,
 			start_date: new Date("2027-01-17T14:00:00Z"),
 			end_date: new Date("2027-01-17T17:00:00Z"),
 			event_location: "Casablanca - Gaming Lounge",
@@ -790,7 +822,8 @@ async function main() {
 			title: "Build a Multilingual React Page",
 			event_desc:
 				"Add English, French, and Arabic translations and test the right-to-left layout.",
-			cover_image: "https://images.unsplash.com/photo-1504384308090-c894fdcc538d",
+			cover_path:
+				"https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1080&q=85",
 			start_date: new Date("2027-01-20T14:00:00Z"),
 			end_date: new Date("2027-01-20T17:00:00Z"),
 			event_location: "1337 Khouribga - Cluster 1",
@@ -805,7 +838,8 @@ async function main() {
 		{
 			title: "Game Audio Workshop",
 			event_desc: "Create sound effects for a small game and test them in a playable demo.",
-			cover_image: "https://images.unsplash.com/photo-1550745165-9bc0b252726f",
+			cover_path:
+				"https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1080&q=85",
 			start_date: new Date("2027-01-23T11:00:00Z"),
 			end_date: new Date("2027-01-23T14:00:00Z"),
 			event_location: "Marrakech - Creative Studio",
@@ -820,7 +854,7 @@ async function main() {
 		{
 			title: "Community Tech Meetup",
 			event_desc: "Meet local developers for an evening of practical talks and conversation.",
-			cover_image: null,
+			cover_path: null,
 			start_date: new Date(Date.now() + 2 * 60 * 60 * 1000),
 			end_date: new Date(Date.now() + 6 * 60 * 60 * 1000),
 			event_location: "Casablanca - Community Lab",

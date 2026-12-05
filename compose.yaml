@@ -163,6 +163,30 @@ services:
             timeout: 5s
             retries: 3
 
+    grafana:
+        image: grafana/grafana:13.3.2
+        container_name: grafana
+        environment:
+            GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER}
+            GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?Grafana password is required}
+            GF_AUTH_ANONYMOUS_ENABLED: "false"
+            GF_USERS_ALLOW_SIGN_UP: "false"
+            GF_SERVER_ROOT_URL: "https://localhost:8443/grafana/"
+            GF_SERVER_SERVE_FROM_SUB_PATH: "true"
+        volumes:
+            - grafana_data:/var/lib/grafana
+            - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+            - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+        networks:
+            - app-network
+        restart: unless-stopped
+        healthcheck:
+            test:
+                ["CMD", "wget", "-q", "-O", "/dev/null", "http://localhost:3000/grafana/api/health"]
+            interval: 30s
+            timeout: 5s
+            retries: 3
+
     postgres-exporter:
         image: quay.io/prometheuscommunity/postgres-exporter:v0.21.1
         container_name: postgres-exporter
@@ -210,6 +234,10 @@ volumes:
         name: postgres_data
     prometheus_data:
         name: prometheus_data
+    grafana_data:
+        name: grafana_data
+    redis_data:
+        name: redis_data
 
 networks:
     app-network:

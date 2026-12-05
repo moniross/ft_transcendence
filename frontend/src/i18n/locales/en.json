@@ -59,27 +59,55 @@
 		"avatar": "Avatar"
 	},
 	"BecomeOrganizer": {
-		"description": "Submit your application to become an event organizer. We review every request and reply by phone.",
-		"experienceLabel": "Previous experience",
-		"experiencePlaceholder": "Describe your previous event experience...",
+		"description": "Submit your application and a supporting PDF document to become an event organizer. Our team reviews every request.",
+		"documentChange": "Change PDF",
+		"documentChoose": "Click to choose a PDF file",
+		"documentEmpty": "The selected PDF file is empty.",
+		"documentHidePreview": "Hide preview",
+		"documentHint": "PDF only (max {{maxSize}} MB)",
+		"documentInvalidType": "Only PDF files are allowed.",
+		"documentLabel": "Supporting document (PDF)",
+		"documentOpenInNewTab": "Open in new tab",
+		"documentPreviewTitle": "Selected PDF preview",
+		"documentRemove": "Remove",
+		"documentRequired": "Please attach a PDF document.",
+		"documentShowPreview": "Preview",
+		"documentTooLarge": "PDF must be {{maxSize}} MB or smaller.",
 		"formTitle": "Your application",
 		"listHallsDescription": "Add your venues, photos and prices in one place.",
 		"listHallsTitle": "List your halls",
+		"loadError": "Failed to load your application status.",
 		"manageBookingsDescription": "See every request and answer clients quickly.",
 		"manageBookingsTitle": "Manage bookings",
-		"organizationNameLabel": "Organization name",
-		"organizationNamePlaceholder": "Your organization",
-		"phoneLabel": "Phone number",
-		"phonePlaceholder": "+212 ...",
-		"privacyNote": "We only use your details to review this application.",
+		"openPdfError": "Failed to open the submitted PDF.",
+		"openSubmittedPdf": "Open submitted PDF",
+		"pdfGuideIntro": "Include a short PDF that helps our team verify your request:",
+		"pdfGuideItemActivity": "Your organization or activity name and contact information.",
+		"pdfGuideItemExperience": "A brief summary of past events or the types of events you plan to host.",
+		"pdfGuideItemIdentity": "Proof of identity or authorization to organize events (e.g., registration or venue document).",
+		"pdfGuideTitle": "What should the PDF contain?",
+		"privacyNote": "We only use your details and PDF to review this application.",
 		"reachClientsDescription": "Families and companies find your events on the platform.",
 		"reachClientsTitle": "Reach more clients",
 		"reasonLabel": "Why do you want to become an organizer?",
 		"reasonPlaceholder": "Tell us why...",
+		"reasonRequired": "Please tell us why you want to become an organizer.",
+		"status": {
+			"approved": "Approved",
+			"pending": "Pending review",
+			"rejected": "Rejected"
+		},
+		"statusCardTitle": "Application status",
 		"submit": "Submit",
-		"successMessage": "Thank you for applying. We will review your application and contact you soon.",
+		"submitError": "Failed to submit your application. Please try again.",
+		"submittedOn": "Submitted on {{date}}",
+		"successMessage": "Thank you for applying. We will review your application soon.",
 		"successTitle": "Application submitted!",
-		"title": "Become an Organizer"
+		"title": "Become an Organizer",
+		"uploading": "Uploading PDF...",
+		"withdraw": "Withdraw application",
+		"withdrawError": "Failed to withdraw your application.",
+		"withdrawSuccess": "Application withdrawn."
 	},
 	"CheckIn": {
 		"alreadyUsed": "This ticket has already been used or cancelled.",
@@ -165,6 +193,115 @@
 			"required": "This field is required.",
 			"invalidEmail": "Enter a valid email address.",
 			"invalidPhone": "Enter a Moroccan mobile number, for example 0612345678."
+		}
+	},
+	"EventForm": {
+		"sections": {
+			"generalTitle": "General Details",
+			"generalDescription": "Title, category, and event description.",
+			"dateTitle": "Date & Location",
+			"dateDescription": "When and where will your event take place?",
+			"ticketsTitle": "Tickets & Capacity",
+			"ticketsDescription": "Configure ticket pricing and optional attendance limits.",
+			"mediaTitle": "Event Media",
+			"mediaDescription": "Upload a cover image to make your event stand out (JPEG, PNG, or WebP, max 3 MB)."
+		},
+		"fields": {
+			"title": "Event Title",
+			"titlePlaceholder": "e.g. Summer Music Festival 2026",
+			"category": "Category",
+			"categoryLoading": "Loading categories...",
+			"categoryPlaceholder": "Select a category",
+			"description": "Description",
+			"descriptionPlaceholder": "Tell attendees what this event is about...",
+			"startDate": "Start Date & Time",
+			"endDate": "End Date & Time",
+			"location": "Venue / Location",
+			"locationPlaceholder": "e.g. Grand Theatre, Casablanca or Online (Zoom)",
+			"free": "This is a free event",
+			"freeHint": "Toggle off if you wish to sell paid tickets for this event.",
+			"price": "Ticket Price (MAD)",
+			"priceDisabled": "Disabled because event is free",
+			"priceHint": "Price per attendee ticket",
+			"capacity": "Maximum Capacity",
+			"capacityPlaceholder": "e.g. 250 (leave empty for unlimited)",
+			"capacityHint": "Optional attendance limit. Leave empty for unlimited.",
+			"coverAlt": "Event cover preview"
+		},
+		"media": {
+			"change": "Change Image",
+			"remove": "Remove",
+			"uploadTitle": "Click to upload cover image",
+			"uploadHint": "PNG, JPG, or WebP (max 3 MB)",
+			"previewError": "Failed to load preview",
+			"invalidType": "Only JPEG, PNG, and WebP images are allowed",
+			"empty": "The selected image file is empty",
+			"tooLarge": "Image must be smaller than 3MB"
+		},
+		"actions": {
+			"cancel": "Cancel",
+			"saveDraft": "Save as Draft",
+			"saveChanges": "Save Changes",
+			"submit": "Submit for Review"
+		},
+		"toasts": {
+			"updatedAndSubmitted": "Event updated and submitted for review!",
+			"submitted": "Event submitted for review successfully!",
+			"updated": "Event updated successfully!",
+			"draftSaved": "Event saved as draft successfully!"
+		},
+		"errors": {
+			"categories": "Failed to load categories",
+			"updateFailed": "Failed to update event. Please try again.",
+			"createFailed": "Failed to create event. Please try again.",
+			"unexpected": "An unexpected error occurred. Please try again.",
+			"submitFailed": "Changes saved, but failed to submit for review."
+		},
+		"validation": {
+			"titleRequired": "Title is required",
+			"titleMin": "Title must be at least 3 characters",
+			"titleMax": "Title must be less than 255 characters",
+			"categoryRequired": "Please select a category",
+			"descriptionMax": "Description must be less than 1000 characters",
+			"invalidImage": "Invalid image URL or upload path",
+			"startRequired": "Start date is required",
+			"endRequired": "End date is required",
+			"invalidDate": "Invalid date format",
+			"locationRequired": "Location is required",
+			"locationMax": "Location must be less than 255 characters",
+			"capacityInteger": "Capacity must be an integer",
+			"capacityPositive": "Capacity must be greater than 0",
+			"priceNumber": "Price must be a number",
+			"priceNegative": "Price cannot be negative",
+			"endBeforeStart": "End date must be after start date",
+			"startInFuture": "Event start date must be in the future",
+			"endInFuture": "Event end date must be in the future"
+		}
+	},
+	"OrganizerTips": {
+		"title": "Organizer Tips",
+		"description": "Best practices for a great event listing",
+		"items": {
+			"image": {
+				"title": "Use a high-quality cover",
+				"body": "Pick a horizontal (16:9) image of at least 1280×720 px. Clear, vibrant photos convert significantly better than blurry or text-heavy banners."
+			},
+			"title": {
+				"title": "Write a compelling title",
+				"body": "Keep it under 60 characters. Lead with the most exciting word — the event name, artist, or theme — so it stands out in search results and listings."
+			},
+			"description": {
+				"title": "Describe what attendees gain",
+				"body": "Answer the 5 Ws: who, what, when, where, why. Bullet key highlights first, then add context. Avoid walls of text — most readers scan."
+			},
+			"location": {
+				"title": "Be specific about the venue",
+				"body": "Include the full address or a recognizable landmark. For online events, write \"Online\" and add the platform (Zoom, Google Meet…) in the description."
+			},
+			"pricing": {
+				"title": "Price your tickets fairly",
+				"body": "Free events attract wider audiences but may see higher no-show rates. If charging, justify the value clearly in your description to reduce cart abandonment."
+			}
 		}
 	},
 	"EventFilters": {
@@ -287,7 +424,6 @@
 		"emailLabel": "Email Address",
 		"emailPlaceholder": "you@example.com",
 		"failedTitle": "Sign-in Failed",
-		"forgotPassword": "Forgot Password?",
 		"googleFailedTitle": "Google authentication failed",
 		"hidePassword": "Hide password",
 		"invalidCredentials": "Invalid credentials. Please try again.",
@@ -417,11 +553,15 @@
 		"chooseBanner": "Choose banner",
 		"editAvatar": "Edit avatar",
 		"editBanner": "Edit banner",
+		"imageEmpty": "The selected image file is empty.",
+		"imageInvalidType": "Only JPEG, PNG, and WebP images are allowed.",
 		"imageRemoveSuccess": "Image removed.",
+		"imageTooLarge": "Image must be {{maxSize}} MB or smaller.",
 		"imageUploadSuccess": "Image saved.",
 		"removeAvatar": "Remove avatar",
 		"removeBanner": "Remove banner",
-		"saveImage": "Save image"
+		"saveImage": "Save image",
+		"uploading": "Uploading image..."
 	},
 	"ProfileMenu": {
 		"createEvent": "Create event",
@@ -480,7 +620,27 @@
 		"systemStatus": "System Status",
 		"users": "Users",
 		"events": "Events",
+		"organizerApplications": "Organizer Applications",
 		"workspace": "Workspace"
+	},
+	"AdminApplications": {
+		"badge": "Platform management",
+		"title": "Organizer Applications",
+		"subtitle": "Review organizer requests, inspect submitted PDFs, and approve or reject applications.",
+		"tableAria": "Organizer applications table",
+		"tableApplicant": "Applicant",
+		"tableReason": "Reason",
+		"tableDate": "Submitted",
+		"tableStatus": "Status",
+		"tableDocument": "Document",
+		"tableActions": "Actions",
+		"openPdf": "Open PDF",
+		"openPdfError": "Failed to open the application PDF.",
+		"actionApprove": "Approve",
+		"actionReject": "Reject",
+		"emptyMessage": "No organizer applications found.",
+		"errorLoadFailed": "Failed to load organizer applications.",
+		"errorActionFailed": "Failed to update application status."
 	},
 	"AdminUsers": {
 		"headerBadge": "Platform management",
@@ -742,6 +902,16 @@
 		"title": "Create New Event",
 		"subtitle": "Fill in the details below to organize and publish your event.",
 		"backToEvents": "Back to Events"
+	},
+	"EditEvent": {
+		"badge": "EVENT EDITING",
+		"title": "Edit Event",
+		"backToEvents": "Back to Events",
+		"loading": "Loading event…",
+		"loadError": "Could not load this event.",
+		"rejectionTitle": "Rejected by an admin",
+		"ineligibleTitle": "This event cannot be edited",
+		"ineligibleBody": "Only draft and rejected events can be edited. Published and completed events are read-only."
 	},
 	"Notifications": {
 		"title": "Notifications",

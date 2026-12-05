@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 import { LuCalendar } from "react-icons/lu";
 import { useNavigate } from "react-router-dom";
 
+import { EventCoverImage } from "@/components/events/EventCoverImage";
 import { Button, Chip } from "@/components/ui";
 import { statusMap } from "@/components/layout/dashboard/constants";
 import { DashboardEventsSection } from "@/components/layout/dashboard/DashboardEventsSection";
@@ -64,9 +65,10 @@ export const NeedsAttentionSection = ({
 					>
 						<div className="flex min-w-0 flex-1 flex-col gap-2">
 							<div className="flex items-start gap-3">
-								{event.cover_image && (
-									<img
-										src={event.cover_image}
+								{event.cover_path && (
+									<EventCoverImage
+										src={event.cover_path}
+										isPublished={event.event_status === "published"}
 										alt={t("NeedsAttentionSection.coverAlt")}
 										className="size-11 shrink-0 rounded-lg object-cover"
 									/>
@@ -121,7 +123,11 @@ export const NeedsAttentionSection = ({
 								<Button
 									variant="secondary"
 									size="sm"
-									onClick={() => navigate(`/dashboard/events/${event.id}/edit`)}
+									onClick={() =>
+										navigate(
+											ROUTES.DASHBOARD_EDIT_EVENT.replace(":id", event.id),
+										)
+									}
 								>
 									{t("NeedsAttentionSection.actionEdit")}
 								</Button>

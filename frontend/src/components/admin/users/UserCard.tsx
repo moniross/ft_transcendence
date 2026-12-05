@@ -37,7 +37,11 @@ export const UserCard = ({
 		<Card className="rounded-xl border-thin border-default bg-surface-raised p-4 shadow-sm">
 			<Card.Header className="flex items-start justify-between gap-3 p-0">
 				<div className="flex items-center gap-3 min-w-0">
-					<Avatar name={user.display_name} src={user.avatar_url ?? undefined} size="md" />
+					<Avatar
+						name={user.display_name}
+						src={user.avatar_path ?? undefined}
+						size="md"
+					/>
 					<div className="flex flex-col min-w-0">
 						<Card.Title className="font-semibold text-default text-sm truncate">
 							{user.display_name}

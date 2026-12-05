@@ -75,7 +75,7 @@ export const UserDetailsModal = ({ user, onClose, isCurrent }: UserDetailsModalP
 							<div className="flex items-center gap-4 rounded-xl bg-surface-raised p-4 border-thin border-default">
 								<Avatar
 									name={displayData.display_name}
-									src={displayData.avatar_url ?? undefined}
+									src={displayData.avatar_path ?? undefined}
 									size="lg"
 								/>
 								<div className="flex flex-col min-w-0 flex-1">

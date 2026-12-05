@@ -178,7 +178,7 @@ export const Login = () => {
 					<FieldError>{fieldErrors.password}</FieldError>
 				</TextField>
 
-				<div className="flex justify-between items-center text-md pt-1">
+				<div className="flex items-center text-md pt-1">
 					<Checkbox name="remember" isSelected={rememberMe} onChange={setRememberMe}>
 						<Checkbox.Content className="text-secondary text-md gap-2.5">
 							<Checkbox.Control className="border border-default rounded-sm before:rounded-sm">
@@ -187,12 +187,6 @@ export const Login = () => {
 							<span className="text-md">{t("Login.rememberMe")}</span>
 						</Checkbox.Content>
 					</Checkbox>
-					<Link
-						to={ROUTES.FORGET_PASSWORD}
-						className="text-primary hover:underline font-medium"
-					>
-						{t("Login.forgotPassword")}
-					</Link>
 				</div>
 
 				<Button type="submit" size="lg" isPending={loading} className="w-full">

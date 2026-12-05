@@ -21,6 +21,7 @@ const Dashboard = lazy(() => import("@/pages/organizer/Dashboard"));
 const AdminDashboard = lazy(() => import("@/pages/admin/AdminDashboard"));
 const Users = lazy(() => import("@/pages/admin/Users"));
 const AdminEvents = lazy(() => import("@/pages/admin/Events"));
+const AdminOrganizerApplications = lazy(() => import("@/pages/admin/OrganizerApplications"));
 const SystemStatus = lazy(() => import("@/pages/admin/SystemStatus"));
 const DesignSystemPreview = lazy(() => import("@/pages/internal-tools/DesignSystemPreview"));
 const Login = lazy(() => import("@/pages/auth/Login"));
@@ -30,6 +31,7 @@ const Terms = lazy(() => import("@/pages/legal/Terms"));
 const Privacy = lazy(() => import("@/pages/legal/Privacy"));
 const NotFound = lazy(() => import("@/pages/errors/NotFound"));
 const MyEvents = lazy(() => import("@/pages/organizer/MyEvents"));
+const EditEvent = lazy(() => import("@/pages/organizer/EditEvent"));
 const CheckIn = lazy(() => import("@/pages/organizer/CheckIn"));
 
 const EventRedirect = () => {
@@ -90,7 +92,7 @@ const App = () => {
 						<Route
 							path={ROUTES.BECOME_ORGANIZER}
 							element={
-								<ProtectedRoute>
+								<ProtectedRoute allowedRoles={["USER"]}>
 									<BecomeOrganizer />
 								</ProtectedRoute>
 							}
@@ -105,6 +107,7 @@ const App = () => {
 							<Route path={ROUTES.DASHBOARD} element={<Dashboard />} />
 							<Route path={ROUTES.DASHBOARD_MY_EVENTS} element={<MyEvents />} />
 							<Route path={ROUTES.DASHBOARD_CREATE_EVENT} element={<CreateEvent />} />
+							<Route path={ROUTES.DASHBOARD_EDIT_EVENT} element={<EditEvent />} />
 							<Route path={ROUTES.DASHBOARD_MY_TICKETS} element={<CheckIn />} />
 						</Route>
 						<Route
@@ -117,6 +120,10 @@ const App = () => {
 							<Route path={ROUTES.ADMIN_DASHBOARD} element={<AdminDashboard />} />
 							<Route path={ROUTES.ADMIN_USERS} element={<Users />} />
 							<Route path={ROUTES.ADMIN_EVENTS} element={<AdminEvents />} />
+							<Route
+								path={ROUTES.ADMIN_ORGANIZER_APPLICATIONS}
+								element={<AdminOrganizerApplications />}
+							/>
 							<Route path={ROUTES.SYSTEM_STATUS} element={<SystemStatus />} />
 						</Route>
 						<Route path={ROUTES.DESIGN_SYSTEM} element={<DesignSystemPreview />} />

@@ -61,23 +61,19 @@ const baseEventSchema = z.object({
 		.optional()
 		.nullable(),
 
-	coverImage: z
+	coverPath: z
 		.string()
 		.trim()
-		.refine((val) => !val || val.startsWith("/api/uploads/") || /^https?:\/\//.test(val), {
+		.refine((val) => !val || val.startsWith("/api/uploads/events/"), {
 			message: "Invalid image URL or upload path",
 		})
 		.optional()
 		.nullable()
 		.or(z.literal("")),
 
-	startDate: z.iso.datetime("Invalid date format").refine((date) => new Date(date) > new Date(), {
-		message: "Event start date must be in the future",
-	}),
+	startDate: z.iso.datetime("Invalid date format"),
 
-	endDate: z.iso.datetime("Invalid date format").refine((date) => new Date(date) > new Date(), {
-		message: "Event end date must be in the future",
-	}),
+	endDate: z.iso.datetime("Invalid date format"),
 
 	eventLocation: z
 		.string()
@@ -100,6 +96,14 @@ const baseEventSchema = z.object({
 export const createEventSchema = baseEventSchema
 	.extend({
 		price: z.number().min(0, "Price cannot be negative").max(999999).default(0),
+	})
+	.refine((data) => new Date(data.startDate) > new Date(), {
+		message: "Event start date must be in the future",
+		path: ["startDate"],
+	})
+	.refine((data) => new Date(data.endDate) > new Date(), {
+		message: "Event end date must be in the future",
+		path: ["endDate"],
 	})
 	.refine((data) => new Date(data.endDate) > new Date(data.startDate), {
 		message: "End date must be after start date",

@@ -1,3 +1,4 @@
+import { EventCoverImage } from "@/components/events/EventCoverImage";
 import { Chip, ResultsState } from "@/components/ui";
 import { Table } from "@heroui/react";
 import { useTranslation } from "react-i18next";
@@ -98,9 +99,13 @@ export const DataTable = ({
 										<Table.Row key={eventInfo.id}>
 											<Table.Cell className="font-medium">
 												<div className="flex items-center gap-3">
-													{eventInfo.cover_image && (
-														<img
-															src={eventInfo.cover_image}
+													{eventInfo.cover_path && (
+														<EventCoverImage
+															src={eventInfo.cover_path}
+															isPublished={
+																eventInfo.event_status ===
+																"published"
+															}
 															alt={t("DataTable.coverAlt")}
 															className="size-10 rounded-lg object-cover"
 														/>

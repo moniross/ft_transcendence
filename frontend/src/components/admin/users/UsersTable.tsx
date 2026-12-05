@@ -87,7 +87,7 @@ export const UsersTable = ({
 												<div className="flex items-center gap-3">
 													<Avatar
 														name={user.display_name}
-														src={user.avatar_url ?? undefined}
+														src={user.avatar_path ?? undefined}
 														size="md"
 													/>
 													<div className="flex flex-col min-w-0">

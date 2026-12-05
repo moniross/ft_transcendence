@@ -17,13 +17,17 @@ import type { ProfileInput } from "@/validations/userValidation";
 export const useProfile = () => {
 	const { user, updateUser } = useAuth();
 	const [isSaving, setIsSaving] = useState(false);
+	const [uploadProgress, setUploadProgress] = useState<number | null>(null);
 	const [error, setError] = useState<string | null>(null);
 
 	const clearError = () => setError(null);
 
-	const runUpdate = async (request: () => Promise<UpdatedUserFields>) => {
+	const runUpdate = async (request: () => Promise<UpdatedUserFields>, trackProgress = false) => {
 		setIsSaving(true);
 		clearError();
+		if (trackProgress) {
+			setUploadProgress(0);
+		}
 
 		try {
 			const updatedUser = await request();
@@ -34,19 +38,24 @@ export const useProfile = () => {
 			return false;
 		} finally {
 			setIsSaving(false);
+			if (trackProgress) {
+				setUploadProgress(null);
+			}
 		}
 	};
 
 	return {
 		user,
 		isSaving,
+		uploadProgress,
 		error,
+		setError,
 		clearError,
 		saveProfile: (data: ProfileInput) => runUpdate(() => updateMyProfile(data)),
 		savePreferences: (data: PreferencesInput) => runUpdate(() => updateMyPreferences(data)),
-		saveAvatar: (file: File) => runUpdate(() => updateMyAvatar(file)),
+		saveAvatar: (file: File) => runUpdate(() => updateMyAvatar(file, setUploadProgress), true),
 		removeAvatar: () => runUpdate(() => removeMyAvatar()),
-		saveBanner: (file: File) => runUpdate(() => updateMyBanner(file)),
+		saveBanner: (file: File) => runUpdate(() => updateMyBanner(file, setUploadProgress), true),
 		removeBanner: () => runUpdate(() => removeMyBanner()),
 	};
 };

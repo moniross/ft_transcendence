@@ -18,7 +18,7 @@ const eventWithDetailsSelect = {
 	id: true,
 	title: true,
 	event_desc: true,
-	cover_image: true,
+	cover_path: true,
 	start_date: true,
 	end_date: true,
 	event_location: true,
@@ -26,6 +26,7 @@ const eventWithDetailsSelect = {
 	remaining_tickets: true,
 	price: true,
 	event_status: true,
+	rejection_reason: true,
 	organizer_id: true,
 	category_id: true,
 	created_at: true,
@@ -38,7 +39,7 @@ const eventWithDetailsSelect = {
 	users: {
 		select: {
 			display_name: true,
-			avatar_url: true,
+			avatar_path: true,
 			email: true,
 		},
 	},
@@ -151,7 +152,7 @@ async function fetchEventsByOrganizer(organizerId: string): Promise<OrganizerEve
 			id: true,
 			title: true,
 			event_desc: true,
-			cover_image: true,
+			cover_path: true,
 			start_date: true,
 			end_date: true,
 			event_location: true,
@@ -192,10 +193,33 @@ async function fetchEventById(id: string): Promise<EventWithDetails | null> {
 	};
 }
 
+async function removeCoverIfUnused(coverUrl: string | null | undefined): Promise<void> {
+	if (!coverUrl) {
+		return;
+	}
+	try {
+		const referenced = await prisma.events.findFirst({
+			where: { cover_path: coverUrl },
+			select: { id: true },
+		});
+		if (!referenced) {
+			await removeImage(coverUrl, "cover");
+		}
+	} catch (err: unknown) {
+		console.error("Failed to check cover image references", err);
+	}
+}
+
+async function cleanupUnusedCover(coverPath: unknown): Promise<void> {
+	if (typeof coverPath === "string" && coverPath.length > 0) {
+		await removeCoverIfUnused(coverPath);
+	}
+}
+
 async function createEventRecord({
 	title,
 	eventDesc = null,
-	coverImage = null,
+	coverPath = null,
 	startDate,
 	endDate,
 	eventLocation,
@@ -204,71 +228,95 @@ async function createEventRecord({
 	categoryId = null,
 	organizerId,
 }: CreateEventParams): Promise<Event> {
-	const event = await prisma.events.create({
-		data: {
-			title,
-			event_desc: eventDesc,
-			cover_image: coverImage,
-			start_date: startDate,
-			end_date: endDate,
-			event_location: eventLocation,
-			event_capacity: eventCapacity,
-			remaining_tickets: eventCapacity ?? null,
-			price,
-			category_id: categoryId,
-			organizer_id: organizerId,
-		},
-	});
-	return {
-		...event,
-		price: event.price.toString(),
-	};
+	try {
+		const event = await prisma.events.create({
+			data: {
+				title,
+				event_desc: eventDesc,
+				cover_path: coverPath,
+				start_date: startDate,
+				end_date: endDate,
+				event_location: eventLocation,
+				event_capacity: eventCapacity,
+				remaining_tickets: eventCapacity ?? null,
+				price,
+				category_id: categoryId,
+				organizer_id: organizerId,
+			},
+		});
+		return {
+			...event,
+			price: event.price.toString(),
+		};
+	} catch (err: unknown) {
+		await removeCoverIfUnused(coverPath);
+		throw err;
+	}
 }
 
 async function updateEventRecord(id: string, data: Partial<CreateEventParams>): Promise<Event> {
-	const updatedEvent = await prisma.$transaction(async (tx) => {
-		let remainingTickets: number | null | undefined;
+	const existing = await prisma.events.findUnique({
+		where: { id },
+		select: { cover_path: true },
+	});
+	const previousCover = existing?.cover_path ?? null;
+	const hasCoverChange = data.coverPath !== undefined && data.coverPath !== previousCover;
 
-		if (data.eventCapacity !== undefined) {
-			if (data.eventCapacity === null) {
-				remainingTickets = null;
-			} else {
-				const soldTickets = await tx.tickets.count({
-					where: {
-						event_id: id,
-						status: { not: ticket_status.cancelled },
-					},
-				});
-				remainingTickets = calculateRemainingTickets(data.eventCapacity, soldTickets);
+	try {
+		const updatedEvent = await prisma.$transaction(async (tx) => {
+			let remainingTickets: number | null | undefined;
+
+			if (data.eventCapacity !== undefined) {
+				if (data.eventCapacity === null) {
+					remainingTickets = null;
+				} else {
+					const soldTickets = await tx.tickets.count({
+						where: {
+							event_id: id,
+							status: { not: ticket_status.cancelled },
+						},
+					});
+					remainingTickets = calculateRemainingTickets(data.eventCapacity, soldTickets);
+				}
 			}
+
+			return tx.events.update({
+				where: { id },
+				data: {
+					title: data.title,
+					event_desc: data.eventDesc,
+					cover_path: data.coverPath,
+					start_date: data.startDate,
+					end_date: data.endDate,
+					event_location: data.eventLocation,
+					event_capacity: data.eventCapacity,
+					remaining_tickets: remainingTickets,
+					price: data.price,
+					category_id: data.categoryId,
+				},
+			});
+		});
+
+		if (hasCoverChange) {
+			await removeCoverIfUnused(previousCover);
 		}
 
-		return tx.events.update({
-			where: { id },
-			data: {
-				title: data.title,
-				event_desc: data.eventDesc,
-				cover_image: data.coverImage,
-				start_date: data.startDate,
-				end_date: data.endDate,
-				event_location: data.eventLocation,
-				event_capacity: data.eventCapacity,
-				remaining_tickets: remainingTickets,
-				price: data.price,
-				category_id: data.categoryId,
-			},
-		});
-	});
-	return { ...updatedEvent, price: updatedEvent.price.toString() };
+		return { ...updatedEvent, price: updatedEvent.price.toString() };
+	} catch (err: unknown) {
+		if (hasCoverChange) {
+			await removeCoverIfUnused(data.coverPath);
+		}
+		throw err;
+	}
 }
 
 async function deleteEventRecord(id: string): Promise<{ id: string } | null> {
 	try {
 		const event = await prisma.events.delete({
 			where: { id },
-			select: { id: true, cover_image: true },
+			select: { id: true, cover_path: true },
 		});
-		await removeImage(event.cover_image, "cover");
+		await removeImage(event.cover_path, "cover");
 		return { id: event.id };
 	} catch (err: unknown) {
 		if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2025") {
@@ -396,4 +444,6 @@ export {
 	publishEventRecord,
 	unpublishEventRecord,
 	autoCompleteEvent,
+	removeCoverIfUnused,
+	cleanupUnusedCover,
 };

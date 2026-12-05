@@ -8,6 +8,8 @@ import type {
 	CreateEventInput,
 } from "@/types";
 
+import { createUploadProgressHandler, type UploadProgressCallback } from "@/utils/uploadProgress";
+
 import api from "./api";
 
 type EventResponse = ApiSuccessResponse<Event>;
@@ -22,6 +24,14 @@ const defaultMeta: EventPageMeta = {
 
 const createEvent = async (data: CreateEventInput): Promise<Event> => {
 	const response = await api.post<EventResponse>("/api/events", data);
+	return response.data.data;
+};
+
+const updateEvent = async (
+	id: string,
+	data: Partial<CreateEventInput>,
+): Promise<Pick<Event, "id">> => {
+	const response = await api.put<EventResponse>(`/api/events/${id}`, data);
 	return response.data.data;
 };
 
@@ -71,13 +81,19 @@ const deleteEvent = async (id: string): Promise<void> => {
 	await api.delete(`/api/events/${id}`);
 };
 
-const uploadEventCover = async (file: File): Promise<string> => {
+const uploadEventCover = async (
+	file: File,
+	onProgress?: UploadProgressCallback,
+): Promise<string> => {
 	const formData = new FormData();
 	formData.append("image", file);
 
 	const response = await api.post<ApiSuccessResponse<{ url: string }>>(
 		"/api/events/upload-cover",
 		formData,
+		{
+			onUploadProgress: createUploadProgressHandler(onProgress),
+		},
 	);
 	return response.data.data.url;
 };
@@ -93,4 +109,5 @@ export {
 	UnpublishEvent,
 	deleteEvent,
 	uploadEventCover,
+	updateEvent,
 };

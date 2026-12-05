@@ -51,7 +51,7 @@ const EventCardContainer = ({
 	const { language } = useLanguage();
 	const [failedImage, setFailedImage] = useState<string | null>(null);
 
-	const cover = event.cover_image;
+	const cover = event.cover_path;
 	const startDate = event.start_date ? formatDate(event.start_date, language) : null;
 	const price =
 		Number(event.price) === 0 ? t("EventCard.free") : formatPrice(event.price, language);

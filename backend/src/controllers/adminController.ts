@@ -22,6 +22,9 @@ import {
 	fetchOverview,
 	fetchActivity,
 	fetchEvents,
+	adminFetchOrganizerApplications,
+	adminApproveOrganizerApplication,
+	adminRejectOrganizerApplication,
 } from "../services/adminService.js";
 import { uuidSchema } from "../validations/globalValidation.js";
 import {
@@ -439,6 +442,72 @@ async function adminDashboard(req: Request, res: Response): Promise<void> {
 	}
 }
 
+async function adminGetOrganizerApplications(_req: Request, res: Response) {
+	try {
+		const applications = await adminFetchOrganizerApplications();
+		res.status(200).json({ status: "success", data: applications });
+	} catch (err: unknown) {
+		if (err instanceof Error) {
+			console.error(err.message);
+		}
+		res.status(500).json({ status: "error", message: "internal server error" });
+	}
+}
+
+async function adminApproveApplication(req: Request, res: Response) {
+	try {
+		const parsedId = uuidSchema.safeParse(req.params.id);
+		if (!parsedId.success) {
+			return res.status(400).json({ status: "error", message: "Invalid application id" });
+		}
+
+		const result = await adminApproveOrganizerApplication(parsedId.data);
+		if (!result) {
+			return res.status(404).json({ status: "error", message: "application not found" });
+		}
+		if (result === "NOT_PENDING") {
+			return res.status(400).json({
+				status: "error",
+				message: "Application must be in pending status to be approved",
+			});
+		}
+
+		res.status(200).json({ status: "success", data: result });
+	} catch (err: unknown) {
+		if (err instanceof Error) {
+			console.error(err.message);
+		}
+		res.status(500).json({ status: "error", message: "internal server error" });
+	}
+}
+
+async function adminRejectApplication(req: Request, res: Response) {
+	try {
+		const parsedId = uuidSchema.safeParse(req.params.id);
+		if (!parsedId.success) {
+			return res.status(400).json({ status: "error", message: "Invalid application id" });
+		}
+
+		const result = await adminRejectOrganizerApplication(parsedId.data);
+		if (!result) {
+			return res.status(404).json({ status: "error", message: "application not found" });
+		}
+		if (result === "NOT_PENDING") {
+			return res.status(400).json({
+				status: "error",
+				message: "Application must be in pending status to be rejected",
+			});
+		}
+
+		res.status(200).json({ status: "success", data: result });
+	} catch (err: unknown) {
+		if (err instanceof Error) {
+			console.error(err.message);
+		}
+		res.status(500).json({ status: "error", message: "internal server error" });
+	}
+}
+
 export {
 	adminGetUsers,
 	adminGetUser,
@@ -454,4 +523,7 @@ export {
 	adminDeleteEvent,
 	adminGetStatus,
 	adminDashboard,
+	adminGetOrganizerApplications,
+	adminApproveApplication,
+	adminRejectApplication,
 };

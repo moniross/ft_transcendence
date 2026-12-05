@@ -8,6 +8,7 @@ import {
 	submitEventRecord,
 	publishEventRecord,
 	unpublishEventRecord,
+	cleanupUnusedCover,
 } from "../services/eventService.js";
 import {
 	createEventSchema,
@@ -78,8 +79,9 @@ async function getEvent(req: Request, res: Response) {
 		}
 		const isPublic = event.event_status === "published";
 		const isOwner = req.user && req.user.id === event.organizer_id;
+		const isAdmin = req.user?.role === "ADMIN";
 
-		if (!isPublic && !isOwner) {
+		if (!isPublic && !isOwner && !isAdmin) {
 			return res.status(404).json({ status: "error", message: "Event not found" });
 		}
 		res.status(200).json({ status: "success", data: event });
@@ -95,6 +97,7 @@ async function createEvent(req: Request, res: Response) {
 	try {
 		const parsedData = createEventSchema.safeParse(req.body);
 		if (!parsedData.success) {
+			await cleanupUnusedCover(req.body?.coverPath);
 			return res
 				.status(400)
 				.json({ status: "error", message: parsedData.error.issues[0].message });
@@ -139,6 +142,7 @@ async function updateEvent(req: Request, res: Response) {
 		}
 		const parsedData = updateEventSchema.safeParse(req.body);
 		if (!parsedData.success) {
+			await cleanupUnusedCover(req.body?.coverPath);
 			return res
 				.status(400)
 				.json({ status: "error", message: parsedData.error.issues[0].message });
@@ -146,9 +150,24 @@ async function updateEvent(req: Request, res: Response) {
 		if (Object.keys(parsedData.data).length === 0) {
 			return res.status(400).json({ status: "error", message: "No data provided to update" });
 		}
+		const toMinutes = (value: string | Date) => Math.floor(new Date(value).getTime() / 60000);
+		const isPastDateChange = (next: string | undefined, current: Date) =>
+			next !== undefined &&
+			new Date(next) <= new Date() &&
+			toMinutes(next) !== toMinutes(current);
+		if (
+			isPastDateChange(parsedData.data.startDate, event.start_date) ||
+			isPastDateChange(parsedData.data.endDate, event.end_date)
+		) {
+			return res.status(400).json({
+				status: "error",
+				message: "Event dates can only be moved to the future",
+			});
+		}
 		const start = new Date(parsedData.data.startDate || event.start_date);
 		const end = new Date(parsedData.data.endDate || event.end_date);
 		if (end <= start) {
+			await cleanupUnusedCover(parsedData.data.coverPath);
 			return res.status(400).json({
 				status: "error",
 				message: "End date must be after start date",
@@ -331,6 +350,9 @@ async function uploadCover(req: Request, res: Response) {
 			data: { url: imageUrl },
 		});
 	} catch (err: unknown) {
+		if (err instanceof AppError) {
+			return res.status(err.statusCode).json({ status: "error", message: err.message });
+		}
 		if (err instanceof Error) {
 			console.error(err.message);
 		}

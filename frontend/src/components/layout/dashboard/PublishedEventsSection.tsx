@@ -58,9 +58,9 @@ export const PublishedEventsSection = ({ events, resultsStatus }: PublishedEvent
 							className="flex flex-col gap-3 py-3.5 first:pt-0 last:pb-0 sm:flex-row sm:items-center sm:justify-between"
 						>
 							<div className="flex min-w-0 flex-1 items-start gap-3">
-								{event.cover_image && (
+								{event.cover_path && (
 									<img
-										src={event.cover_image}
+										src={event.cover_path}
 										alt={t("PublishedEventsSection.coverAlt")}
 										className="size-11 shrink-0 rounded-lg object-cover"
 									/>

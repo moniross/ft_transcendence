@@ -1,4 +1,5 @@
 import { Modal } from "@heroui/react";
+import { EventCoverImage } from "@/components/events/EventCoverImage";
 import { Avatar, Chip, Button } from "@/components/ui";
 import { useTranslation } from "react-i18next";
 import { useLanguage } from "@/hooks/language/useLanguage";
@@ -49,9 +50,10 @@ export const EventDetailsModal = ({ event, onClose }: EventDetailsModalProps) =>
 						</Modal.Header>
 
 						<Modal.Body className="flex flex-col gap-5 p-0 py-2">
-							{event.cover_image && (
-								<img
-									src={event.cover_image}
+							{event.cover_path && (
+								<EventCoverImage
+									src={event.cover_path}
+									isPublished={event.event_status === "published"}
 									alt={event.title}
 									className="w-full h-48 rounded-xl object-cover border-thin border-default"
 								/>
@@ -60,7 +62,7 @@ export const EventDetailsModal = ({ event, onClose }: EventDetailsModalProps) =>
 							<div className="flex items-center gap-3 rounded-xl bg-surface-raised p-4 border-thin border-default">
 								<Avatar
 									name={event.users.display_name}
-									src={event.users.avatar_url ?? undefined}
+									src={event.users.avatar_path ?? undefined}
 									size="md"
 								/>
 								<div className="flex flex-col min-w-0 flex-1">

@@ -12,6 +12,7 @@ import type {
 	UsersResponse,
 } from "@/types";
 import type { ProfileInput } from "@/validations/userValidation";
+import { createUploadProgressHandler, type UploadProgressCallback } from "@/utils/uploadProgress";
 
 import api from "./api";
 
@@ -57,12 +58,18 @@ export const updateMyPreferences = async (data: PreferencesInput): Promise<Updat
 	return response.data.data;
 };
 
-export const updateMyAvatar = async (file: File): Promise<UpdatedAvatar> => {
+export const updateMyAvatar = async (
+	file: File,
+	onProgress?: UploadProgressCallback,
+): Promise<UpdatedAvatar> => {
 	const formData = new FormData();
 	formData.append("image", file);
 	const response = await api.put<ApiSuccessResponse<UpdatedAvatar>>(
 		"/api/users/avatar",
 		formData,
+		{
+			onUploadProgress: createUploadProgressHandler(onProgress),
+		},
 	);
 	return response.data.data;
 };
@@ -72,12 +79,18 @@ export const removeMyAvatar = async (): Promise<UpdatedAvatar> => {
 	return response.data.data;
 };
 
-export const updateMyBanner = async (file: File): Promise<UpdatedBanner> => {
+export const updateMyBanner = async (
+	file: File,
+	onProgress?: UploadProgressCallback,
+): Promise<UpdatedBanner> => {
 	const formData = new FormData();
 	formData.append("image", file);
 	const response = await api.put<ApiSuccessResponse<UpdatedBanner>>(
 		"/api/users/banner",
 		formData,
+		{
+			onUploadProgress: createUploadProgressHandler(onProgress),
+		},
 	);
 	return response.data.data;
 };

@@ -64,7 +64,7 @@ const Sidebar = ({ links, menuLabel }: SidebarProps) => {
 			<div className={`flex items-center gap-3 p-4 ${isCollapsed ? "justify-center" : ""}`}>
 				<Avatar
 					src={
-						user?.avatar_url ||
+						user?.avatar_path ||
 						`https://ui-avatars.com/api/?name=${encodeURIComponent(user?.display_name ?? "User")}`
 					}
 					name={user?.display_name}

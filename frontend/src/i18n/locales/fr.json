@@ -59,27 +59,55 @@
 		"avatar": "Avatar"
 	},
 	"BecomeOrganizer": {
-		"description": "Soumettez votre candidature pour devenir organisateur d'événements. Nous examinons chaque demande et répondons par téléphone.",
-		"experienceLabel": "Expérience précédente",
-		"experiencePlaceholder": "Décrivez votre expérience précédente dans l'événementiel...",
+		"description": "Soumettez votre candidature avec un document PDF justificatif pour devenir organisateur d'événements. Notre équipe examine chaque demande.",
+		"documentChange": "Changer le PDF",
+		"documentChoose": "Cliquez pour choisir un fichier PDF",
+		"documentEmpty": "Le fichier PDF sélectionné est vide.",
+		"documentHidePreview": "Masquer l'aperçu",
+		"documentHint": "PDF uniquement (max {{maxSize}} Mo)",
+		"documentInvalidType": "Seuls les fichiers PDF sont autorisés.",
+		"documentLabel": "Document justificatif (PDF)",
+		"documentOpenInNewTab": "Ouvrir dans un onglet",
+		"documentPreviewTitle": "Aperçu du PDF sélectionné",
+		"documentRemove": "Retirer",
+		"documentRequired": "Veuillez joindre un document PDF.",
+		"documentShowPreview": "Aperçu",
+		"documentTooLarge": "Le PDF doit faire {{maxSize}} Mo ou moins.",
 		"formTitle": "Votre candidature",
 		"listHallsDescription": "Ajoutez vos salles, photos et tarifs en un seul endroit.",
 		"listHallsTitle": "Référencez vos salles",
+		"loadError": "Impossible de charger le statut de votre candidature.",
 		"manageBookingsDescription": "Consultez chaque demande et répondez rapidement aux clients.",
 		"manageBookingsTitle": "Gérez les réservations",
-		"organizationNameLabel": "Nom de l'organisation",
-		"organizationNamePlaceholder": "Votre organisation",
-		"phoneLabel": "Numéro de téléphone",
-		"phonePlaceholder": "+212 ...",
-		"privacyNote": "Nous utilisons vos informations uniquement pour examiner cette candidature.",
+		"openPdfError": "Impossible d'ouvrir le PDF envoyé.",
+		"openSubmittedPdf": "Ouvrir le PDF envoyé",
+		"pdfGuideIntro": "Joignez un court PDF pour aider notre équipe à vérifier votre demande :",
+		"pdfGuideItemActivity": "Le nom de votre organisation ou activité et vos coordonnées.",
+		"pdfGuideItemExperience": "Un bref résumé de vos événements passés ou de ceux que vous prévoyez d'organiser.",
+		"pdfGuideItemIdentity": "Un justificatif d'identité ou d'autorisation d'organiser des événements (ex. registre ou document de salle).",
+		"pdfGuideTitle": "Que doit contenir le PDF ?",
+		"privacyNote": "Nous utilisons vos informations et votre PDF uniquement pour examiner cette candidature.",
 		"reachClientsDescription": "Les familles et les entreprises trouvent vos événements sur la plateforme.",
 		"reachClientsTitle": "Touchez plus de clients",
 		"reasonLabel": "Pourquoi souhaitez-vous devenir organisateur ?",
 		"reasonPlaceholder": "Dites-nous pourquoi...",
+		"reasonRequired": "Veuillez indiquer pourquoi vous souhaitez devenir organisateur.",
+		"status": {
+			"approved": "Approuvée",
+			"pending": "En attente",
+			"rejected": "Refusée"
+		},
+		"statusCardTitle": "Statut de la candidature",
 		"submit": "Envoyer",
-		"successMessage": "Merci pour votre candidature. Nous l'examinerons et vous contacterons prochainement.",
+		"submitError": "Échec de l'envoi de votre candidature. Veuillez réessayer.",
+		"submittedOn": "Envoyée le {{date}}",
+		"successMessage": "Merci pour votre candidature. Nous l'examinerons prochainement.",
 		"successTitle": "Candidature envoyée !",
-		"title": "Devenir organisateur"
+		"title": "Devenir organisateur",
+		"uploading": "Envoi du PDF...",
+		"withdraw": "Retirer la candidature",
+		"withdrawError": "Impossible de retirer votre candidature.",
+		"withdrawSuccess": "Candidature retirée."
 	},
 	"CheckIn": {
 		"alreadyUsed": "Ce billet a déjà été utilisé ou annulé.",
@@ -165,6 +193,115 @@
 			"required": "Ce champ est obligatoire.",
 			"invalidEmail": "Saisissez une adresse e-mail valide.",
 			"invalidPhone": "Saisissez un numéro de mobile marocain, par exemple 0612345678."
+		}
+	},
+	"EventForm": {
+		"sections": {
+			"generalTitle": "Informations générales",
+			"generalDescription": "Titre, catégorie et description de l’événement.",
+			"dateTitle": "Date et lieu",
+			"dateDescription": "Quand et où votre événement aura-t-il lieu ?",
+			"ticketsTitle": "Billets et capacité",
+			"ticketsDescription": "Configurez le prix des billets et la limite facultative de participants.",
+			"mediaTitle": "Média de l’événement",
+			"mediaDescription": "Ajoutez une image de couverture pour mettre votre événement en valeur (JPEG, PNG ou WebP, 3 Mo max.)."
+		},
+		"fields": {
+			"title": "Titre de l’événement",
+			"titlePlaceholder": "Ex. : Festival de musique d’été 2026",
+			"category": "Catégorie",
+			"categoryLoading": "Chargement des catégories...",
+			"categoryPlaceholder": "Sélectionnez une catégorie",
+			"description": "Description",
+			"descriptionPlaceholder": "Présentez votre événement aux participants...",
+			"startDate": "Date et heure de début",
+			"endDate": "Date et heure de fin",
+			"location": "Lieu",
+			"locationPlaceholder": "Ex. : Grand Théâtre, Casablanca ou en ligne (Zoom)",
+			"free": "Cet événement est gratuit",
+			"freeHint": "Désactivez cette option pour vendre des billets payants.",
+			"price": "Prix du billet (MAD)",
+			"priceDisabled": "Désactivé car l’événement est gratuit",
+			"priceHint": "Prix par billet participant",
+			"capacity": "Capacité maximale",
+			"capacityPlaceholder": "Ex. : 250 (laisser vide sans limite)",
+			"capacityHint": "Limite facultative de participants. Laissez vide sans limite.",
+			"coverAlt": "Aperçu de l’image de couverture"
+		},
+		"media": {
+			"change": "Modifier l’image",
+			"remove": "Supprimer",
+			"uploadTitle": "Cliquez pour ajouter une image de couverture",
+			"uploadHint": "PNG, JPG ou WebP (3 Mo max.)",
+			"previewError": "Échec du chargement de l’aperçu",
+			"invalidType": "Seules les images JPEG, PNG et WebP sont autorisées",
+			"empty": "Le fichier image sélectionné est vide",
+			"tooLarge": "L’image doit faire moins de 3 Mo"
+		},
+		"actions": {
+			"cancel": "Annuler",
+			"saveDraft": "Enregistrer comme brouillon",
+			"saveChanges": "Enregistrer les modifications",
+			"submit": "Soumettre pour examen"
+		},
+		"toasts": {
+			"updatedAndSubmitted": "Événement modifié et soumis pour examen !",
+			"submitted": "Événement soumis pour examen avec succès !",
+			"updated": "Événement modifié avec succès !",
+			"draftSaved": "Brouillon de l’événement enregistré avec succès !"
+		},
+		"errors": {
+			"categories": "Échec du chargement des catégories",
+			"updateFailed": "Échec de la modification de l’événement. Veuillez réessayer.",
+			"createFailed": "Échec de la création de l’événement. Veuillez réessayer.",
+			"unexpected": "Une erreur inattendue est survenue. Veuillez réessayer.",
+			"submitFailed": "Modifications enregistrées, mais l’envoi pour examen a échoué."
+		},
+		"validation": {
+			"titleRequired": "Le titre est obligatoire",
+			"titleMin": "Le titre doit comporter au moins 3 caractères",
+			"titleMax": "Le titre doit comporter moins de 255 caractères",
+			"categoryRequired": "Veuillez sélectionner une catégorie",
+			"descriptionMax": "La description doit comporter moins de 1 000 caractères",
+			"invalidImage": "URL d’image ou chemin de téléversement invalide",
+			"startRequired": "La date de début est obligatoire",
+			"endRequired": "La date de fin est obligatoire",
+			"invalidDate": "Format de date invalide",
+			"locationRequired": "Le lieu est obligatoire",
+			"locationMax": "Le lieu doit comporter moins de 255 caractères",
+			"capacityInteger": "La capacité doit être un nombre entier",
+			"capacityPositive": "La capacité doit être supérieure à 0",
+			"priceNumber": "Le prix doit être un nombre",
+			"priceNegative": "Le prix ne peut pas être négatif",
+			"endBeforeStart": "La date de fin doit être postérieure à la date de début",
+			"startInFuture": "La date de début doit être dans le futur",
+			"endInFuture": "La date de fin doit être dans le futur"
+		}
+	},
+	"OrganizerTips": {
+		"title": "Conseils aux organisateurs",
+		"description": "Bonnes pratiques pour une annonce d’événement réussie",
+		"items": {
+			"image": {
+				"title": "Choisissez une image de couverture de qualité",
+				"body": "Choisissez une image horizontale (16:9) d’au moins 1280×720 px. Les photos nettes et lumineuses attirent nettement plus de participants que les images floues ou les bannières trop chargées en texte."
+			},
+			"title": {
+				"title": "Rédigez un titre accrocheur",
+				"body": "Limitez-vous à 60 caractères. Commencez par le terme le plus marquant — le nom de l’événement, de l’artiste ou le thème — afin qu’il ressorte dans les résultats de recherche et les listes."
+			},
+			"description": {
+				"title": "Expliquez ce que les participants y gagneront",
+				"body": "Répondez aux 5 questions : qui, quoi, quand, où et pourquoi. Présentez d’abord les points forts sous forme de liste, puis ajoutez le contexte. Évitez les longs blocs de texte : la plupart des lecteurs parcourent le contenu."
+			},
+			"location": {
+				"title": "Précisez le lieu",
+				"body": "Indiquez l’adresse complète ou un repère facile à reconnaître. Pour un événement en ligne, indiquez « En ligne » et précisez la plateforme (Zoom, Google Meet…) dans la description."
+			},
+			"pricing": {
+				"title": "Fixez un prix équitable",
+				"body": "Les événements gratuits attirent un public plus large, mais peuvent connaître davantage d’absences. Si l’événement est payant, justifiez clairement le prix dans la description afin de limiter les abandons de réservation."
+			}
 		}
 	},
 	"EventFilters": {
@@ -287,7 +424,6 @@
 		"emailLabel": "Adresse e-mail",
 		"emailPlaceholder": "vous@exemple.com",
 		"failedTitle": "Échec de la connexion",
-		"forgotPassword": "Mot de passe oublié ?",
 		"googleFailedTitle": "Échec de l'authentification Google",
 		"hidePassword": "Masquer le mot de passe",
 		"invalidCredentials": "Identifiants invalides. Veuillez réessayer.",
@@ -417,11 +553,15 @@
 		"chooseBanner": "Choisir une bannière",
 		"editAvatar": "Modifier l'avatar",
 		"editBanner": "Modifier la bannière",
+		"imageEmpty": "Le fichier image sélectionné est vide.",
+		"imageInvalidType": "Seules les images JPEG, PNG et WebP sont autorisées.",
 		"imageRemoveSuccess": "Image supprimée.",
+		"imageTooLarge": "L'image doit faire {{maxSize}} Mo ou moins.",
 		"imageUploadSuccess": "Image enregistrée.",
 		"removeAvatar": "Supprimer l'avatar",
 		"removeBanner": "Supprimer la bannière",
-		"saveImage": "Enregistrer l'image"
+		"saveImage": "Enregistrer l'image",
+		"uploading": "Envoi de l'image..."
 	},
 	"ProfileMenu": {
 		"createEvent": "Créer un événement",
@@ -480,7 +620,27 @@
 		"systemStatus": "État du système",
 		"users": "Utilisateurs",
 		"events": "Événements",
+		"organizerApplications": "Demandes d'organisateur",
 		"workspace": "Espace de travail"
+	},
+	"AdminApplications": {
+		"badge": "Gestion de la plateforme",
+		"title": "Demandes d'organisateur",
+		"subtitle": "Examinez les demandes, consultez les PDF soumis et approuvez ou refusez les candidatures.",
+		"tableAria": "Tableau des demandes d'organisateur",
+		"tableApplicant": "Candidat",
+		"tableReason": "Motif",
+		"tableDate": "Soumise le",
+		"tableStatus": "Statut",
+		"tableDocument": "Document",
+		"tableActions": "Actions",
+		"openPdf": "Ouvrir le PDF",
+		"openPdfError": "Impossible d'ouvrir le PDF de la demande.",
+		"actionApprove": "Approuver",
+		"actionReject": "Refuser",
+		"emptyMessage": "Aucune demande d'organisateur trouvée.",
+		"errorLoadFailed": "Échec du chargement des demandes.",
+		"errorActionFailed": "Échec de la mise à jour du statut de la demande."
 	},
 	"AdminUsers": {
 		"headerBadge": "Gestion de la plateforme",
@@ -742,6 +902,16 @@
 		"title": "Créer un nouvel événement",
 		"subtitle": "Remplissez les détails ci-dessous pour organiser et publier votre événement.",
 		"backToEvents": "Retour aux événements"
+	},
+	"EditEvent": {
+		"badge": "ÉDITION D'ÉVÉNEMENT",
+		"title": "Modifier l'événement",
+		"backToEvents": "Retour aux événements",
+		"loading": "Chargement de l'événement…",
+		"loadError": "Impossible de charger cet événement.",
+		"rejectionTitle": "Refusé par un administrateur",
+		"ineligibleTitle": "Cet événement ne peut pas être modifié",
+		"ineligibleBody": "Seuls les événements en brouillon ou refusés peuvent être modifiés. Les événements publiés ou terminés sont en lecture seule."
 	},
 	"Notifications": {
 		"title": "Notifications",

@@ -1,12 +1,14 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Badge, Description, Form, Input, toast } from "@heroui/react";
+import { useObjectUrl } from "@reactuses/core";
 import { useTranslation } from "react-i18next";
 import { LuImageUp, LuCheck, LuSquarePen, LuTrash2, LuX } from "react-icons/lu";
 
-import { Avatar, Button, Chip } from "@/components/ui";
+import { Avatar, Button, Chip, ProgressBar } from "@/components/ui";
 import { useLanguage } from "@/hooks";
 import type { ProfileField } from "@/pages/user/Profile";
 import type { MeUser, PublicUser } from "@/types";
+import { MAX_IMAGE_SIZE_MB, validateImageFile } from "@/validations/fileValidation";
 
 type ImageField = Extract<ProfileField, "avatar" | "banner">;
 
@@ -16,6 +18,8 @@ type ProfileHeaderProps =
 			editingField: ProfileField | null;
 			setEditingField: (field: ProfileField | null) => void;
 			isSaving: boolean;
+			uploadProgress: number | null;
+			setError: (message: string | null) => void;
 			clearError: () => void;
 			saveAvatar: (file: File) => Promise<boolean>;
 			removeAvatar: () => Promise<boolean>;
@@ -27,6 +31,8 @@ type ProfileHeaderProps =
 			editingField?: undefined;
 			setEditingField?: undefined;
 			isSaving?: undefined;
+			uploadProgress?: undefined;
+			setError?: undefined;
 			clearError?: undefined;
 			saveAvatar?: undefined;
 			removeAvatar?: undefined;
@@ -39,6 +45,8 @@ export const ProfileHeader = ({
 	editingField,
 	setEditingField,
 	isSaving,
+	uploadProgress,
+	setError,
 	clearError,
 	saveAvatar,
 	removeAvatar,
@@ -47,30 +55,30 @@ export const ProfileHeader = ({
 }: ProfileHeaderProps) => {
 	const { t } = useTranslation();
 	const { language } = useLanguage();
-	const [preview, setPreview] = useState<{ field: ImageField; url: string } | null>(null);
+	const [selectedImage, setSelectedImage] = useState<{ field: ImageField; file: File } | null>(
+		null,
+	);
 	const isEditable = Boolean(setEditingField);
 
-	if (preview && preview.field !== editingField) {
-		setPreview(null);
+	const activeImage =
+		selectedImage && selectedImage.field === editingField ? selectedImage : null;
+
+	if (selectedImage && !activeImage) {
+		setSelectedImage(null);
 	}
 
-	const previewUrl = preview?.url;
-	const avatarSrc = preview?.field === "avatar" ? preview.url : user.avatar_url;
-	const bannerSrc = preview?.field === "banner" ? preview.url : user.banner_url;
-
-	useEffect(() => {
-		if (!previewUrl) {
-			return;
-		}
-
-		return () => URL.revokeObjectURL(previewUrl);
-	}, [previewUrl]);
+	const previewUrl = useObjectUrl(activeImage?.file ?? undefined);
+	const avatarSrc =
+		activeImage?.field === "avatar" ? (previewUrl ?? user.avatar_path) : user.avatar_path;
+	const bannerSrc =
+		activeImage?.field === "banner" ? (previewUrl ?? user.banner_path) : user.banner_path;
 
 	const handleEdit = (field: ImageField) => {
 		if (!clearError || !setEditingField) {
 			return;
 		}
 		clearError();
+		setSelectedImage(null);
 		setEditingField(field);
 	};
 
@@ -84,13 +92,36 @@ export const ProfileHeader = ({
 		input.click();
 	};
 
+	const getImageValidationMessage = (file: File) => {
+		const validationError = validateImageFile(file);
+		if (!validationError) {
+			return null;
+		}
+		const messageByError = {
+			empty: t("ProfileHeader.imageEmpty"),
+			type: t("ProfileHeader.imageInvalidType"),
+			size: t("ProfileHeader.imageTooLarge", { maxSize: MAX_IMAGE_SIZE_MB }),
+		};
+		return messageByError[validationError];
+	};
+
 	const handleSelect = (field: ImageField, file: File | undefined) => {
-		if (!file || !clearError || !setEditingField) {
+		if (!file || !setError || !clearError || !setEditingField) {
+			return;
+		}
+
+		const validationMessage = getImageValidationMessage(file);
+		if (validationMessage) {
+			const input = document.getElementById(`${field}-file`);
+			if (input instanceof HTMLInputElement) {
+				input.value = "";
+			}
+			setError(validationMessage);
 			return;
 		}
 
 		clearError();
-		setPreview({ field, url: URL.createObjectURL(file) });
+		setSelectedImage({ field, file });
 		setEditingField(field);
 	};
 
@@ -98,30 +129,38 @@ export const ProfileHeader = ({
 		if (!clearError || !setEditingField) {
 			return;
 		}
-		if (preview) {
-			const input = document.getElementById(`${preview.field}-file`);
+		if (selectedImage) {
+			const input = document.getElementById(`${selectedImage.field}-file`);
 			if (input instanceof HTMLInputElement) {
 				input.value = "";
 			}
 		}
 
 		clearError();
-		setPreview(null);
+		setSelectedImage(null);
 		setEditingField(null);
 	};
 
-	const handleSave = async (form: HTMLFormElement) => {
-		if (!preview || preview.field !== editingField || isSaving || !saveAvatar || !saveBanner) {
+	const handleSave = async () => {
+		if (
+			!selectedImage ||
+			selectedImage.field !== editingField ||
+			isSaving ||
+			!setError ||
+			!saveAvatar ||
+			!saveBanner
+		) {
 			return;
 		}
 
-		const file = new FormData(form).get(preview.field);
-		if (!(file instanceof File) || file.size === 0) {
+		const validationMessage = getImageValidationMessage(selectedImage.file);
+		if (validationMessage) {
+			setError(validationMessage);
 			return;
 		}
 
-		const save = preview.field === "avatar" ? saveAvatar : saveBanner;
-		const saved = await save(file);
+		const save = selectedImage.field === "avatar" ? saveAvatar : saveBanner;
+		const saved = await save(selectedImage.file);
 
 		if (saved) {
 			toast.success(t("ProfileHeader.imageUploadSuccess"));
@@ -145,12 +184,12 @@ export const ProfileHeader = ({
 			return null;
 		}
 		const isAvatar = field === "avatar";
-		const savedUrl = isAvatar ? user.avatar_url : user.banner_url;
+		const savedUrl = isAvatar ? user.avatar_path : user.banner_path;
 		const remove = isAvatar ? removeAvatar : removeBanner;
 		const size = isAvatar ? "sm" : "md";
 		const buttonClassName = isAvatar ? "size-8" : undefined;
 
-		if (preview?.field === field) {
+		if (activeImage?.field === field) {
 			return (
 				<div className="flex shrink-0 gap-1">
 					<Button
@@ -249,7 +288,7 @@ export const ProfileHeader = ({
 			<Form
 				onSubmit={(event) => {
 					event.preventDefault();
-					void handleSave(event.currentTarget);
+					void handleSave();
 				}}
 			>
 				{isEditable && (
@@ -330,6 +369,12 @@ export const ProfileHeader = ({
 					</div>
 				</div>
 			</Form>
+
+			<ProgressBar
+				value={uploadProgress}
+				label={t("ProfileHeader.uploading")}
+				className="px-4 pt-3 sm:px-6"
+			/>
 
 			<Description className="p-5 text-center sm:text-start sm:ps-10">{user.bio}</Description>
 		</header>

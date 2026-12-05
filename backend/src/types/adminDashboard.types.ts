@@ -27,7 +27,7 @@ export interface RecentEvent {
 	title: string;
 	status: event_status_enum;
 	startDate: string;
-	coverImage: string | null;
+	coverPath: string | null;
 	ticketCount: number;
 }
 

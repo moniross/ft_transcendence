@@ -9,8 +9,12 @@ import {
 	removeUserAvatar,
 	updateUserBanner,
 	removeUserBanner,
+	fetchMyOrganizerApplication,
+	submitOrganizerApplication,
+	withdrawOrganizerApplication,
 } from "../services/userService.js";
 import { uuidSchema } from "../validations/globalValidation.js";
+import { createOrganizerApplicationSchema } from "../validations/organizerApplicationValidation.js";
 import {
 	usersQuerySchema,
 	updateMeSchema,
@@ -149,6 +153,52 @@ async function deleteBanner(req: Request, res: Response): Promise<void | Respons
 	}
 }
 
+async function getMyApplication(req: Request, res: Response): Promise<void | Response> {
+	try {
+		const application = await fetchMyOrganizerApplication(req.user!.id);
+		res.status(200).json({ status: "success", data: application });
+	} catch (err: unknown) {
+		return handleError(res, err);
+	}
+}
+
+async function postApplication(req: Request, res: Response): Promise<void | Response> {
+	try {
+		const parsed = createOrganizerApplicationSchema.safeParse(req.body);
+		if (!parsed.success) {
+			return res.status(400).json({
+				status: "error",
+				message: parsed.error.issues.map((issue) => issue.message),
+			});
+		}
+		const application = await submitOrganizerApplication(
+			req.user!.id,
+			parsed.data.reason,
+			req.file!.buffer,
+		);
+		res.status(201).json({ status: "success", data: application });
+	} catch (err: unknown) {
+		return handleError(res, err);
+	}
+}
+
+async function deleteApplication(req: Request, res: Response): Promise<void | Response> {
+	try {
+		const parsed = uuidSchema.safeParse(req.params.id);
+		if (!parsed.success) {
+			return res.status(400).json({ status: "error", message: "Invalid application id" });
+		}
+		const deleted = await withdrawOrganizerApplication(req.user!.id, parsed.data);
+		res.status(200).json({
+			status: "success",
+			message: "Application withdrawn successfully",
+			data: deleted,
+		});
+	} catch (err: unknown) {
+		return handleError(res, err);
+	}
+}
+
 export {
 	getUsers,
 	getUser,
@@ -159,4 +209,7 @@ export {
 	deleteAvatar,
 	putBanner,
 	deleteBanner,
+	getMyApplication,
+	postApplication,
+	deleteApplication,
 };

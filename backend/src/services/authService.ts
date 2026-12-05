@@ -7,7 +7,7 @@ const AUTH_USER_SELECT = {
 	display_name: true,
 	is_active: true,
 	user_role: true,
-	avatar_url: true,
+	avatar_path: true,
 } as const;
 
 const REFRESH_TOKEN_USER_SELECT = {
@@ -49,11 +49,11 @@ async function createUser(
 	return newUser;
 }
 
-async function updateAvatar(avatarUrl: string, userId: string): Promise<AuthUserResponse> {
+async function updateAvatar(avatarPath: string, userId: string): Promise<AuthUserResponse> {
 	const updatedUser = await prisma.users.update({
 		where: { id: userId },
 		data: {
-			avatar_url: avatarUrl,
+			avatar_path: avatarPath,
 		},
 		select: AUTH_USER_SELECT,
 	});

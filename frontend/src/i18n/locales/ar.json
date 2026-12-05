@@ -59,27 +59,55 @@
 		"avatar": "الصورة الرمزية"
 	},
 	"BecomeOrganizer": {
-		"description": "قدّم طلبك لتصبح منظم فعاليات. نراجع كل طلب ونردّ عبر الهاتف.",
-		"experienceLabel": "الخبرة السابقة",
-		"experiencePlaceholder": "صِف خبرتك السابقة في تنظيم الفعاليات...",
+		"description": "قدّم طلبك مع ملف PDF داعم لتصبح منظم فعاليات. يراجع فريقنا كل طلب بعناية.",
+		"documentChange": "تغيير ملف PDF",
+		"documentChoose": "اضغط لاختيار ملف PDF",
+		"documentEmpty": "ملف PDF المحدد فارغ.",
+		"documentHidePreview": "إخفاء المعاينة",
+		"documentHint": "ملف PDF فقط (بحد أقصى {{maxSize}} ميجابايت)",
+		"documentInvalidType": "يُسمح بملفات PDF فقط.",
+		"documentLabel": "مستند داعم (PDF)",
+		"documentOpenInNewTab": "فتح في تبويب جديد",
+		"documentPreviewTitle": "معاينة ملف PDF المحدد",
+		"documentRemove": "إزالة",
+		"documentRequired": "يرجى إرفاق ملف PDF.",
+		"documentShowPreview": "معاينة",
+		"documentTooLarge": "يجب ألا يتجاوز حجم ملف PDF ‏{{maxSize}} ميجابايت.",
 		"formTitle": "طلبك",
 		"listHallsDescription": "أضف قاعاتك وصورك وأسعارك في مكان واحد.",
 		"listHallsTitle": "أدرج قاعاتك",
+		"loadError": "تعذر تحميل حالة طلبك.",
 		"manageBookingsDescription": "اطّلع على كل طلب وردّ على العملاء بسرعة.",
 		"manageBookingsTitle": "إدارة الحجوزات",
-		"organizationNameLabel": "اسم المؤسسة",
-		"organizationNamePlaceholder": "مؤسستك",
-		"phoneLabel": "رقم الهاتف",
-		"phonePlaceholder": "+212 ...",
-		"privacyNote": "نستخدم بياناتك فقط لمراجعة هذا الطلب.",
+		"openPdfError": "تعذر فتح ملف PDF المرسل.",
+		"openSubmittedPdf": "فتح ملف PDF المرسل",
+		"pdfGuideIntro": "أرفق ملف PDF مختصراً يساعد فريقنا على مراجعة طلبك:",
+		"pdfGuideItemActivity": "اسم مؤسستك أو نشاطك ومعلومات التواصل.",
+		"pdfGuideItemExperience": "ملخص قصير عن الفعاليات السابقة أو نوع الفعاليات التي تخطط لتنظيمها.",
+		"pdfGuideItemIdentity": "إثبات هوية أو تصريح لتنظيم الفعاليات (مثل سجل المؤسسة أو وثيقة القاعة).",
+		"pdfGuideTitle": "ماذا يجب أن يحتوي ملف PDF؟",
+		"privacyNote": "نستخدم بياناتك وملف PDF فقط لمراجعة هذا الطلب.",
 		"reachClientsDescription": "تجد العائلات والشركات فعالياتك على المنصة.",
 		"reachClientsTitle": "الوصول إلى مزيد من العملاء",
 		"reasonLabel": "لماذا ترغب في أن تصبح منظم فعاليات؟",
 		"reasonPlaceholder": "أخبرنا بالسبب...",
+		"reasonRequired": "يرجى ذكر سبب رغبتك في أن تصبح منظم فعاليات.",
+		"status": {
+			"approved": "مقبول",
+			"pending": "قيد المراجعة",
+			"rejected": "مرفوض"
+		},
+		"statusCardTitle": "حالة الطلب",
 		"submit": "إرسال",
-		"successMessage": "شكراً لتقديم طلبك. سنراجع طلبك ونتواصل معك قريباً.",
+		"submitError": "فشل إرسال طلبك. يرجى المحاولة مرة أخرى.",
+		"submittedOn": "تم الإرسال في {{date}}",
+		"successMessage": "شكراً لتقديم طلبك. سنراجع طلبك قريباً.",
 		"successTitle": "تم إرسال الطلب!",
-		"title": "كن منظم فعاليات"
+		"title": "كن منظم فعاليات",
+		"uploading": "جاري رفع ملف PDF...",
+		"withdraw": "سحب الطلب",
+		"withdrawError": "تعذر سحب طلبك.",
+		"withdrawSuccess": "تم سحب الطلب."
 	},
 	"CheckIn": {
 		"alreadyUsed": "تم استخدام هذه التذكرة أو إلغاؤها بالفعل.",
@@ -168,6 +196,115 @@
 			"required": "هذا الحقل مطلوب.",
 			"invalidEmail": "أدخل بريدًا إلكترونيًا صالحًا.",
 			"invalidPhone": "أدخل رقم هاتف محمول مغربي، مثل 0612345678."
+		}
+	},
+	"EventForm": {
+		"sections": {
+			"generalTitle": "تفاصيل عامة",
+			"generalDescription": "عنوان الفعالية وفئتها ووصفها.",
+			"dateTitle": "التاريخ والمكان",
+			"dateDescription": "متى وأين ستُقام فعاليتك؟",
+			"ticketsTitle": "التذاكر والسعة",
+			"ticketsDescription": "حدّد أسعار التذاكر والحد الاختياري للحضور.",
+			"mediaTitle": "وسائط الفعالية",
+			"mediaDescription": "أضف صورة غلاف لإبراز فعاليتك (JPEG أو PNG أو WebP، بحد أقصى 3 ميغابايت)."
+		},
+		"fields": {
+			"title": "عنوان الفعالية",
+			"titlePlaceholder": "مثال: مهرجان الموسيقى الصيفي 2026",
+			"category": "الفئة",
+			"categoryLoading": "جارٍ تحميل الفئات...",
+			"categoryPlaceholder": "اختر فئة",
+			"description": "الوصف",
+			"descriptionPlaceholder": "أخبر الحضور عن هذه الفعالية...",
+			"startDate": "تاريخ ووقت البدء",
+			"endDate": "تاريخ ووقت الانتهاء",
+			"location": "المكان",
+			"locationPlaceholder": "مثال: المسرح الكبير، الدار البيضاء أو عبر الإنترنت (Zoom)",
+			"free": "هذه فعالية مجانية",
+			"freeHint": "أوقف هذا الخيار إذا كنت ترغب في بيع تذاكر مدفوعة.",
+			"price": "سعر التذكرة (درهم مغربي)",
+			"priceDisabled": "معطّل لأن الفعالية مجانية",
+			"priceHint": "سعر تذكرة كل حاضر",
+			"capacity": "السعة القصوى",
+			"capacityPlaceholder": "مثال: 250 (اتركه فارغًا بلا حد)",
+			"capacityHint": "حد اختياري للحضور. اتركه فارغًا بلا حد.",
+			"coverAlt": "معاينة غلاف الفعالية"
+		},
+		"media": {
+			"change": "تغيير الصورة",
+			"remove": "إزالة",
+			"uploadTitle": "انقر لتحميل صورة الغلاف",
+			"uploadHint": "PNG أو JPG أو WebP (بحد أقصى 3 ميغابايت)",
+			"previewError": "تعذّر تحميل المعاينة",
+			"invalidType": "يُسمح فقط بصور JPEG وPNG وWebP",
+			"empty": "ملف الصورة المحدد فارغ",
+			"tooLarge": "يجب أن يكون حجم الصورة أقل من 3 ميغابايت"
+		},
+		"actions": {
+			"cancel": "إلغاء",
+			"saveDraft": "حفظ كمسودة",
+			"saveChanges": "حفظ التغييرات",
+			"submit": "إرسال للمراجعة"
+		},
+		"toasts": {
+			"updatedAndSubmitted": "تم تحديث الفعالية وإرسالها للمراجعة!",
+			"submitted": "تم إرسال الفعالية للمراجعة بنجاح!",
+			"updated": "تم تحديث الفعالية بنجاح!",
+			"draftSaved": "تم حفظ الفعالية كمسودة بنجاح!"
+		},
+		"errors": {
+			"categories": "تعذّر تحميل الفئات",
+			"updateFailed": "تعذّر تحديث الفعالية. يُرجى المحاولة مجددًا.",
+			"createFailed": "تعذّر إنشاء الفعالية. يُرجى المحاولة مجددًا.",
+			"unexpected": "حدث خطأ غير متوقع. يُرجى المحاولة مجددًا.",
+			"submitFailed": "تم حفظ التغييرات، لكن تعذّر إرسال الفعالية للمراجعة."
+		},
+		"validation": {
+			"titleRequired": "العنوان مطلوب",
+			"titleMin": "يجب ألا يقل العنوان عن 3 أحرف",
+			"titleMax": "يجب أن يقل العنوان عن 255 حرفًا",
+			"categoryRequired": "يُرجى اختيار فئة",
+			"descriptionMax": "يجب أن يقل الوصف عن 1000 حرف",
+			"invalidImage": "رابط الصورة أو مسار الرفع غير صالح",
+			"startRequired": "تاريخ البدء مطلوب",
+			"endRequired": "تاريخ الانتهاء مطلوب",
+			"invalidDate": "تنسيق التاريخ غير صالح",
+			"locationRequired": "المكان مطلوب",
+			"locationMax": "يجب أن يقل المكان عن 255 حرفًا",
+			"capacityInteger": "يجب أن تكون السعة عددًا صحيحًا",
+			"capacityPositive": "يجب أن تكون السعة أكبر من 0",
+			"priceNumber": "يجب أن يكون السعر رقمًا",
+			"priceNegative": "لا يمكن أن يكون السعر سالبًا",
+			"endBeforeStart": "يجب أن يكون تاريخ الانتهاء بعد تاريخ البدء",
+			"startInFuture": "يجب أن يكون تاريخ بدء الفعالية في المستقبل",
+			"endInFuture": "يجب أن يكون تاريخ انتهاء الفعالية في المستقبل"
+		}
+	},
+	"OrganizerTips": {
+		"title": "نصائح للمنظّمين",
+		"description": "أفضل الممارسات لإعداد إعلان مميز عن الفعالية",
+		"items": {
+			"image": {
+				"title": "استخدم صورة غلاف عالية الجودة",
+				"body": "اختر صورة أفقية بنسبة 16:9 وبأبعاد لا تقل عن 1280×720 بكسل. تجذب الصور الواضحة والحيوية حضورًا أكبر بكثير من الصور الضبابية أو اللافتات المزدحمة بالنصوص."
+			},
+			"title": {
+				"title": "اكتب عنوانًا جذابًا",
+				"body": "اجعل العنوان أقل من 60 حرفًا. ابدأ بالكلمة الأبرز — اسم الفعالية أو الفنان أو الموضوع — لتظهر بوضوح في نتائج البحث والقوائم."
+			},
+			"description": {
+				"title": "وضّح ما سيستفيده الحضور",
+				"body": "أجب عن الأسئلة الخمسة: من، ماذا، متى، أين، ولماذا. اعرض أبرز النقاط أولًا في قائمة، ثم أضف التفاصيل. تجنّب الفقرات الطويلة، فمعظم القراء يتصفحون النص سريعًا."
+			},
+			"location": {
+				"title": "حدّد موقع الفعالية بدقة",
+				"body": "أدرج العنوان كاملًا أو معلمًا معروفًا يسهل تمييزه. للفعاليات عبر الإنترنت، اكتب «عبر الإنترنت» وأضف اسم المنصة (Zoom أو Google Meet…) في الوصف."
+			},
+			"pricing": {
+				"title": "حدّد أسعارًا عادلة للتذاكر",
+				"body": "تجذب الفعاليات المجانية جمهورًا أوسع، لكن قد ترتفع فيها نسبة عدم الحضور. إذا كانت الفعالية مدفوعة، فوضّح قيمة التذكرة في الوصف للحد من التراجع عن إتمام الحجز."
+			}
 		}
 	},
 	"EventFilters": {
@@ -294,7 +431,6 @@
 		"emailLabel": "البريد الإلكتروني",
 		"emailPlaceholder": "you@example.com",
 		"failedTitle": "فشل تسجيل الدخول",
-		"forgotPassword": "هل نسيت كلمة المرور؟",
 		"googleFailedTitle": "فشل تسجيل الدخول بواسطة Google",
 		"hidePassword": "إخفاء كلمة المرور",
 		"invalidCredentials": "بيانات الاعتماد غير صالحة. يرجى المحاولة مرة أخرى.",
@@ -424,11 +560,15 @@
 		"chooseBanner": "اختيار صورة الغلاف",
 		"editAvatar": "تعديل الصورة الرمزية",
 		"editBanner": "تعديل صورة الغلاف",
+		"imageEmpty": "ملف الصورة المحدد فارغ.",
+		"imageInvalidType": "يُسمح بصور JPEG وPNG وWebP فقط.",
 		"imageRemoveSuccess": "تمت إزالة الصورة.",
+		"imageTooLarge": "يجب ألا يتجاوز حجم الصورة {{maxSize}} ميجابايت.",
 		"imageUploadSuccess": "تم حفظ الصورة.",
 		"removeAvatar": "إزالة الصورة الرمزية",
 		"removeBanner": "إزالة صورة الغلاف",
-		"saveImage": "حفظ الصورة"
+		"saveImage": "حفظ الصورة",
+		"uploading": "جاري رفع الصورة..."
 	},
 	"ProfileMenu": {
 		"createEvent": "إنشاء فعالية",
@@ -487,7 +627,27 @@
 		"systemStatus": "حالة النظام",
 		"users": "المستخدمون",
 		"events": "الفعاليات",
+		"organizerApplications": "طلبات المنظمين",
 		"workspace": "مساحة العمل"
+	},
+	"AdminApplications": {
+		"badge": "إدارة المنصة",
+		"title": "طلبات المنظمين",
+		"subtitle": "راجع طلبات التنظيم وافحص ملفات PDF المرفقة واقبل الطلبات أو ارفضها.",
+		"tableAria": "جدول طلبات المنظمين",
+		"tableApplicant": "مقدم الطلب",
+		"tableReason": "السبب",
+		"tableDate": "تاريخ التقديم",
+		"tableStatus": "الحالة",
+		"tableDocument": "المستند",
+		"tableActions": "الإجراءات",
+		"openPdf": "فتح PDF",
+		"openPdfError": "تعذر فتح ملف PDF الخاص بالطلب.",
+		"actionApprove": "قبول",
+		"actionReject": "رفض",
+		"emptyMessage": "لا توجد طلبات منظمين.",
+		"errorLoadFailed": "فشل تحميل طلبات المنظمين.",
+		"errorActionFailed": "فشل تحديث حالة الطلب."
 	},
 	"AdminUsers": {
 		"headerBadge": "إدارة المنصة",
@@ -749,6 +909,16 @@
 		"title": "إنشاء فعالية جديدة",
 		"subtitle": "املأ التفاصيل أدناه لتنظيم ونشر فعاليتك.",
 		"backToEvents": "العودة إلى الفعاليات"
+	},
+	"EditEvent": {
+		"badge": "تحرير الفعالية",
+		"title": "تعديل الفعالية",
+		"backToEvents": "العودة إلى الفعاليات",
+		"loading": "جارٍ تحميل الفعالية…",
+		"loadError": "تعذر تحميل هذه الفعالية.",
+		"rejectionTitle": "مرفوضة من قبل المسؤول",
+		"ineligibleTitle": "لا يمكن تعديل هذه الفعالية",
+		"ineligibleBody": "يمكن تعديل الفعاليات المسودة أو المرفوضة فقط. الفعاليات المنشورة أو المكتملة للقراءة فقط."
 	},
 	"Notifications": {
 		"title": "الإشعارات",

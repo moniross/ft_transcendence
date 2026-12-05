@@ -8,7 +8,7 @@ export interface Event {
 	id: string;
 	title: string;
 	event_desc: string | null;
-	cover_image: string | null;
+	cover_path: string | null;
 	start_date: Date;
 	end_date: Date;
 	event_location: string | null;
@@ -32,7 +32,7 @@ export interface EventWithDetails {
 	id: string;
 	title: string;
 	event_desc: string | null;
-	cover_image: string | null;
+	cover_path: string | null;
 	start_date: Date;
 	end_date: Date;
 	event_location: string | null;
@@ -40,13 +40,14 @@ export interface EventWithDetails {
 	remaining_tickets: number | null;
 	price: string;
 	event_status?: EventStatus;
+	rejection_reason: string | null;
 	organizer_id?: string;
 	category_id?: string | null;
 	created_at: Date;
 	categories?: EventCategorySummary | null;
 	users: {
 		display_name: string;
-		avatar_url: string | null;
+		avatar_path: string | null;
 		email: string;
 	};
 }
@@ -54,7 +55,7 @@ export interface EventWithDetails {
 export interface CreateEventParams {
 	title: string;
 	eventDesc?: string | null;
-	coverImage?: string | null;
+	coverPath?: string | null;
 	startDate: string;
 	endDate: string;
 	eventLocation: string;

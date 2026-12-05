@@ -4,7 +4,7 @@ import { LuArrowLeft } from "react-icons/lu";
 import { Button } from "@/components/ui";
 import { ROUTES } from "@/constants";
 import { PageHeader } from "@/components/layout/dashboard/PageHeader";
-import { CreateEventForm } from "@/components/events/CreateEventForm";
+import { EventForm } from "@/components/events/EventForm";
 import { OrganizerTips } from "@/components/layout/dashboard/OrganizerTips";
 
 export const CreateEvent = () => {
@@ -31,7 +31,7 @@ export const CreateEvent = () => {
 
 			<div className="flex flex-col lg:flex-row gap-8">
 				<div className="w-full lg:flex-1">
-					<CreateEventForm />
+					<EventForm />
 				</div>
 
 				<div className="w-full lg:w-80 xl:w-96 lg:sticky lg:top-20">

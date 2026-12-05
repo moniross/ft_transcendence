@@ -1,4 +1,5 @@
 import { Card, Separator } from "@heroui/react";
+import { EventCoverImage } from "@/components/events/EventCoverImage";
 import { Chip } from "@/components/ui";
 import { useTranslation } from "react-i18next";
 import { formatDate } from "@/utils/formatDate";
@@ -65,9 +66,10 @@ export const DataCard = ({
 		<Card className="rounded-xl border-thin border-default bg-surface-raised p-4 shadow-sm">
 			<Card.Header className="flex items-start justify-between gap-3 p-0">
 				<div className="flex items-center gap-3 min-w-0">
-					{event.cover_image && (
-						<img
-							src={event.cover_image}
+					{event.cover_path && (
+						<EventCoverImage
+							src={event.cover_path}
+							isPublished={event.event_status === "published"}
 							alt={t("DataCard.coverAlt")}
 							className="size-12 rounded-lg object-cover"
 						/>

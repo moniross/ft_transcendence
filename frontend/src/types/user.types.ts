@@ -12,8 +12,8 @@ export interface User {
 	hashed_password: string | null;
 	username: string | null;
 	display_name: string;
-	avatar_url: string | null;
-	banner_url: string | null;
+	avatar_path: string | null;
+	banner_path: string | null;
 	bio: string | null;
 	location: string | null;
 	user_lang: UserLang;
@@ -30,8 +30,8 @@ export type PublicUser = Pick<
 	| "id"
 	| "username"
 	| "display_name"
-	| "avatar_url"
-	| "banner_url"
+	| "avatar_path"
+	| "banner_path"
 	| "bio"
 	| "user_role"
 	| "created_at"
@@ -43,8 +43,8 @@ export type MeUser = Pick<
 	| "email"
 	| "username"
 	| "display_name"
-	| "avatar_url"
-	| "banner_url"
+	| "avatar_path"
+	| "banner_path"
 	| "bio"
 	| "location"
 	| "user_lang"
@@ -56,8 +56,8 @@ export type MeUser = Pick<
 
 export type UpdatedProfile = Partial<Pick<MeUser, "display_name" | "bio" | "location">>;
 export type UpdatedPreferences = Partial<Pick<MeUser, "user_lang" | "user_theme">>;
-export type UpdatedAvatar = Pick<MeUser, "avatar_url">;
-export type UpdatedBanner = Pick<MeUser, "banner_url">;
+export type UpdatedAvatar = Pick<MeUser, "avatar_path">;
+export type UpdatedBanner = Pick<MeUser, "banner_path">;
 export type UpdatedUserFields = UpdatedProfile | UpdatedPreferences | UpdatedAvatar | UpdatedBanner;
 
 export interface PreferencesInput {
@@ -67,7 +67,7 @@ export interface PreferencesInput {
 
 export type NewUser = Pick<
 	User,
-	"id" | "email" | "display_name" | "avatar_url" | "user_role" | "is_active"
+	"id" | "email" | "display_name" | "avatar_path" | "user_role" | "is_active"
 >;
 
 export type AdminUserView = Omit<User, "hashed_password" | "refresh_token">;

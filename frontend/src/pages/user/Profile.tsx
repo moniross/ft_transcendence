@@ -15,7 +15,9 @@ export const Profile = () => {
 	const {
 		user,
 		isSaving,
+		uploadProgress,
 		error,
+		setError,
 		clearError,
 		saveProfile,
 		saveAvatar,
@@ -41,6 +43,8 @@ export const Profile = () => {
 				editingField={editingField}
 				setEditingField={setEditingField}
 				isSaving={isSaving}
+				uploadProgress={uploadProgress}
+				setError={setError}
 				clearError={clearError}
 				saveAvatar={saveAvatar}
 				removeAvatar={removeAvatar}
