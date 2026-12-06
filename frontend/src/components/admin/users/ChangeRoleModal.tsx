@@ -36,10 +36,7 @@ export const ChangeRoleModal = ({ user, isUpdating, onClose, onConfirm }: Change
 		>
 			<AlertDialog.Backdrop variant="opaque">
 				<AlertDialog.Container size="md" placement="center">
-					<AlertDialog.Dialog
-						role="alertdialog"
-						className="rounded-xl border-thin border-default bg-surface-overlay p-6 shadow-raised"
-					>
+					<AlertDialog.Dialog className="rounded-xl border-thin border-default bg-surface-overlay p-6 shadow-raised">
 						<AlertDialog.CloseTrigger />
 						<AlertDialog.Header>
 							<AlertDialog.Icon />

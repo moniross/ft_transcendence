@@ -126,7 +126,6 @@ export const ServiceStatusCard = ({
 				</div>
 
 				<div
-					role="group"
 					aria-label={t("SystemStatus.card.dailyHistoryAriaLabel", { service: name })}
 					className="mt-2.5 flex gap-1"
 				>

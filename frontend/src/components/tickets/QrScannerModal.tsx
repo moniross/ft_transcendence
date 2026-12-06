@@ -181,7 +181,7 @@ export const QrScannerModal = ({
 								<div className="pointer-events-none absolute inset-[15%] rounded-xl border-2 border-white shadow-[0_0_0_999px_rgba(0,0,0,0.35)]" />
 							</div>
 							{errorMessage && (
-								<div role="alert" className="text-center text-sm text-danger">
+								<div className="text-center text-sm text-danger">
 									{errorMessage}
 								</div>
 							)}

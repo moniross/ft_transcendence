@@ -130,7 +130,6 @@ export const AdminDashboard = () => {
 								</Card.Description>
 							</div>
 							<div
-								role="group"
 								aria-label={t("AdminDashboard.activityRange")}
 								className="flex flex-wrap gap-1"
 							>

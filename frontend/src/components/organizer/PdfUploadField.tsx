@@ -124,11 +124,7 @@ export const PdfUploadField = ({
 				</Button>
 			)}
 
-			{error && (
-				<p role="alert" className="text-xs text-danger">
-					{error}
-				</p>
-			)}
+			{error && <p className="text-xs text-danger">{error}</p>}
 		</div>
 	);
 };

@@ -19,7 +19,6 @@ export const PlatformActivityChart = ({ daily }: { daily: DailyActivity[] }) => 
 			<div
 				dir="ltr"
 				className="overflow-x-auto rounded-sm"
-				role="region"
 				aria-label={t("AdminDashboard.activityTitle")}
 			>
 				<ul className="flex gap-2 px-1 pt-6 pb-2">

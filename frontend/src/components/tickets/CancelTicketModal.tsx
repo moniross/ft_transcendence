@@ -32,10 +32,7 @@ export const CancelTicketModal = ({
 		>
 			<AlertDialog.Backdrop variant="opaque">
 				<AlertDialog.Container size="md" placement="center">
-					<AlertDialog.Dialog
-						role="alertdialog"
-						className="rounded-xl border-thin border-default bg-surface-overlay p-6 shadow-raised"
-					>
+					<AlertDialog.Dialog className="rounded-xl border-thin border-default bg-surface-overlay p-6 shadow-raised">
 						<AlertDialog.CloseTrigger aria-label={t("MyTickets.close")} />
 						<AlertDialog.Header>
 							<AlertDialog.Icon />
@@ -62,9 +59,7 @@ export const CancelTicketModal = ({
 								</p>
 							)}
 							{errorMessage && (
-								<p role="alert" className="mt-3 text-sm text-danger">
-									{errorMessage}
-								</p>
+								<p className="mt-3 text-sm text-danger">{errorMessage}</p>
 							)}
 						</AlertDialog.Body>
 
