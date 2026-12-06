@@ -3,7 +3,6 @@
 		"badge": "Tableau de bord admin",
 		"description": "Gérez les utilisateurs, les événements et l'activité de la plateforme au même endroit.",
 		"title": "Gérez votre plateforme",
-		"overview": "Vue d’ensemble de la plateforme",
 		"totalUsers": "Utilisateurs au total",
 		"totalEvents": "Événements au total",
 		"pendingReview": "En attente de validation",
@@ -11,7 +10,6 @@
 		"reviewPending": "Examiner les événements en attente",
 		"activityTitle": "Activité de la plateforme",
 		"activityDescription": "Créations quotidiennes de billets, tous statuts confondus. Dates en UTC.",
-		"activityRange": "Période d’activité",
 		"range7d": "7 jours",
 		"range30d": "30 jours",
 		"range90d": "90 jours",
@@ -34,13 +32,9 @@
 		"servicesUnknown": "Les données de santé sont incomplètes ou indisponibles.",
 		"healthError": "Impossible de vérifier l’état des services",
 		"healthRetry": "Actualisez pour réessayer.",
-		"loading": "Chargement du tableau de bord…",
 		"loadError": "Impossible de charger le tableau de bord",
 		"loadErrorDescription": "Les statistiques n’ont pas pu être récupérées. Veuillez réessayer.",
 		"retry": "Réessayer"
-	},
-	"Alert": {
-		"dismissAlert": "Fermer l'alerte"
 	},
 	"ApiErrors": {
 		"ADMIN_PROTECTED": "Les comptes administrateur sont protégés contre cette action.",
@@ -142,7 +136,6 @@
 		"documentHint": "PDF uniquement (max {{maxSize}} Mo)",
 		"documentInvalidType": "Seuls les fichiers PDF sont autorisés.",
 		"documentLabel": "Document justificatif (PDF)",
-		"documentOpenInNewTab": "Ouvrir dans un onglet",
 		"documentPreviewTitle": "Aperçu du PDF sélectionné",
 		"documentRemove": "Retirer",
 		"documentRequired": "Veuillez joindre un document PDF.",
@@ -221,7 +214,6 @@
 	"EventDetails": {
 		"about": "À propos de l'événement",
 		"capacity": "Capacité",
-		"close": "Fermer",
 		"ends": "Fin",
 		"free": "Gratuit",
 		"location": "Lieu",
@@ -401,7 +393,6 @@
 		"upcoming": "À venir"
 	},
 	"EventSearchModal": {
-		"closeSearch": "Fermer la recherche",
 		"eventsEmpty": "Aucun événement disponible.",
 		"eventsError": "Échec du chargement des événements.",
 		"noResults": "Aucun événement trouvé.",
@@ -443,7 +434,6 @@
 		"description": "Recherchez ce dont vous avez besoin ou commencez à explorer la plateforme.",
 		"eventsEmpty": "Aucun événement disponible.",
 		"eventsError": "Échec du chargement des événements.",
-		"search": "Rechercher",
 		"searchPlaceholder": "Rechercher des événements...",
 		"showingEvents_one": "{{count}} événement affiché",
 		"showingEvents_other": "{{count}} événements affichés",
@@ -537,7 +527,6 @@
 	},
 	"MyTickets": {
 		"loadingEvent": "Chargement de l’événement...",
-		"actions": "Actions du billet",
 		"badge": "Mes billets",
 		"cancelDialogCancelling": "Annulation...",
 		"cancelDialogConfirm": "Annuler le billet",
@@ -570,8 +559,6 @@
 		"discover": "Découvrir",
 		"login": "Se connecter",
 		"myTickets": "Billets des événements",
-		"preferences": "Préférences",
-		"search": "Rechercher",
 		"signup": "S'inscrire"
 	},
 	"NotFound": {
@@ -631,25 +618,16 @@
 		"tickets": "Billets"
 	},
 	"ProfileHeader": {
-		"cancelImageEdit": "Annuler la modification de l'image",
-		"chooseAvatar": "Choisir un avatar",
-		"chooseBanner": "Choisir une bannière",
-		"editAvatar": "Modifier l'avatar",
-		"editBanner": "Modifier la bannière",
 		"imageEmpty": "Le fichier image sélectionné est vide.",
 		"imageInvalidType": "Seules les images JPEG, PNG et WebP sont autorisées.",
 		"imageRemoveSuccess": "Image supprimée.",
 		"imageTooLarge": "L'image doit faire {{maxSize}} Mo ou moins.",
 		"imageUploadSuccess": "Image enregistrée.",
-		"removeAvatar": "Supprimer l'avatar",
-		"removeBanner": "Supprimer la bannière",
-		"saveImage": "Enregistrer l'image",
 		"uploading": "Envoi de l'image..."
 	},
 	"ProfileMenu": {
 		"createEvent": "Créer un événement",
-		"logout": "Se déconnecter",
-		"profile": "Profil"
+		"logout": "Se déconnecter"
 	},
 	"ProtectedRoute": {
 		"loading": "Chargement..."
@@ -684,9 +662,6 @@
 		"noResults": "Aucun résultat trouvé.",
 		"tryAgain": "Veuillez réessayer"
 	},
-	"SearchField": {
-		"clearSearch": "Effacer la recherche"
-	},
 	"Sidebar": {
 		"adminMenu": "Menu administrateur",
 		"backToEventra": "Retour à Eventra",
@@ -708,7 +683,6 @@
 		"badge": "Gestion de la plateforme",
 		"title": "Demandes d'organisateur",
 		"subtitle": "Examinez les demandes, consultez les PDF soumis et approuvez ou refusez les candidatures.",
-		"tableAria": "Tableau des demandes d'organisateur",
 		"tableApplicant": "Candidat",
 		"tableReason": "Motif",
 		"tableDate": "Soumise le",
@@ -729,21 +703,17 @@
 		"headerSubtitle": "Gérer les rôles, les accès et la santé des comptes sur Eventra.",
 		"filters": {
 			"searchPlaceholder": "Rechercher par nom",
-			"searchAria": "Rechercher des utilisateurs",
 			"roleLabel": "Rôle",
-			"roleAria": "Filtrer par rôle",
 			"allRoles": "Tous les rôles",
 			"roleUser": "Utilisateur",
 			"roleOrganizer": "Organisateur",
 			"roleAdmin": "Administrateur",
 			"statusLabel": "Statut",
-			"statusAria": "Filtrer par statut",
 			"allStatuses": "Tous les statuts",
 			"statusActive": "Actif",
 			"statusInactive": "Inactif"
 		},
 		"table": {
-			"ariaLabel": "Tableau de gestion des utilisateurs",
 			"colUser": "Utilisateur",
 			"colRole": "Rôle",
 			"colStatus": "Statut",
@@ -800,7 +770,6 @@
 		"badge": "Gestion de la plateforme",
 		"title": "Modération des événements",
 		"subtitle": "Examinez, approuvez, refusez et modérez tous les événements des organisateurs.",
-		"tableAria": "Tableau de modération des événements",
 		"tableEvent": "Événement",
 		"tableOrganizer": "Organisateur",
 		"tableStatus": "Statut",
@@ -842,7 +811,6 @@
 	},
 	"SystemStatus": {
 		"card": {
-			"dailyHistoryAriaLabel": "Historique quotidien de disponibilité sur 30 jours pour {{service}}",
 			"dailyHistoryTitle": "Historique sur 30 jours (UTC)",
 			"dayNoData": "Aucune donnée de supervision",
 			"dayOperational": "Opérationnel",
@@ -877,7 +845,6 @@
 		"healthy": "Tous les systèmes sont opérationnels",
 		"lastChecked": "Dernière vérification",
 		"loadingServices": "Vérification de l'état des services...",
-		"monitoredServices": "Services surveillés",
 		"notAvailable": "Non disponible",
 		"operations": "Opérations",
 		"refresh": "Actualiser",
@@ -895,9 +862,6 @@
 		"statusUnavailable": "État indisponible",
 		"title": "État du système",
 		"unhealthy": "Dysfonctionnement du système"
-	},
-	"Tabs": {
-		"options": "Options"
 	},
 	"Terms": {
 		"badge": "Mentions légales",
@@ -938,13 +902,10 @@
 		"createButton": "Créer un événement"
 	},
 	"DataToolbar": {
-		"searchAria": "Rechercher des événements",
 		"searchPlaceholder": "Rechercher des événements par titre",
 		"sortBy": "Trier par :",
-		"sortAria": "Trier",
 		"sortNewest": "Récemment créés",
-		"sortDate": "Date de l'événement (plus ancienne)",
-		"sortMenuAria": "Options de tri"
+		"sortDate": "Date de l'événement (plus ancienne)"
 	},
 	"DeleteModal": {
 		"modalDeleteTitle": "Supprimer l'événement",
@@ -957,7 +918,6 @@
 		"actionEdit": "Modifier",
 		"actionSubmitting": "Soumission...",
 		"actionSubmit": "Soumettre",
-		"actionDeleteEvent": "Supprimer l'événement",
 		"actionView": "Voir",
 		"actionPublishing": "Publication...",
 		"actionPublish": "Publier",
@@ -975,7 +935,6 @@
 		"tableUnlimited": "Illimité",
 		"errorLoadFailed": "Échec du chargement de la liste des événements.",
 		"emptyMessage": "Aucun événement ne correspond à vos critères de recherche.",
-		"tableAria": "Tableau de mes événements",
 		"tableEvent": "Événement",
 		"tableStatus": "Statut",
 		"tableDate": "Date",
@@ -1030,7 +989,6 @@
 		"empty": "Aucune notification pour le moment",
 		"reconnecting": "Reconnexion…",
 		"generic": "Vous avez une nouvelle notification",
-		"unread": "Non lue",
 		"viewAll": "Tout voir",
 		"actions": {
 			"ticketBooked": "Votre billet pour {{event}} est confirmé",
@@ -1101,8 +1059,7 @@
 		"statTicketsSoldDesc": "Billets actifs et utilisés",
 		"statTicketsSoldError": "Impossible de charger les billets",
 		"statTotal": "Total des événements",
-		"statTotalDesc": "Tous les événements créés",
-		"statsAria": "Indicateurs clés des événements"
+		"statTotalDesc": "Tous les événements créés"
 	},
 	"NeedsAttentionSection": {
 		"actionEdit": "Modifier",

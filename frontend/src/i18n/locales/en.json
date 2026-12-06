@@ -3,7 +3,6 @@
 		"badge": "Admin Dashboard",
 		"description": "Manage users, events, and platform activity from one place.",
 		"title": "Manage your platform",
-		"overview": "Platform overview",
 		"totalUsers": "Total Users",
 		"totalEvents": "Total Events",
 		"pendingReview": "Pending Review",
@@ -11,7 +10,6 @@
 		"reviewPending": "Review Pending",
 		"activityTitle": "Platform Activity",
 		"activityDescription": "Daily ticket creation, including all ticket statuses. Dates are in UTC.",
-		"activityRange": "Activity range",
 		"range7d": "7 days",
 		"range30d": "30 days",
 		"range90d": "90 days",
@@ -34,13 +32,9 @@
 		"servicesUnknown": "Health data is incomplete or unavailable.",
 		"healthError": "Unable to check service health",
 		"healthRetry": "Refresh to try again.",
-		"loading": "Loading dashboard…",
 		"loadError": "Unable to load the dashboard",
 		"loadErrorDescription": "Statistics could not be retrieved. Please try again.",
 		"retry": "Retry"
-	},
-	"Alert": {
-		"dismissAlert": "Dismiss alert"
 	},
 	"ApiErrors": {
 		"ADMIN_PROTECTED": "Admin accounts are protected from this action.",
@@ -142,7 +136,6 @@
 		"documentHint": "PDF only (max {{maxSize}} MB)",
 		"documentInvalidType": "Only PDF files are allowed.",
 		"documentLabel": "Supporting document (PDF)",
-		"documentOpenInNewTab": "Open in new tab",
 		"documentPreviewTitle": "Selected PDF preview",
 		"documentRemove": "Remove",
 		"documentRequired": "Please attach a PDF document.",
@@ -221,7 +214,6 @@
 	"EventDetails": {
 		"about": "About this event",
 		"capacity": "Capacity",
-		"close": "Close",
 		"ends": "Ends",
 		"free": "Free",
 		"location": "Location",
@@ -401,7 +393,6 @@
 		"upcoming": "Upcoming"
 	},
 	"EventSearchModal": {
-		"closeSearch": "Close search",
 		"eventsEmpty": "No events available.",
 		"eventsError": "Failed to load events.",
 		"noResults": "No events found.",
@@ -443,7 +434,6 @@
 		"description": "Search for what you need, or start exploring the platform.",
 		"eventsEmpty": "No events available.",
 		"eventsError": "Failed to load events.",
-		"search": "Search",
 		"searchPlaceholder": "Search events...",
 		"showingEvents_one": "Showing {{count}} event",
 		"showingEvents_other": "Showing {{count}} events",
@@ -537,7 +527,6 @@
 	},
 	"MyTickets": {
 		"loadingEvent": "Loading event...",
-		"actions": "Ticket actions",
 		"badge": "My Tickets",
 		"cancelDialogCancelling": "Cancelling...",
 		"cancelDialogConfirm": "Cancel ticket",
@@ -570,8 +559,6 @@
 		"discover": "Discover",
 		"login": "Log in",
 		"myTickets": "Event Tickets",
-		"preferences": "Preferences",
-		"search": "Search",
 		"signup": "Sign up"
 	},
 	"NotFound": {
@@ -631,25 +618,16 @@
 		"tickets": "Tickets"
 	},
 	"ProfileHeader": {
-		"cancelImageEdit": "Cancel image edit",
-		"chooseAvatar": "Choose avatar",
-		"chooseBanner": "Choose banner",
-		"editAvatar": "Edit avatar",
-		"editBanner": "Edit banner",
 		"imageEmpty": "The selected image file is empty.",
 		"imageInvalidType": "Only JPEG, PNG, and WebP images are allowed.",
 		"imageRemoveSuccess": "Image removed.",
 		"imageTooLarge": "Image must be {{maxSize}} MB or smaller.",
 		"imageUploadSuccess": "Image saved.",
-		"removeAvatar": "Remove avatar",
-		"removeBanner": "Remove banner",
-		"saveImage": "Save image",
 		"uploading": "Uploading image..."
 	},
 	"ProfileMenu": {
 		"createEvent": "Create event",
-		"logout": "Log out",
-		"profile": "Profile"
+		"logout": "Log out"
 	},
 	"ProtectedRoute": {
 		"loading": "Loading..."
@@ -684,9 +662,6 @@
 		"noResults": "No results found.",
 		"tryAgain": "Please try again"
 	},
-	"SearchField": {
-		"clearSearch": "Clear search"
-	},
 	"Sidebar": {
 		"adminMenu": "Admin menu",
 		"backToEventra": "Back to Eventra",
@@ -708,7 +683,6 @@
 		"badge": "Platform management",
 		"title": "Organizer Applications",
 		"subtitle": "Review organizer requests, inspect submitted PDFs, and approve or reject applications.",
-		"tableAria": "Organizer applications table",
 		"tableApplicant": "Applicant",
 		"tableReason": "Reason",
 		"tableDate": "Submitted",
@@ -729,21 +703,17 @@
 		"headerSubtitle": "Manage roles, access, and account health across Eventra.",
 		"filters": {
 			"searchPlaceholder": "Search users by name",
-			"searchAria": "Search users",
 			"roleLabel": "Role",
-			"roleAria": "Filter by role",
 			"allRoles": "All roles",
 			"roleUser": "User",
 			"roleOrganizer": "Organizer",
 			"roleAdmin": "Admin",
 			"statusLabel": "Status",
-			"statusAria": "Filter by status",
 			"allStatuses": "All statuses",
 			"statusActive": "Active",
 			"statusInactive": "Inactive"
 		},
 		"table": {
-			"ariaLabel": "Users management table",
 			"colUser": "User",
 			"colRole": "Role",
 			"colStatus": "Status",
@@ -800,7 +770,6 @@
 		"badge": "Platform management",
 		"title": "Events Moderation",
 		"subtitle": "Review, approve, reject, and moderate all platform events across organizers.",
-		"tableAria": "Events moderation table",
 		"tableEvent": "Event",
 		"tableOrganizer": "Organizer",
 		"tableStatus": "Status",
@@ -842,7 +811,6 @@
 	},
 	"SystemStatus": {
 		"card": {
-			"dailyHistoryAriaLabel": "{{service}} 30-day daily uptime history",
 			"dailyHistoryTitle": "30-day history (UTC)",
 			"dayNoData": "No monitoring data",
 			"dayOperational": "Operational",
@@ -877,7 +845,6 @@
 		"healthy": "All systems operational",
 		"lastChecked": "Last checked",
 		"loadingServices": "Checking service health...",
-		"monitoredServices": "Monitored services",
 		"notAvailable": "Not available",
 		"operations": "Operations",
 		"refresh": "Refresh",
@@ -895,9 +862,6 @@
 		"statusUnavailable": "Status unavailable",
 		"title": "System Status",
 		"unhealthy": "System unhealthy"
-	},
-	"Tabs": {
-		"options": "Options"
 	},
 	"Terms": {
 		"badge": "Legal",
@@ -938,13 +902,10 @@
 		"createButton": "Create Event"
 	},
 	"DataToolbar": {
-		"searchAria": "Search events",
 		"searchPlaceholder": "Search events by title",
 		"sortBy": "Sort by:",
-		"sortAria": "Sort",
 		"sortNewest": "Recently Created",
-		"sortDate": "Event Date (Earliest)",
-		"sortMenuAria": "Sort options"
+		"sortDate": "Event Date (Earliest)"
 	},
 	"DeleteModal": {
 		"modalDeleteTitle": "Delete Event",
@@ -957,7 +918,6 @@
 		"actionEdit": "Edit",
 		"actionSubmitting": "Submitting...",
 		"actionSubmit": "Submit",
-		"actionDeleteEvent": "Delete event",
 		"actionView": "View",
 		"actionPublishing": "Publishing...",
 		"actionPublish": "Publish",
@@ -975,7 +935,6 @@
 		"tableUnlimited": "Unlimited",
 		"errorLoadFailed": "Failed to load events list.",
 		"emptyMessage": "No events match your current filter criteria.",
-		"tableAria": "My Events table",
 		"tableEvent": "Event",
 		"tableStatus": "Status",
 		"tableDate": "Date",
@@ -1030,7 +989,6 @@
 		"empty": "No notifications yet",
 		"reconnecting": "Reconnecting…",
 		"generic": "You have a new notification",
-		"unread": "Unread",
 		"viewAll": "View all",
 		"actions": {
 			"ticketBooked": "Your ticket for {{event}} is confirmed",
@@ -1101,8 +1059,7 @@
 		"statTicketsSoldDesc": "Active and used tickets",
 		"statTicketsSoldError": "Unable to load tickets",
 		"statTotal": "Total Events",
-		"statTotalDesc": "All events created",
-		"statsAria": "Event summary metrics"
+		"statTotalDesc": "All events created"
 	},
 	"NeedsAttentionSection": {
 		"actionEdit": "Edit",
