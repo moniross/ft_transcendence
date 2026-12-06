@@ -9,6 +9,7 @@
 		"lint": "eslint .",
 		"lint:fix": "eslint . --fix",
 		"typecheck": "npm --prefix frontend run typecheck && npm --prefix backend run typecheck",
+		"secrets:scan": "secretlint --maskSecrets --secretlintignore .gitignore \"**/*\"",
 		"prepare": "husky"
 	},
 	"devDependencies": {
@@ -21,9 +22,11 @@
 		"husky": "^9.1.7",
 		"lint-staged": "^17.6.0",
 		"prettier": "^3.9.10",
+		"secretlint": "^14.1.0",
 		"typescript-eslint": "^8.71.1"
 	},
 	"lint-staged": {
+		"*": "secretlint --maskSecrets --no-gitignore",
 		"*.{ts,tsx}": [
 			"eslint --fix",
 			"prettier --write"

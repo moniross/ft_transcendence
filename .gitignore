@@ -1,12 +1,30 @@
 node_modules/
-.env
-__pycache__/
-venv/
 dist/
 uploads/
-nginx/ssl/*
+*.tsbuildinfo
+__pycache__/
+venv/
 .DS_Store
-.vscode
 
+# Secrets: only the example file is tracked
+.env
+.env.*
+!.env.example
+nginx/ssl/*
+
+# Local Compose overrides
+compose.override.yaml
+
+# Shared editor settings stay tracked; anything else in .vscode/ may carry local secrets
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# Local AI and tool state
+.claude/
+CLAUDE.md
+.agents/
+.codex/
 .opencode/
-.gitignore
+.lcm/
+.aws/

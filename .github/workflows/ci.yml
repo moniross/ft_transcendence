@@ -7,6 +7,7 @@ on:
     push:
         branches:
             - dev
+    workflow_dispatch:
 
 permissions:
     contents: read
@@ -16,11 +17,14 @@ jobs:
         name: Code Quality
         runs-on: ubuntu-latest
         timeout-minutes: 10
+        permissions:
+            contents: read
 
         steps:
-            - name: Checkout repository
+            - name: Checkout repository with full history
               uses: actions/checkout@v4
               with:
+                  fetch-depth: 0
                   persist-credentials: false
             - name: Setup Nodejs version 24
               uses: actions/setup-node@v4
@@ -45,3 +49,34 @@ jobs:
               run: npm run lint
             - name: Check TypeScript
               run: npm run typecheck
+
+            - name: Reject files that could disable the scanners
+              # These files come from the PR head, while this workflow comes from the base branch,
+              # so a PR could turn its own scanning off. Honest use is not expected here.
+              # .gitattributes matters because it can mark every diff binary, and a nested
+              # .secretlintignore silences a whole subtree.
+              run: |
+                  bad=$(git ls-files | grep -E '(^|/)\.(gitleaks\.toml|gitleaksignore|secretlintignore|gitattributes)$' || true)
+                  if [ -n "$bad" ]; then
+                    echo "$bad"
+                    echo "::error::these files can disable secret scanning; remove them"
+                    exit 1
+                  fi
+
+            - name: Scan tracked files with Secretlint
+              # Files are listed by git, so editing .gitignore cannot hide one from the scan, and the
+              # rules come from outside the tree, so editing .secretlintrc.json cannot weaken them.
+              run: |
+                  printf '{"rules":[{"id":"@secretlint/secretlint-rule-preset-recommend"}]}\n' > "$RUNNER_TEMP/secretlintrc.json"
+                  git ls-files -z | xargs -0 -r node_modules/.bin/secretlint \
+                    --secretlintrc "$RUNNER_TEMP/secretlintrc.json" --no-gitignore --maskSecrets
+
+            - name: Scan git history with Gitleaks
+              # A bare mirror has no worktree, so a committed .gitattributes cannot mark every diff
+              # binary, and it carries no .gitleaks.toml or .gitleaksignore to load.
+              # Every ref with merge diffs: a push that merges a PR adds a commit whose own diff is
+              # empty, and the merged branch commits are only reachable through the merge.
+              run: |
+                  git clone -q --mirror "$GITHUB_WORKSPACE" "$RUNNER_TEMP/scan.git"
+                  docker run --rm -v "$RUNNER_TEMP:/w:ro" ghcr.io/gitleaks/gitleaks:v8.30.1 \
+                    git /w/scan.git --log-opts="--all --diff-merges=first-parent" --redact --no-banner -v
