@@ -23,10 +23,34 @@ export const getNotificationText = (notification: NotificationDTO, t: TFunction)
 				`Notifications.actions.${title ? "ticketCancelled" : "ticketCancelledNoEvent"}`,
 				{ event: title },
 			);
+		case "ticket_cancelled_by_attendee":
+			return t(
+				`Notifications.actions.${title ? "ticketCancelledByAttendee" : "ticketCancelledByAttendeeNoEvent"}`,
+				{ event: title },
+			);
 		case "ticket_used":
 			return t(`Notifications.actions.${title ? "ticketUsed" : "ticketUsedNoEvent"}`, {
 				event: title,
 			});
+		case "checkout_expired":
+			return t("Notifications.actions.checkoutExpired");
+		case "payment_needs_refund":
+			return t("Notifications.actions.paymentNeedsRefund");
+		case "account_deactivated":
+			return t("Notifications.actions.accountDeactivated");
+		case "account_reactivated":
+			return t("Notifications.actions.accountReactivated");
+		case "event_created":
+			return t(`Notifications.actions.${title ? "eventCreated" : "eventCreatedNoEvent"}`, {
+				event: title,
+			});
+		case "event_published":
+			return t(
+				`Notifications.actions.${title ? "eventPublished" : "eventPublishedNoEvent"}`,
+				{
+					event: title,
+				},
+			);
 		case "event_approved":
 			return t(`Notifications.actions.${title ? "eventApproved" : "eventApprovedNoEvent"}`, {
 				event: title,

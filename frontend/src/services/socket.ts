@@ -137,7 +137,9 @@ socket.on("connect_error", (err) => {
 		void refreshAndReconnect();
 		return;
 	}
-	console.error(`[socket] connect_error: ${err.message}, ${err.data}`);
+	if (import.meta.env.DEV) {
+		console.warn(`[socket] connect_error: ${err.message}, ${err.data}`);
+	}
 	if (["TOKEN_INVALID", "TOKEN_MISSING", "USER_INACTIVE", "AUTH_ERROR"].includes(code)) {
 		socket.io.reconnection(false);
 	}

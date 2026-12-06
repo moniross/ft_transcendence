@@ -1,5 +1,5 @@
 import express from "express";
-import type { Application, Request, Response } from "express";
+import type { Application, NextFunction, Request, Response } from "express";
 import cors from "cors";
 import healthRouter from "./routes/healthRoute.js";
 import categoryRouter from "./routes/categoryRoutes.js";
@@ -55,6 +55,32 @@ app.use("/api/notifications", notificationsRouter);
 
 app.get("/", (req: Request, res: Response) => {
 	res.status(200).json({ status: "success", message: "hello world" });
+});
+
+app.use((_req: Request, res: Response) => {
+	res.status(404).json({ status: "error", code: "NOT_FOUND", message: "Not found" });
+});
+
+app.use((err: unknown, _req: Request, res: Response, next: NextFunction) => {
+	if (res.headersSent) {
+		return next(err);
+	}
+	const invalidJson =
+		err instanceof SyntaxError &&
+		"body" in err &&
+		(err as SyntaxError & { type?: string }).type === "entity.parse.failed";
+	if (invalidJson) {
+		return res.status(400).json({
+			status: "error",
+			code: "INVALID_JSON",
+			message: "Invalid JSON body",
+		});
+	}
+	return res.status(500).json({
+		status: "error",
+		code: "INTERNAL_SERVER_ERROR",
+		message: "Internal server error",
+	});
 });
 
 export default app;

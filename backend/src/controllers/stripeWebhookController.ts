@@ -6,6 +6,7 @@ import {
 	activateTicketForSession,
 	releasePendingTicket,
 } from "../services/checkoutFulfilmentService.js";
+import { notifyAdmins, notifyEventChange } from "../services/notificationsService.js";
 
 const stripeWebhook = async (req: Request, res: Response) => {
 	if (!isStripeConfigured()) {
@@ -42,7 +43,14 @@ const stripeWebhook = async (req: Request, res: Response) => {
 				select: { id: true },
 			});
 			if (ticket) {
-				await releasePendingTicket(ticket.id);
+				const released = await releasePendingTicket(ticket.id);
+				if (released) {
+					await notifyEventChange(
+						[released.userId],
+						{ action: "checkout_expired" },
+						released.eventId,
+					);
+				}
 			}
 		}
 	} catch (err) {
@@ -54,6 +62,14 @@ const stripeWebhook = async (req: Request, res: Response) => {
 				event.type === "checkout.session.completed" &&
 				event.data.object.payment_status === "paid"
 			) {
+				if (err instanceof AppError && err.code === "CHECKOUT_NOT_FOUND") {
+					const session = event.data.object;
+					const userId = session.metadata?.userId ?? session.client_reference_id;
+					if (userId) {
+						await notifyEventChange([userId], { action: "payment_needs_refund" }, null);
+					}
+					await notifyAdmins({ action: "payment_needs_refund" });
+				}
 				console.error(
 					"[Stripe webhook] Paid session has no ticket, refund it in Stripe:",
 					event.data.object.id,

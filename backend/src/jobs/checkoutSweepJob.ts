@@ -5,6 +5,7 @@ import {
 	activateTicketForSession,
 	releasePendingTicket,
 } from "../services/checkoutFulfilmentService.js";
+import { notifyEventChange } from "../services/notificationsService.js";
 
 export function initCheckoutSweepJob(): void {
 	cron.schedule("*/5 * * * *", async () => {
@@ -23,7 +24,16 @@ export function initCheckoutSweepJob(): void {
 			try {
 				if (!ticket.stripe_session_id) {
 					// A session can attach between the read and this release.
-					await releasePendingTicket(ticket.id, { requireNoSession: true });
+					const released = await releasePendingTicket(ticket.id, {
+						requireNoSession: true,
+					});
+					if (released) {
+						await notifyEventChange(
+							[released.userId],
+							{ action: "checkout_expired" },
+							released.eventId,
+						);
+					}
 					continue;
 				}
 				const session = await getStripe().checkout.sessions.retrieve(
@@ -52,7 +62,14 @@ export function initCheckoutSweepJob(): void {
 				if (session.status === "complete" && session.payment_status !== "paid") {
 					continue;
 				}
-				await releasePendingTicket(ticket.id);
+				const released = await releasePendingTicket(ticket.id);
+				if (released) {
+					await notifyEventChange(
+						[released.userId],
+						{ action: "checkout_expired" },
+						released.eventId,
+					);
+				}
 			} catch (err) {
 				console.error(`[CRON] failed to sweep checkout ${ticket.id}:`, err);
 			}

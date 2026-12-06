@@ -63,3 +63,7 @@ export function emitToUser(userId: string, event: string, payload?: unknown) {
 export function emitNotification(userId: string, notification: NotificationDTO) {
 	return emitToUser(userId, "notification:new", notification);
 }
+
+export function disconnectUser(userId: string) {
+	io?.in(`user:${userId}`).disconnectSockets(true);
+}

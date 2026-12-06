@@ -10,7 +10,7 @@ import type {
 	ranges,
 } from "../types/adminDashboard.types.js";
 import { createNotification, notifyEventChange } from "./notificationsService.js";
-import { emitNotification } from "../config/socket.js";
+import { disconnectUser, emitNotification } from "../config/socket.js";
 import { removeImage } from "../utils/image.js";
 import { removePdf } from "../utils/pdf.js";
 import { toNotificationDTO } from "../utils/notificationUtils.js";
@@ -145,7 +145,7 @@ async function updateUserStatus(
 	status: boolean,
 ): Promise<AdminUserView | "ADMIN_PROTECTED" | null> {
 	try {
-		return await prisma.users.update({
+		const user = await prisma.users.update({
 			where: { id, user_role: { not: "ADMIN" } },
 			data: {
 				is_active: status,
@@ -153,6 +153,15 @@ async function updateUserStatus(
 			},
 			select: adminUserSelect,
 		});
+		await notifyEventChange(
+			[user.id],
+			{ action: status ? "account_reactivated" : "account_deactivated" },
+			null,
+		);
+		if (!status) {
+			disconnectUser(user.id);
+		}
+		return user;
 	} catch (err: unknown) {
 		if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2025") {
 			const existing = await prisma.users.findUnique({
@@ -205,6 +214,7 @@ async function adminDeleteUserById(
 			where: { id, user_role: { not: "ADMIN" } },
 			select: { id: true },
 		});
+		disconnectUser(user.id);
 
 		for (const ticket of existingUser.tickets) {
 			const event = await prisma.events.findUnique({

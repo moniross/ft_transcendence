@@ -1054,7 +1054,17 @@
 			"eventRejectedReasonNoEvent": "تم رفض فعاليتك: {{reason}}",
 			"eventSubmittedNoEvent": "تم إرسال فعاليتك للمراجعة",
 			"eventAwaitingNoEvent": "فعالية جديدة بانتظار المراجعة",
-			"eventReminderNoEvent": "تذكير بفعاليتك"
+			"eventReminderNoEvent": "تذكير بفعاليتك",
+			"ticketCancelledByAttendee": "تم إلغاء تذكرة لفعالية {{event}}",
+			"ticketCancelledByAttendeeNoEvent": "تم إلغاء تذكرة",
+			"eventCreated": "تم إنشاء فعاليتك {{event}}",
+			"eventCreatedNoEvent": "تم إنشاء فعاليتك",
+			"eventPublished": "تم نشر فعاليتك {{event}} الآن",
+			"eventPublishedNoEvent": "تم نشر فعاليتك الآن",
+			"checkoutExpired": "انتهت جلسة الدفع الخاصة بك وتم تحرير المقعد",
+			"paymentNeedsRefund": "تم استلام دفعة دون إصدار تذكرة وهي بحاجة إلى استرداد",
+			"accountDeactivated": "تم تعطيل حسابك",
+			"accountReactivated": "تمت إعادة تفعيل حسابك"
 		},
 		"bellLabel_one": "الإشعارات، إشعار واحد غير مقروء",
 		"bellLabel_other": "الإشعارات، {{count}} إشعار غير مقروء",

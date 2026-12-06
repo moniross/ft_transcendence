@@ -149,7 +149,7 @@ async function updateTicketById(ticketId: string, userId: string, new_status: ti
 				organizerId,
 				prisma,
 				"booking",
-				{ action: "ticket_cancelled", ticketId: ticket.id },
+				{ action: "ticket_cancelled_by_attendee", ticketId: ticket.id },
 				ticket.event_id,
 			);
 

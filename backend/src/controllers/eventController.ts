@@ -29,7 +29,7 @@ async function getEvents(req: Request, res: Response) {
 		);
 		const parsed = eventQuerySchema.safeParse(query);
 		if (!parsed.success) {
-			throw new AppError(400, parsed.error.issues[0].message);
+			throw new AppError(400, parsed.error.issues[0].message, "VALIDATION_ERROR");
 		}
 
 		const { events, pageCount, totalCount } = await fetchAllEvents(parsed.data);
@@ -216,7 +216,7 @@ async function updateEvent(req: Request, res: Response) {
 				message: "End date must be after start date",
 			});
 		}
-		const newEvent = await updateEventRecord(parsedId.data, parsedData.data);
+		const newEvent = await updateEventRecord(parsedId.data, parsedData.data, req.user!.id);
 		res.status(200).json({ status: "success", data: newEvent });
 	} catch (err: unknown) {
 		if (err instanceof Error) {
@@ -352,7 +352,7 @@ async function publishEvent(req: Request, res: Response) {
 				data: event,
 			});
 		}
-		const updatedEvent = await publishEventRecord(parsedId.data);
+		const updatedEvent = await publishEventRecord(parsedId.data, req.user!.id);
 		if (!updatedEvent) {
 			return res.status(409).json({
 				status: "error",

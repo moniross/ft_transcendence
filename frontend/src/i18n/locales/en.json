@@ -1047,7 +1047,17 @@
 			"eventRejectedReasonNoEvent": "Your event was rejected: {{reason}}",
 			"eventSubmittedNoEvent": "Your event was submitted for review",
 			"eventAwaitingNoEvent": "A new event is awaiting review",
-			"eventReminderNoEvent": "Reminder for your event"
+			"eventReminderNoEvent": "Reminder for your event",
+			"ticketCancelledByAttendee": "A ticket for {{event}} was cancelled",
+			"ticketCancelledByAttendeeNoEvent": "A ticket was cancelled",
+			"eventCreated": "Your event {{event}} was created",
+			"eventCreatedNoEvent": "Your event was created",
+			"eventPublished": "Your event {{event}} is now published",
+			"eventPublishedNoEvent": "Your event is now published",
+			"checkoutExpired": "Your checkout expired and the seat was released",
+			"paymentNeedsRefund": "A payment was received without a ticket and needs a refund",
+			"accountDeactivated": "Your account has been deactivated",
+			"accountReactivated": "Your account has been reactivated"
 		},
 		"bellLabel_one": "Notifications, {{count}} unread",
 		"bellLabel_other": "Notifications, {{count}} unread",

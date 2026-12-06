@@ -1047,7 +1047,17 @@
 			"eventRejectedReasonNoEvent": "Votre événement a été refusé : {{reason}}",
 			"eventSubmittedNoEvent": "Votre événement a été soumis pour examen",
 			"eventAwaitingNoEvent": "Un nouvel événement attend une validation",
-			"eventReminderNoEvent": "Rappel pour votre événement"
+			"eventReminderNoEvent": "Rappel pour votre événement",
+			"ticketCancelledByAttendee": "Un billet pour {{event}} a été annulé",
+			"ticketCancelledByAttendeeNoEvent": "Un billet a été annulé",
+			"eventCreated": "Votre événement {{event}} a été créé",
+			"eventCreatedNoEvent": "Votre événement a été créé",
+			"eventPublished": "Votre événement {{event}} est maintenant publié",
+			"eventPublishedNoEvent": "Votre événement est maintenant publié",
+			"checkoutExpired": "Votre session de paiement a expiré et la place a été libérée",
+			"paymentNeedsRefund": "Un paiement a été reçu sans billet et doit être remboursé",
+			"accountDeactivated": "Votre compte a été désactivé",
+			"accountReactivated": "Votre compte a été réactivé"
 		},
 		"bellLabel_one": "Notifications, {{count}} non lue",
 		"bellLabel_other": "Notifications, {{count}} non lues",

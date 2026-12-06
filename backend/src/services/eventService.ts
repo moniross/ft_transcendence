@@ -245,6 +245,11 @@ async function createEventRecord({
 				organizer_id: organizerId,
 			},
 		});
+		await notifyEventChange(
+			[organizerId],
+			{ action: "event_created", eventTitle: event.title },
+			event.id,
+		);
 		return {
 			...event,
 			price: event.price.toString(),
@@ -255,7 +260,11 @@ async function createEventRecord({
 	}
 }
 
-async function updateEventRecord(id: string, data: Partial<CreateEventParams>): Promise<Event> {
+async function updateEventRecord(
+	id: string,
+	data: Partial<CreateEventParams>,
+	actorId?: string,
+): Promise<Event> {
 	const current = await prisma.events.findUnique({ where: { id } });
 	if (!current) {
 		throw new AppError(404, "Event not found");
@@ -282,8 +291,20 @@ async function updateEventRecord(id: string, data: Partial<CreateEventParams>): 
 	if (data.eventCapacity !== undefined && data.eventCapacity !== current.event_capacity) {
 		fields.push("capacity");
 	}
+	if (data.title !== undefined && data.title !== current.title) {
+		fields.push("title");
+	}
+	if (data.eventDesc !== undefined && data.eventDesc !== current.event_desc) {
+		fields.push("description");
+	}
+	if (data.categoryId !== undefined && data.categoryId !== current.category_id) {
+		fields.push("category");
+	}
 	const previousCover = current.cover_path ?? null;
 	const hasCoverChange = data.coverPath !== undefined && data.coverPath !== previousCover;
+	if (hasCoverChange) {
+		fields.push("cover");
+	}
 
 	try {
 		const updatedEvent = await prisma.$transaction(async (tx) => {
@@ -335,8 +356,14 @@ async function updateEventRecord(id: string, data: Partial<CreateEventParams>): 
 					distinct: ["user_id"],
 					select: { user_id: true },
 				});
+				const recipients = holders
+					.map(({ user_id }) => user_id)
+					.filter((userId) => userId !== actorId);
+				if (actorId && actorId !== current.organizer_id) {
+					recipients.push(current.organizer_id);
+				}
 				await notifyEventChange(
-					holders.map(({ user_id }) => user_id),
+					recipients,
 					{ action: "event_updated", eventTitle: updatedEvent.title, fields },
 					id,
 				);
@@ -448,7 +475,7 @@ async function submitEventRecord(id: string): Promise<Event | null> {
 	}
 }
 
-async function publishEventRecord(id: string): Promise<Event | null> {
+async function publishEventRecord(id: string, actorId?: string): Promise<Event | null> {
 	try {
 		const event = await prisma.events.update({
 			where: {
@@ -459,6 +486,22 @@ async function publishEventRecord(id: string): Promise<Event | null> {
 				event_status: "published",
 			},
 		});
+		const holders = await prisma.tickets.findMany({
+			where: {
+				event_id: id,
+				status: { in: [ticket_status.active, ticket_status.used] },
+			},
+			distinct: ["user_id"],
+			select: { user_id: true },
+		});
+		const recipients = [...holders.map(({ user_id }) => user_id), event.organizer_id].filter(
+			(userId) => userId !== actorId,
+		);
+		await notifyEventChange(
+			recipients,
+			{ action: "event_published", eventTitle: event.title },
+			id,
+		);
 		return { ...event, price: event.price.toString() };
 	} catch (err: unknown) {
 		if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2025") {

@@ -25,8 +25,32 @@ export const NotificationPayloadSchema = z.discriminatedUnion("action", [
 		ticketId: uuidSchema,
 	}),
 	z.object({
+		action: z.literal("ticket_cancelled_by_attendee"),
+		ticketId: uuidSchema,
+	}),
+	z.object({
 		action: z.literal("ticket_used"),
 		ticketId: uuidSchema,
+	}),
+	z.object({
+		action: z.literal("checkout_expired"),
+	}),
+	z.object({
+		action: z.literal("payment_needs_refund"),
+	}),
+	z.object({
+		action: z.literal("account_deactivated"),
+	}),
+	z.object({
+		action: z.literal("account_reactivated"),
+	}),
+	z.object({
+		action: z.literal("event_created"),
+		eventTitle: z.string(),
+	}),
+	z.object({
+		action: z.literal("event_published"),
+		eventTitle: z.string(),
 	}),
 	z.object({
 		action: z.literal("event_approved"),

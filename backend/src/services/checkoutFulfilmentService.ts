@@ -102,7 +102,10 @@ interface ReleaseGuard {
 	olderThan?: Date;
 }
 
-async function releasePendingTicket(ticketId: string, guard: ReleaseGuard = {}): Promise<boolean> {
+async function releasePendingTicket(
+	ticketId: string,
+	guard: ReleaseGuard = {},
+): Promise<{ userId: string; eventId: string } | false> {
 	return prisma.$transaction(async (tx) => {
 		const now = new Date();
 		const update = await tx.tickets.updateMany({
@@ -120,7 +123,7 @@ async function releasePendingTicket(ticketId: string, guard: ReleaseGuard = {}):
 
 		const ticket = await tx.tickets.findUniqueOrThrow({
 			where: { id: ticketId },
-			select: { event_id: true },
+			select: { event_id: true, user_id: true },
 		});
 		const event = await tx.events.findUniqueOrThrow({
 			where: { id: ticket.event_id },
@@ -132,7 +135,7 @@ async function releasePendingTicket(ticketId: string, guard: ReleaseGuard = {}):
 				data: { remaining_tickets: { increment: 1 } },
 			});
 		}
-		return true;
+		return { userId: ticket.user_id, eventId: ticket.event_id };
 	});
 }
 
