@@ -137,14 +137,9 @@ export const SystemStatus = () => {
 					</div>
 				</header>
 
-				<section aria-labelledby="services-heading">
-					<h2 id="services-heading" className="sr-only">
-						{t("SystemStatus.monitoredServices")}
-					</h2>
+				<section>
 					{loading && !report && (
-						<p role="status" className="text-secondary">
-							{t("SystemStatus.loadingServices")}
-						</p>
+						<p className="text-secondary">{t("SystemStatus.loadingServices")}</p>
 					)}
 
 					{error && (

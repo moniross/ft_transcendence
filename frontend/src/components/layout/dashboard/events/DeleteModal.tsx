@@ -26,8 +26,6 @@ export const DeleteModal = ({ event, isDeleting, onClose, onConfirm }: DeleteMod
 				<AlertDialog.Container size="md" placement="center">
 					<AlertDialog.Dialog
 						role="alertdialog"
-						aria-labelledby="delete-dialog-title"
-						aria-describedby="delete-dialog-description"
 						className="rounded-xl border-thin border-default bg-surface-overlay p-6 shadow-raised"
 					>
 						<AlertDialog.CloseTrigger />

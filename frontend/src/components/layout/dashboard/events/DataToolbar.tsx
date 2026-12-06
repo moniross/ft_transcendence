@@ -52,7 +52,7 @@ export const DataToolbar = ({
 								? t("DataToolbar.sortNewest")
 								: t("DataToolbar.sortDate")}
 						</span>
-						<LuChevronDown className="size-4 text-tertiary" aria-hidden="true" />
+						<LuChevronDown className="size-4 text-tertiary" />
 					</Button>
 
 					<Dropdown.Popover className="min-w-44 rounded-xl border-thin border-default bg-surface-overlay p-1 shadow-raised">

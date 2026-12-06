@@ -125,7 +125,7 @@ export const MyTickets = () => {
 									{ticket.events.title}
 								</h2>
 								<p className="mt-2 flex min-w-0 items-center gap-2 text-sm text-secondary">
-									<LuMapPin className="size-4 shrink-0" aria-hidden />
+									<LuMapPin className="size-4 shrink-0" />
 									<span className="truncate">
 										{ticket.events.event_location ??
 											t("MyTickets.locationNotProvided")}
@@ -167,7 +167,7 @@ export const MyTickets = () => {
 											actionTriggerRefs.current[ticket.id] = element;
 										}}
 									>
-										<LuEllipsisVertical className="size-4" aria-hidden />
+										<LuEllipsisVertical className="size-4" />
 									</Button>
 									<Dropdown.Popover className="min-w-44 rounded-xl border-thin border-default bg-surface-overlay p-1 shadow-raised">
 										<Dropdown.Menu

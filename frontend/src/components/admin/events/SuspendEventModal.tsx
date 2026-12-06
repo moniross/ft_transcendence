@@ -35,8 +35,6 @@ export const SuspendEventModal = ({
 				<AlertDialog.Container size="md" placement="center">
 					<AlertDialog.Dialog
 						role="alertdialog"
-						aria-labelledby="suspend-dialog-title"
-						aria-describedby="suspend-dialog-description"
 						className="rounded-xl border-thin border-default bg-surface-overlay p-6 shadow-raised"
 					>
 						<AlertDialog.CloseTrigger />

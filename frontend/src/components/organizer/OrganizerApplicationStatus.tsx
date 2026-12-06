@@ -91,9 +91,9 @@ export const OrganizerApplicationStatus = ({
 					isDisabled={isOpeningPdf || isWithdrawing}
 					onClick={() => void handleOpenPdf()}
 				>
-					<LuFileText className="size-4" aria-hidden="true" />
+					<LuFileText className="size-4" />
 					{t("BecomeOrganizer.openSubmittedPdf")}
-					<LuExternalLink className="size-3.5" aria-hidden="true" />
+					<LuExternalLink className="size-3.5" />
 				</Button>
 
 				{application.status === "pending" && (
@@ -105,7 +105,7 @@ export const OrganizerApplicationStatus = ({
 						isDisabled={isWithdrawing || isOpeningPdf}
 						onClick={onWithdraw}
 					>
-						<LuTrash2 className="size-4" aria-hidden="true" />
+						<LuTrash2 className="size-4" />
 						{t("BecomeOrganizer.withdraw")}
 					</Button>
 				)}

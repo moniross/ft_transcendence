@@ -183,14 +183,14 @@ export const TicketCheckIn = ({ className, showHeading = true }: TicketCheckInPr
 								setScannerOpen(true);
 							}}
 						>
-							<LuScanLine aria-hidden="true" />
+							<LuScanLine />
 							{t("CheckIn.scanQr")}
 						</Button>
 					</div>
 				</Form>
 
 				{result && (
-					<div role="status" className="mt-4">
+					<div className="mt-4">
 						<Alert variant="success" title={t("CheckIn.successTitle")}>
 							<div>
 								{t("CheckIn.successMessage", {

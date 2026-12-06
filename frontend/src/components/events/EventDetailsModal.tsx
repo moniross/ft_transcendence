@@ -136,7 +136,7 @@ export const EventDetailsModal = ({
 							/>
 						) : (
 							<div className="flex h-44 w-full flex-col items-center justify-center gap-2 bg-surface-sunken text-tertiary sm:h-56">
-								<LuCalendar size={36} className="opacity-60" aria-hidden="true" />
+								<LuCalendar size={36} className="opacity-60" />
 								<span className="text-sm font-medium">{category}</span>
 							</div>
 						)}
@@ -155,7 +155,7 @@ export const EventDetailsModal = ({
 								</Alert>
 							)}
 							{ticket && (
-								<div role="status" aria-live="polite">
+								<div>
 									<Alert
 										variant="success"
 										title={t("EventDetails.purchase.successTitle")}
@@ -170,7 +170,7 @@ export const EventDetailsModal = ({
 								</div>
 							)}
 							{pending && (
-								<div role="status" aria-live="polite">
+								<div>
 									<Alert
 										variant="primary"
 										title={t("EventDetails.purchase.pendingTitle")}
@@ -180,7 +180,7 @@ export const EventDetailsModal = ({
 								</div>
 							)}
 							{checkoutError && (
-								<div role="status" aria-live="polite">
+								<div>
 									<Alert
 										variant="danger"
 										title={t("EventDetails.purchase.errorTitle")}
@@ -221,7 +221,7 @@ export const EventDetailsModal = ({
 									.map(({ key, icon: Icon, label, value }) => (
 										<div key={key} className="flex items-start gap-3">
 											<span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-surface-raised text-secondary">
-												<Icon size={16} aria-hidden="true" />
+												<Icon size={16} />
 											</span>
 											<div className="flex min-w-0 flex-col gap-0.5">
 												<dt className="text-xs font-medium text-secondary">
@@ -250,7 +250,7 @@ export const EventDetailsModal = ({
 										<Link
 											to={organizerProfilePath}
 											onClick={() => overlayState?.close()}
-											className="group flex min-w-0 items-center gap-3 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focused"
+											className="group flex min-w-0 items-center gap-3 rounded-lg"
 										>
 											{organizerAvatar}
 											<div className="flex min-w-0 items-baseline gap-2">

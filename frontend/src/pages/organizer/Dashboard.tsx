@@ -39,7 +39,7 @@ export const Dashboard = () => {
 					size="md"
 					onClick={() => navigate(ROUTES.DASHBOARD_CREATE_EVENT)}
 				>
-					<LuPlus className="size-4" aria-hidden="true" />
+					<LuPlus className="size-4" />
 					{t("PageHeader.createButton")}
 				</Button>
 			</PageHeader>

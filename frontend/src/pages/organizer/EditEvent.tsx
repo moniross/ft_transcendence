@@ -17,7 +17,7 @@ export const EditEvent = () => {
 
 	const backToEvents = (
 		<Button variant="outline" size="md" onClick={() => navigate(ROUTES.DASHBOARD_MY_EVENTS)}>
-			<LuArrowLeft className="size-4 rtl:rotate-180" aria-hidden="true" />
+			<LuArrowLeft className="size-4 rtl:rotate-180" />
 			{t("EditEvent.backToEvents")}
 		</Button>
 	);

@@ -1,4 +1,4 @@
-import { Input, Label, TextField } from "@heroui/react";
+import { Input, TextField } from "@heroui/react";
 import { useTranslation } from "react-i18next";
 
 import { EventFilterBar } from "@/components/events/EventFilterBar";
@@ -16,7 +16,6 @@ export const HomeSearch = ({ state, onChange, onClear }: HomeSearchProps) => {
 	return (
 		<div className="flex w-full flex-col gap-3">
 			<TextField>
-				<Label className="sr-only">{t("Home.search")}</Label>
 				<Input
 					type="search"
 					value={state.q}

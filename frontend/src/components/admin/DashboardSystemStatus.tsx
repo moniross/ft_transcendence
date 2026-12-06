@@ -51,8 +51,8 @@ export const DashboardSystemStatus = () => {
 					{t(isFetching ? "SystemStatus.refreshing" : "SystemStatus.refresh")}
 				</Button>
 			</Card.Header>
-			<Card.Content className="space-y-4 p-0 pt-4" aria-busy={isFetching}>
-				<p role="status" className="text-sm text-secondary">
+			<Card.Content className="space-y-4 p-0 pt-4">
+				<p className="text-sm text-secondary">
 					{t(isFetching ? "SystemStatus.checking" : summary)}
 				</p>
 				{isError && (
@@ -81,7 +81,7 @@ export const DashboardSystemStatus = () => {
 				</ul>
 				<Link
 					to={ROUTES.SYSTEM_STATUS}
-					className="inline-block rounded-sm text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-primary"
+					className="inline-block rounded-sm text-sm font-medium text-primary underline-offset-4 hover:underline"
 				>
 					{t("AdminDashboard.viewSystemStatus")}
 				</Link>

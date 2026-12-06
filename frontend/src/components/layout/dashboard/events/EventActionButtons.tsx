@@ -61,7 +61,7 @@ export const EventActionButtons = ({
 						isDisabled={isDeleting}
 						onClick={() => onDelete(event)}
 					>
-						<LuTrash2 className="size-4" aria-hidden="true" />
+						<LuTrash2 className="size-4" />
 					</Button>
 				</div>
 			);
@@ -100,7 +100,7 @@ export const EventActionButtons = ({
 						isDisabled={isDeleting}
 						onClick={() => onDelete(event)}
 					>
-						<LuTrash2 className="size-4" aria-hidden="true" />
+						<LuTrash2 className="size-4" />
 					</Button>
 				</div>
 			);
@@ -159,7 +159,7 @@ export const EventActionButtons = ({
 						isDisabled={isDeleting}
 						onClick={() => onDelete(event)}
 					>
-						<LuTrash2 className="size-4" aria-hidden="true" />
+						<LuTrash2 className="size-4" />
 					</Button>
 				</div>
 			);

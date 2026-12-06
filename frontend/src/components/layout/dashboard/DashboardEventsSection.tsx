@@ -42,7 +42,7 @@ export const DashboardEventsSection = ({
 
 				<Button variant="ghost-soft" size="sm" className="text-primary" onClick={onViewAll}>
 					<span>{viewAllLabel}</span>
-					<LuArrowRight className="size-4 rtl:rotate-180" aria-hidden="true" />
+					<LuArrowRight className="size-4 rtl:rotate-180" />
 				</Button>
 			</Card.Header>
 

@@ -32,8 +32,6 @@ export const UserStatusModal = ({ user, isUpdating, onClose, onConfirm }: UserSt
 				<AlertDialog.Container size="md" placement="center">
 					<AlertDialog.Dialog
 						role="alertdialog"
-						aria-labelledby="status-dialog-title"
-						aria-describedby="status-dialog-description"
 						className="rounded-xl border-thin border-default bg-surface-overlay p-6 shadow-raised"
 					>
 						<AlertDialog.CloseTrigger />

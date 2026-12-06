@@ -80,7 +80,7 @@ export const AdminDashboard = () => {
 					to={ROUTES.ADMIN_EVENTS}
 					className={buttonStyles({ variant: "primary", size: "md" })}
 				>
-					<LuClock className="size-4" aria-hidden="true" />
+					<LuClock className="size-4" />
 					{t("AdminDashboard.reviewPending")}
 				</Link>
 			</PageHeader>
@@ -100,17 +100,7 @@ export const AdminDashboard = () => {
 					</div>
 				</Alert>
 			)}
-			{isFetching && (
-				<p role="status" className="sr-only">
-					{t("AdminDashboard.loading")}
-				</p>
-			)}
-
-			<section
-				aria-label={t("AdminDashboard.overview")}
-				aria-busy={isFetching}
-				className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4"
-			>
+			<section className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
 				{cards.map(({ label, value, icon, color }) => (
 					<DashboardStatCard
 						key={label}
@@ -149,7 +139,6 @@ export const AdminDashboard = () => {
 										key={option}
 										size="sm"
 										variant={range === option ? "primary" : "tertiary"}
-										aria-pressed={range === option}
 										onPress={() => setRange(option)}
 									>
 										{t(`AdminDashboard.range${option}`)}
@@ -157,7 +146,7 @@ export const AdminDashboard = () => {
 								))}
 							</div>
 						</Card.Header>
-						<Card.Content className="min-w-0 p-0 pt-5" aria-busy={isFetching}>
+						<Card.Content className="min-w-0 p-0 pt-5">
 							<ResultsState
 								loading={isFetching}
 								isEmpty={dailyActivity.length === 0}
@@ -188,13 +177,10 @@ export const AdminDashboard = () => {
 								})}
 							>
 								{t("AdminDashboard.viewAll")}
-								<LuArrowRight
-									className="size-4 rtl:rotate-180"
-									aria-hidden="true"
-								/>
+								<LuArrowRight className="size-4 rtl:rotate-180" />
 							</Link>
 						</Card.Header>
-						<Card.Content className="p-0 pt-4" aria-busy={isFetching}>
+						<Card.Content className="p-0 pt-4">
 							<ResultsState
 								loading={isFetching}
 								isEmpty={recentEvents.length === 0}
@@ -213,10 +199,7 @@ export const AdminDashboard = () => {
 										>
 											<div className="flex min-w-0 flex-1 items-center gap-3">
 												<div className="relative flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-primary-secondary text-icon-primary">
-													<LuCalendarDays
-														className="size-5"
-														aria-hidden="true"
-													/>
+													<LuCalendarDays className="size-5" />
 													{event.coverImage && (
 														<img
 															src={event.coverImage}
@@ -285,10 +268,7 @@ export const AdminDashboard = () => {
 									})}
 								>
 									{t(`AdminDashboard.${label}`)}
-									<LuArrowRight
-										className="size-4 shrink-0 rtl:rotate-180"
-										aria-hidden="true"
-									/>
+									<LuArrowRight className="size-4 shrink-0 rtl:rotate-180" />
 								</Link>
 							))}
 						</Card.Content>

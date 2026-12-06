@@ -25,7 +25,6 @@ export const DashboardStatCard = ({
 }: DashboardStatCardProps) => {
 	const card = (
 		<Card
-			aria-busy={isLoading}
 			className={`h-full min-w-0 rounded-xl border-thin border-default bg-surface-raised p-5 text-start shadow-raised ${to ? "transition-colors hover:bg-surface-raised-hovered" : ""}`}
 		>
 			<Card.Header className="flex-row items-center justify-between gap-3 p-0">
@@ -35,7 +34,7 @@ export const DashboardStatCard = ({
 				<span
 					className={`flex size-11 shrink-0 items-center justify-center rounded-md ${iconClass}`}
 				>
-					<Icon className="size-6" aria-hidden="true" />
+					<Icon className="size-6" />
 				</span>
 			</Card.Header>
 			<Card.Content className="p-0 pt-4">
@@ -56,10 +55,7 @@ export const DashboardStatCard = ({
 	);
 
 	return to ? (
-		<Link
-			to={to}
-			className="block h-full min-w-0 rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-		>
+		<Link to={to} className="block h-full min-w-0 rounded-xl">
 			{card}
 		</Link>
 	) : (

@@ -158,7 +158,7 @@ export const QrScannerModal = ({
 		>
 			<Modal.Backdrop variant="blur">
 				<Modal.Container placement="center" size="sm">
-					<Modal.Dialog aria-labelledby="check-in-scanner-title">
+					<Modal.Dialog>
 						<Modal.Header className="flex flex-col items-start gap-1">
 							<h2
 								id="check-in-scanner-title"

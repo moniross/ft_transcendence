@@ -162,7 +162,7 @@ export const PurchaseForm = ({
 						</p>
 					)}
 					{ticketCode && (
-						<div role="status" aria-live="polite">
+						<div>
 							<Alert
 								className="mt-4"
 								variant="success"

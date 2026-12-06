@@ -27,7 +27,7 @@ export const NotificationItem = ({ notification, onRead }: NotificationItemProps
 	const content = (
 		<>
 			<span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-surface-raised text-secondary">
-				<Icon size={17} aria-hidden />
+				<Icon size={17} />
 			</span>
 			<span className="min-w-0 flex-1">
 				<span className="block text-sm">{message}</span>
@@ -40,9 +40,7 @@ export const NotificationItem = ({ notification, onRead }: NotificationItemProps
 					</time>
 				)}
 			</span>
-			{isUnread && (
-				<span className="mt-2 size-2 shrink-0 rounded-full bg-primary" aria-hidden />
-			)}
+			{isUnread && <span className="mt-2 size-2 shrink-0 rounded-full bg-primary" />}
 		</>
 	);
 	const className = `flex w-full items-start gap-3 rounded-md p-3 text-start transition-colors hover:bg-surface-hovered ${isUnread ? "bg-primary-secondary font-semibold text-default" : "text-secondary"}`;

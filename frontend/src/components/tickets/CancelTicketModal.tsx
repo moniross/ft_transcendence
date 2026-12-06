@@ -34,8 +34,6 @@ export const CancelTicketModal = ({
 				<AlertDialog.Container size="md" placement="center">
 					<AlertDialog.Dialog
 						role="alertdialog"
-						aria-labelledby="cancel-ticket-dialog-title"
-						aria-describedby="cancel-ticket-dialog-description"
 						className="rounded-xl border-thin border-default bg-surface-overlay p-6 shadow-raised"
 					>
 						<AlertDialog.CloseTrigger aria-label={t("MyTickets.close")} />

@@ -121,7 +121,7 @@ export const NotificationsPage = () => {
 			)}
 
 			{!isConnected && !list.loading && (
-				<p role="status" className="mt-6 text-center text-xs text-tertiary">
+				<p className="mt-6 text-center text-xs text-tertiary">
 					{t("Notifications.reconnecting")}
 				</p>
 			)}

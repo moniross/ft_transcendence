@@ -22,7 +22,7 @@ export const PdfPreview = ({ file, onChangeFile, onRemoveFile }: PdfPreviewProps
 			<div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
 				<div className="flex min-w-0 items-center gap-3">
 					<div className="flex size-10 shrink-0 items-center justify-center rounded-lg border border-default bg-surface-raised text-primary">
-						<LuFileText className="size-5" aria-hidden="true" />
+						<LuFileText className="size-5" />
 					</div>
 					<div className="min-w-0">
 						<p className="truncate text-sm font-medium text-default">{file.name}</p>
@@ -38,9 +38,9 @@ export const PdfPreview = ({ file, onChangeFile, onRemoveFile }: PdfPreviewProps
 						onClick={() => setShowPreview((prev) => !prev)}
 					>
 						{showPreview ? (
-							<LuEyeOff className="size-3.5" aria-hidden="true" />
+							<LuEyeOff className="size-3.5" />
 						) : (
-							<LuEye className="size-3.5" aria-hidden="true" />
+							<LuEye className="size-3.5" />
 						)}
 						{showPreview
 							? t("BecomeOrganizer.documentHidePreview")
@@ -57,11 +57,11 @@ export const PdfPreview = ({ file, onChangeFile, onRemoveFile }: PdfPreviewProps
 						}
 						aria-label={t("BecomeOrganizer.documentOpenInNewTab")}
 					>
-						<LuExternalLink className="size-3.5" aria-hidden="true" />
+						<LuExternalLink className="size-3.5" />
 					</Button>
 
 					<Button type="button" variant="secondary" size="sm" onClick={onChangeFile}>
-						<LuUpload className="size-3.5" aria-hidden="true" />
+						<LuUpload className="size-3.5" />
 						{t("BecomeOrganizer.documentChange")}
 					</Button>
 
@@ -72,7 +72,7 @@ export const PdfPreview = ({ file, onChangeFile, onRemoveFile }: PdfPreviewProps
 						onClick={onRemoveFile}
 						className="text-xs text-danger hover:bg-danger-soft"
 					>
-						<LuTrash2 className="size-3.5" aria-hidden="true" />
+						<LuTrash2 className="size-3.5" />
 						{t("BecomeOrganizer.documentRemove")}
 					</Button>
 				</div>

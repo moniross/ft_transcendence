@@ -61,9 +61,7 @@ const EventCardContainer = ({
 	const card = (
 		<Card
 			className={`group relative isolate overflow-hidden bg-surface-raised p-4 shadow-raised ${
-				clickable
-					? "cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focused"
-					: ""
+				clickable ? "cursor-pointer" : ""
 			} ${className}`}
 		>
 			{cover && cover !== failedImage && (
@@ -91,7 +89,7 @@ const EventCardContainer = ({
 				<Modal>
 					<Modal.Trigger
 						aria-label={event.title}
-						className="block h-full w-full rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focused"
+						className="block h-full w-full rounded-lg"
 					>
 						{card}
 					</Modal.Trigger>

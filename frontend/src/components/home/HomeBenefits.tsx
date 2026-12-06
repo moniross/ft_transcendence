@@ -46,7 +46,7 @@ export const HomeBenefits = () => {
 						<span
 							className={`flex size-10 shrink-0 items-center justify-center rounded-xl ${tint}`}
 						>
-							<Icon className="size-5" aria-hidden="true" />
+							<Icon className="size-5" />
 						</span>
 						<Card.Content className="gap-1 p-0">
 							<Card.Title className="text-md font-semibold text-default">

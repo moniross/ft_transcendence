@@ -78,10 +78,7 @@ export const PublishedEventsSection = ({
 
 									<div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-secondary">
 										<span className="inline-flex items-center gap-1.5">
-											<LuCalendar
-												className="size-3.5 text-tertiary"
-												aria-hidden="true"
-											/>
+											<LuCalendar className="size-3.5 text-tertiary" />
 											<span>
 												{startDate.day} {startDate.month} {startDate.year} —{" "}
 												{endDate.day} {endDate.month} {endDate.year}
@@ -89,10 +86,7 @@ export const PublishedEventsSection = ({
 										</span>
 
 										<span className="inline-flex items-center gap-1.5">
-											<LuTicket
-												className="size-3.5 text-tertiary"
-												aria-hidden="true"
-											/>
+											<LuTicket className="size-3.5 text-tertiary" />
 											<span>
 												{formatTickets(
 													event.remaining_tickets,

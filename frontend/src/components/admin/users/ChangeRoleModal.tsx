@@ -38,8 +38,6 @@ export const ChangeRoleModal = ({ user, isUpdating, onClose, onConfirm }: Change
 				<AlertDialog.Container size="md" placement="center">
 					<AlertDialog.Dialog
 						role="alertdialog"
-						aria-labelledby="change-role-title"
-						aria-describedby="change-role-description"
 						className="rounded-xl border-thin border-default bg-surface-overlay p-6 shadow-raised"
 					>
 						<AlertDialog.CloseTrigger />

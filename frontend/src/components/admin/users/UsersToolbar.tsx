@@ -64,7 +64,7 @@ export const UsersToolbar = ({
 							className="inline-flex items-center justify-between gap-2 text-sm font-medium"
 						>
 							<span>{roleLabels[roleFilter]}</span>
-							<LuChevronDown className="size-4 text-tertiary" aria-hidden="true" />
+							<LuChevronDown className="size-4 text-tertiary" />
 						</Button>
 
 						<Dropdown.Popover className="min-w-44 rounded-xl border-thin border-default bg-surface-overlay p-1 shadow-raised">
@@ -115,7 +115,7 @@ export const UsersToolbar = ({
 							className="inline-flex items-center justify-between gap-2 text-sm font-medium"
 						>
 							<span>{statusLabels[statusFilter]}</span>
-							<LuChevronDown className="size-4 text-tertiary" aria-hidden="true" />
+							<LuChevronDown className="size-4 text-tertiary" />
 						</Button>
 
 						<Dropdown.Popover className="min-w-44 rounded-xl border-thin border-default bg-surface-overlay p-1 shadow-raised">

@@ -100,7 +100,7 @@ export const DataCard = ({
 
 			<Card.Content className="flex flex-col gap-2 p-0 my-3 text-xs text-secondary">
 				<div className="flex items-center gap-2">
-					<LuCalendar className="size-4 text-tertiary" aria-hidden="true" />
+					<LuCalendar className="size-4 text-tertiary" />
 					<span className="font-medium text-default">
 						{startDate.day} {startDate.month} {startDate.year}
 						{" — "}
@@ -109,7 +109,7 @@ export const DataCard = ({
 				</div>
 
 				<div className="flex items-center gap-2">
-					<LuTicket className="size-4 text-tertiary" aria-hidden="true" />
+					<LuTicket className="size-4 text-tertiary" />
 					<span>{formatTickets(event.remaining_tickets, event.event_capacity)}</span>
 				</div>
 			</Card.Content>

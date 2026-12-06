@@ -23,7 +23,7 @@ export const CreateEvent = () => {
 						size="md"
 						onClick={() => navigate(ROUTES.DASHBOARD_MY_EVENTS)}
 					>
-						<LuArrowLeft className="size-4 rtl:rotate-180" aria-hidden="true" />
+						<LuArrowLeft className="size-4 rtl:rotate-180" />
 						{t("CreateEvent.backToEvents")}
 					</Button>
 				}

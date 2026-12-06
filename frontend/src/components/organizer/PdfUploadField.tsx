@@ -72,10 +72,7 @@ export const PdfUploadField = ({
 					<Accordion.Heading>
 						<Accordion.Trigger className="flex w-full items-center justify-between gap-3 py-3 text-start text-sm font-medium text-default transition-colors hover:text-primary focus:outline-none">
 							<span className="flex items-center gap-2">
-								<LuInfo
-									className="size-4 shrink-0 text-primary"
-									aria-hidden="true"
-								/>
+								<LuInfo className="size-4 shrink-0 text-primary" />
 								{t("BecomeOrganizer.pdfGuideTitle")}
 							</span>
 							<Accordion.Indicator className="size-4 shrink-0 text-secondary transition-transform duration-200 group-data-expanded:rotate-180" />
@@ -116,7 +113,7 @@ export const PdfUploadField = ({
 					}`}
 				>
 					<div className="rounded-full border border-default bg-surface-raised p-3 text-primary shadow-xs">
-						<LuFileUp className="size-5" aria-hidden="true" />
+						<LuFileUp className="size-5" />
 					</div>
 					<p className="text-sm font-semibold text-default">
 						{t("BecomeOrganizer.documentChoose")}
