@@ -9,6 +9,7 @@
 		"lint": "eslint .",
 		"lint:fix": "eslint . --fix",
 		"typecheck": "npm --prefix frontend run typecheck && npm --prefix backend run typecheck",
+		"test": "npm --prefix backend test && npm --prefix frontend test",
 		"secrets:scan": "secretlint --maskSecrets --secretlintignore .gitignore \"**/*\"",
 		"prepare": "husky"
 	},

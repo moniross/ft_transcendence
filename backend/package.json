@@ -8,6 +8,7 @@
 		"build": "tsc",
 		"start": "node dist/server.js",
 		"typecheck": "DATABASE_URL=postgresql://dummy:dummy@localhost:5432/dummy prisma generate && tsc --noEmit",
+		"test": "vitest run",
 		"seed": "tsx prisma/seed.ts"
 	},
 	"prisma": {
@@ -49,9 +50,13 @@
 		"@types/node": "^26.6.4",
 		"@types/node-cron": "^3.0.11",
 		"@types/pg": "^8.23.1",
+		"@types/supertest": "^7.2.1",
 		"prisma": "^7.10.0",
+		"socket.io-client": "^4.8.4",
+		"supertest": "^7.3.2",
 		"tsx": "^4.23.15",
-		"typescript": "^6.0.3"
+		"typescript": "^6.0.3",
+		"vitest": "^5.1.2"
 	},
 	"allowScripts": {
 		"@prisma/engines@7.10.1": true,

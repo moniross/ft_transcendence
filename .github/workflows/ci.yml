@@ -49,6 +49,8 @@ jobs:
               run: npm run lint
             - name: Check TypeScript
               run: npm run typecheck
+            - name: Run Tests
+              run: npm test
 
             - name: Reject files that could disable the scanners
               # These files come from the PR head, while this workflow comes from the base branch,
