@@ -20,7 +20,6 @@ export const ProfileMenu = ({ user }: ProfileMenuProps) => {
 	const navigate = useNavigate();
 	const { logout } = useAuth();
 
-	const profileLabel = t("ProfileMenu.profile");
 	const canCreateEvent = user.user_role === "ADMIN" || user.user_role === "ORGANIZER";
 
 	const avatar = (
@@ -48,12 +47,12 @@ export const ProfileMenu = ({ user }: ProfileMenuProps) => {
 
 	return (
 		<Popover isOpen={isOpen} onOpenChange={setIsOpen}>
-			<Button isIconOnly variant="ghost-soft" aria-label={profileLabel}>
+			<Button isIconOnly variant="ghost-soft">
 				{avatar}
 			</Button>
 
 			<Popover.Content placement="bottom end" className="rounded-lg bg-surface-sunken">
-				<Popover.Dialog aria-label={profileLabel} className="grid gap-3 p-3">
+				<Popover.Dialog className="grid gap-3 p-3">
 					<Button variant="ghost-soft" onClick={handleProfileClick} className="py-7">
 						{avatar}
 						<span className="flex flex-col text-start p-2 max-w-3xs">

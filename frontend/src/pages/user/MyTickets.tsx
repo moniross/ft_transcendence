@@ -139,7 +139,6 @@ export const MyTickets = () => {
 											ticketId: ticket.id,
 										})
 									}
-									aria-label={`${t("MyTickets.viewEvent")}: ${ticket.events.title}`}
 									ref={(element) => {
 										eventTriggerRefs.current[ticket.id] = element;
 									}}
@@ -161,7 +160,6 @@ export const MyTickets = () => {
 										variant="secondary"
 										size="sm"
 										isIconOnly
-										aria-label={`${t("MyTickets.actions")}: ${ticket.events.title}`}
 										isDisabled={isCancelling}
 										ref={(element) => {
 											actionTriggerRefs.current[ticket.id] = element;
@@ -171,7 +169,6 @@ export const MyTickets = () => {
 									</Button>
 									<Dropdown.Popover className="min-w-44 rounded-xl border-thin border-default bg-surface-overlay p-1 shadow-raised">
 										<Dropdown.Menu
-											aria-label={t("MyTickets.actions")}
 											className="flex flex-col gap-0.5"
 											onAction={(key) => {
 												if (key === "qr") {

@@ -48,12 +48,7 @@ export const NotificationItem = ({ notification, onRead }: NotificationItemProps
 	return (
 		<li>
 			{isUnread ? (
-				<button
-					type="button"
-					aria-label={`${message}${timestamp ? `, ${timestamp.day} ${timestamp.month}, ${timestamp.hour}:${timestamp.minute}` : ""}, ${t("Notifications.unread")}`}
-					className={className}
-					onClick={() => onRead(notification.id)}
-				>
+				<button type="button" className={className} onClick={() => onRead(notification.id)}>
 					{content}
 				</button>
 			) : (

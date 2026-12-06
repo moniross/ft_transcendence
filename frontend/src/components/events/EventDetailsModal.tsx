@@ -118,10 +118,7 @@ export const EventDetailsModal = ({
 		<Modal.Backdrop variant="opaque">
 			<Modal.Container scroll="inside">
 				<Modal.Dialog className="w-2xl max-w-full rounded-2xl border-thin border-default bg-surface-overlay p-0 text-start text-default shadow-overlay">
-					<Modal.CloseTrigger
-						aria-label={t("EventDetails.close")}
-						className="z-10 bg-surface-overlay/85 text-default shadow-raised backdrop-blur-sm hover:bg-surface-overlay"
-					/>
+					<Modal.CloseTrigger className="z-10 bg-surface-overlay/85 text-default shadow-raised backdrop-blur-sm hover:bg-surface-overlay" />
 
 					<Modal.Body className="flex flex-col p-0">
 						{cover && cover !== failedCover ? (

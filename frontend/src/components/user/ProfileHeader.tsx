@@ -199,7 +199,6 @@ export const ProfileHeader = ({
 						radius="full"
 						type="submit"
 						isDisabled={isSaving}
-						aria-label={t("ProfileHeader.saveImage")}
 						className={buttonClassName}
 					>
 						<LuCheck />
@@ -212,7 +211,6 @@ export const ProfileHeader = ({
 						radius="full"
 						type="button"
 						isDisabled={isSaving}
-						aria-label={t("ProfileHeader.cancelImageEdit")}
 						className={`${buttonClassName} text-icon-danger`}
 						onClick={handleCancel}
 					>
@@ -231,9 +229,6 @@ export const ProfileHeader = ({
 					radius="full"
 					type="button"
 					isDisabled={isSaving}
-					aria-label={
-						isAvatar ? t("ProfileHeader.editAvatar") : t("ProfileHeader.editBanner")
-					}
 					className={buttonClassName}
 					onClick={() => handleEdit(field)}
 				>
@@ -251,9 +246,6 @@ export const ProfileHeader = ({
 					radius="full"
 					type="button"
 					isDisabled={isSaving}
-					aria-label={
-						isAvatar ? t("ProfileHeader.chooseAvatar") : t("ProfileHeader.chooseBanner")
-					}
 					className={buttonClassName}
 					onClick={() => openPicker(field)}
 				>
@@ -269,11 +261,6 @@ export const ProfileHeader = ({
 						type="button"
 						isDisabled={isSaving}
 						className={buttonClassName}
-						aria-label={
-							isAvatar
-								? t("ProfileHeader.removeAvatar")
-								: t("ProfileHeader.removeBanner")
-						}
 						onClick={() => void handleRemove(remove)}
 					>
 						<LuTrash2 />

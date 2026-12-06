@@ -16,11 +16,7 @@ export const PlatformActivityChart = ({ daily }: { daily: DailyActivity[] }) => 
 			<figcaption className="mb-3 text-sm text-secondary">
 				{t("AdminDashboard.activityAxis")}
 			</figcaption>
-			<div
-				dir="ltr"
-				className="overflow-x-auto rounded-sm"
-				aria-label={t("AdminDashboard.activityTitle")}
-			>
+			<div dir="ltr" className="overflow-x-auto rounded-sm">
 				<ul className="flex gap-2 px-1 pt-6 pb-2">
 					{daily.map((day) => (
 						<li key={day.date} className="min-w-9 flex-1 text-center">

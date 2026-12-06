@@ -95,7 +95,6 @@ export const EventSearchModal = ({ onClose }: EventSearchModalProps = {}) => {
 										variant="ghost"
 										value={searchTxt}
 										onChange={setSearchTxt}
-										aria-label={t("EventSearchModal.searchPlaceholder")}
 										placeholder={t("EventSearchModal.searchPlaceholder")}
 										className="flex-1"
 										autoFocus
@@ -109,7 +108,6 @@ export const EventSearchModal = ({ onClose }: EventSearchModalProps = {}) => {
 											overlayState?.close();
 											onClose?.();
 										}}
-										aria-label={t("EventSearchModal.closeSearch")}
 									>
 										<Kbd>
 											<Kbd.Content>Esc</Kbd.Content>
@@ -133,9 +131,6 @@ export const EventSearchModal = ({ onClose }: EventSearchModalProps = {}) => {
 										>
 											<OverlayScrollbarsComponent className="max-h-84 w-full">
 												<ListBox
-													aria-label={t(
-														"EventSearchModal.searchPlaceholder",
-													)}
 													selectionMode="none"
 													onAction={(key) =>
 														openEvent(String(key), close)

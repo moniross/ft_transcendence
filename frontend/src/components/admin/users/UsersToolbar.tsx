@@ -41,7 +41,6 @@ export const UsersToolbar = ({
 	return (
 		<div className="mb-8 flex flex-col lg:flex-row lg:items-center gap-6 rounded-xl border-thin border-default bg-surface-raised p-4">
 			<SearchField
-				aria-label={t("AdminUsers.filters.searchAria")}
 				placeholder={t("AdminUsers.filters.searchPlaceholder")}
 				value={searchQuery}
 				onChange={onSearchChange}
@@ -58,7 +57,6 @@ export const UsersToolbar = ({
 					</span>
 					<Dropdown>
 						<Button
-							aria-label={t("AdminUsers.filters.roleAria")}
 							variant="secondary"
 							size="lg"
 							className="inline-flex items-center justify-between gap-2 text-sm font-medium"
@@ -69,7 +67,6 @@ export const UsersToolbar = ({
 
 						<Dropdown.Popover className="min-w-44 rounded-xl border-thin border-default bg-surface-overlay p-1 shadow-raised">
 							<Dropdown.Menu
-								aria-label={t("AdminUsers.filters.roleAria")}
 								className="flex flex-col gap-0.5"
 								onAction={(key) => onRoleChange(key as RoleFilter)}
 							>
@@ -109,7 +106,6 @@ export const UsersToolbar = ({
 					</span>
 					<Dropdown>
 						<Button
-							aria-label={t("AdminUsers.filters.statusAria")}
 							variant="secondary"
 							size="lg"
 							className="inline-flex items-center justify-between gap-2 text-sm font-medium"
@@ -120,7 +116,6 @@ export const UsersToolbar = ({
 
 						<Dropdown.Popover className="min-w-44 rounded-xl border-thin border-default bg-surface-overlay p-1 shadow-raised">
 							<Dropdown.Menu
-								aria-label={t("AdminUsers.filters.statusAria")}
 								className="flex flex-col gap-0.5"
 								onAction={(key) => onStatusChange(key as StatusFilter)}
 							>

@@ -57,7 +57,6 @@ export const EventActionButtons = ({
 						variant="danger-soft"
 						size="sm"
 						isIconOnly
-						aria-label={`${t("EventActionButtons.actionDeleteEvent")}: ${event.title}`}
 						isDisabled={isDeleting}
 						onClick={() => onDelete(event)}
 					>
@@ -96,7 +95,6 @@ export const EventActionButtons = ({
 						variant="danger-soft"
 						size="sm"
 						isIconOnly
-						aria-label={`${t("EventActionButtons.actionDeleteEvent")}: ${event.title}`}
 						isDisabled={isDeleting}
 						onClick={() => onDelete(event)}
 					>
@@ -155,7 +153,6 @@ export const EventActionButtons = ({
 						variant="danger-soft"
 						size="sm"
 						isIconOnly
-						aria-label={`${t("EventActionButtons.actionDeleteEvent")}: ${event.title}`}
 						isDisabled={isDeleting}
 						onClick={() => onDelete(event)}
 					>

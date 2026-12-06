@@ -125,10 +125,7 @@ export const ServiceStatusCard = ({
 					{coverageNote && <p className="text-secondary">{coverageNote}</p>}
 				</div>
 
-				<div
-					aria-label={t("SystemStatus.card.dailyHistoryAriaLabel", { service: name })}
-					className="mt-2.5 flex gap-1"
-				>
+				<div className="mt-2.5 flex gap-1">
 					{safeDailyHistory.map((day) => {
 						const { color, statusKey } = getBarInfo(day.uptime);
 						const statusText = t(statusKey);
@@ -143,7 +140,6 @@ export const ServiceStatusCard = ({
 						return (
 							<Tooltip key={day.date} delay={0}>
 								<Tooltip.Trigger
-									aria-label={[fullDate, summary, ...extraNotes].join(" — ")}
 									className={`h-7 flex-1 cursor-pointer rounded-xs transition-opacity hover:opacity-80 ${color}`}
 								/>
 								<Tooltip.Content

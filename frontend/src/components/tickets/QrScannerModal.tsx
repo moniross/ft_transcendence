@@ -176,7 +176,6 @@ export const QrScannerModal = ({
 									playsInline
 									muted
 									autoPlay
-									aria-label={t("CheckIn.scannerHint")}
 								/>
 								<div className="pointer-events-none absolute inset-[15%] rounded-xl border-2 border-white shadow-[0_0_0_999px_rgba(0,0,0,0.35)]" />
 							</div>

@@ -24,7 +24,6 @@ export const DataToolbar = ({
 		<div className="mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-3 md:gap-6 rounded-xl border-thin border-default bg-surface-raised p-4 shadow-sm">
 			{/* Search Input */}
 			<SearchField
-				aria-label={t("DataToolbar.searchAria")}
 				placeholder={t("DataToolbar.searchPlaceholder")}
 				value={searchQuery}
 				onChange={(value) => {
@@ -42,7 +41,6 @@ export const DataToolbar = ({
 				</span>
 				<Dropdown>
 					<Button
-						aria-label={t("DataToolbar.sortAria")}
 						variant="secondary"
 						size="lg"
 						className="inline-flex items-center justify-between gap-2 text-sm font-medium"
@@ -57,7 +55,6 @@ export const DataToolbar = ({
 
 					<Dropdown.Popover className="min-w-44 rounded-xl border-thin border-default bg-surface-overlay p-1 shadow-raised">
 						<Dropdown.Menu
-							aria-label={t("DataToolbar.sortMenuAria")}
 							className="flex flex-col gap-0.5"
 							onAction={(key) => {
 								onSortChange(key as SortOption);

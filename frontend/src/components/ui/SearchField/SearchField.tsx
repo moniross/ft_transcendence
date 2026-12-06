@@ -6,7 +6,6 @@ import {
 	SearchField as HeroSearchField,
 	type SearchFieldProps as HeroSearchFieldProps,
 } from "@heroui/react";
-import { useTranslation } from "react-i18next";
 
 import { type SearchFieldStyleProps, searchFieldStyles } from "./searchFieldStyles";
 
@@ -33,21 +32,14 @@ export const SearchField = ({
 	errorMessage,
 	startIcon = true,
 	clearIcon = true,
-	clearAriaLabel,
 	size,
 	className,
 	...props
 }: SearchFieldProps) => {
-	const { t } = useTranslation();
 	const styles = searchFieldStyles({ variant, radius, size });
-	const resolvedClearAriaLabel = clearAriaLabel ?? t("SearchField.clearSearch");
 
 	return (
-		<HeroSearchField
-			aria-label={props["aria-label"] ?? (!label ? placeholder : undefined)}
-			{...props}
-			className={styles.base({ className })}
-		>
+		<HeroSearchField {...props} className={styles.base({ className })}>
 			{label && <Label>{label}</Label>}
 
 			<HeroSearchField.Group className={styles.group()}>
@@ -60,10 +52,7 @@ export const SearchField = ({
 				<HeroSearchField.Input placeholder={placeholder} className={styles.input()} />
 
 				{clearIcon && (
-					<HeroSearchField.ClearButton
-						aria-label={resolvedClearAriaLabel}
-						className={styles.clearButton()}
-					>
+					<HeroSearchField.ClearButton className={styles.clearButton()}>
 						{clearIcon === true ? undefined : clearIcon}
 					</HeroSearchField.ClearButton>
 				)}

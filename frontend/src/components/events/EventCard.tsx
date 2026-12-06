@@ -87,12 +87,7 @@ const EventCardContainer = ({
 		>
 			{clickable ? (
 				<Modal>
-					<Modal.Trigger
-						aria-label={event.title}
-						className="block h-full w-full rounded-lg"
-					>
-						{card}
-					</Modal.Trigger>
+					<Modal.Trigger className="block h-full w-full rounded-lg">{card}</Modal.Trigger>
 					<EventDetailsModal event={event} />
 				</Modal>
 			) : (

@@ -55,7 +55,6 @@ export const PdfPreview = ({ file, onChangeFile, onRemoveFile }: PdfPreviewProps
 						onClick={() =>
 							previewUrl && window.open(previewUrl, "_blank", "noopener,noreferrer")
 						}
-						aria-label={t("BecomeOrganizer.documentOpenInNewTab")}
 					>
 						<LuExternalLink className="size-3.5" />
 					</Button>
