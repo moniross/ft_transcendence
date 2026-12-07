@@ -37,6 +37,19 @@ export const Home = () => {
 	const categoryId = readCategoryIdParam(searchParams);
 	const page = readPageParam(searchParams);
 	const [tabsResetKey, setTabsResetKey] = useState(0);
+	// Cards mounted behind an open modal log a React Aria warning, so a deep-linked
+	// event modal (e.g. a Stripe return URL) waits until the lists have settled.
+	const [tabsSettled, setTabsSettled] = useState(false);
+	const handleTabsSettled = useCallback(() => setTabsSettled(true), []);
+	const [cardsMounted, setCardsMounted] = useState(false);
+	useEffect(() => {
+		if (loading || !tabsSettled) {
+			return;
+		}
+		// Open the modal on a later frame, after the cards have mounted.
+		const frame = window.requestAnimationFrame(() => setCardsMounted(true));
+		return () => window.cancelAnimationFrame(frame);
+	}, [loading, tabsSettled]);
 	const filters = useEventFilters();
 	const commitParams = filters.commitParams;
 
@@ -132,6 +145,7 @@ export const Home = () => {
 						onClearDateRange={filters.clearDateFilter}
 						page={page}
 						onPageChange={handlePageChange}
+						onFirstSettled={handleTabsSettled}
 					/>
 				</div>
 				<HomeHowItWorks />
@@ -139,6 +153,7 @@ export const Home = () => {
 				<HomeOrganizerBanner />
 			</div>
 			{eventId &&
+				cardsMounted &&
 				(eventLoading || eventError || !event ? (
 					<EventModalMessage
 						isOpen

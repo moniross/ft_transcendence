@@ -49,6 +49,8 @@ export interface HomeEventTabsProps {
 	onClearDateRange?: () => void;
 	page: number;
 	onPageChange: (page: number) => void;
+	/** Called once the first page of results has loaded (or failed). */
+	onFirstSettled?: () => void;
 }
 
 export const HomeEventTabs = ({
@@ -58,6 +60,7 @@ export const HomeEventTabs = ({
 	onClearDateRange,
 	page,
 	onPageChange,
+	onFirstSettled,
 }: HomeEventTabsProps) => {
 	const { t } = useTranslation();
 	const [activeTab, setActiveTab] = useState<EventTab>("all");
@@ -87,6 +90,12 @@ export const HomeEventTabs = ({
 		};
 	}, [tabFilters, advancedFilters, allDatesSelected, activeTab, categoryId]);
 	const { events, meta: pagination, loading, error, refetch } = useEventPage(filters, page, 6);
+
+	useEffect(() => {
+		if (!loading) {
+			onFirstSettled?.();
+		}
+	}, [loading, onFirstSettled]);
 
 	// Out-of-range pages (e.g. a shared ?page=5 link) must fall back to the last page.
 	useEffect(() => {
