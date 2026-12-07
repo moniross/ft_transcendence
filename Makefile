@@ -4,6 +4,7 @@ COMPOSE_FILE = compose.yaml
 SSL_DIR      = ./nginx/ssl
 CERT         = $(SSL_DIR)/app.crt
 KEY          = $(SSL_DIR)/app.key
+BACKUP_DIR   = ../ft_transcendence_backups
 
 all: certs up
 
@@ -20,7 +21,11 @@ certs:
 		chmod 644 $(CERT); \
 	fi
 
-up:
+backup-dir:
+	mkdir -p $(BACKUP_DIR)
+	chmod 700 $(BACKUP_DIR)
+
+up: backup-dir
 	docker compose -f $(COMPOSE_FILE) up -d
 
 down:
@@ -36,14 +41,15 @@ ps:
 	docker compose -f $(COMPOSE_FILE) ps
 
 clean:
-	read -p "⚠️  Do you want to remove containers and volumes? [y/N] " ans && [ "$$ans" = "y" ] || exit 1
+	printf "⚠️  Do you want to remove containers and volumes? [y/N] " && read ans && [ "$$ans" = "y" ] || exit 1
 	docker compose -f $(COMPOSE_FILE) down -v
 
 fclean:
-	read -p "⛔️ Do you want to Purge containers, volumes, images, and $(SSL_DIR)? [y/N] " ans && [ "$$ans" = "y" ] || exit 1
+	printf "⛔️ Do you want to Purge containers, volumes, images, and $(SSL_DIR)? [y/N] " && read ans && [ "$$ans" = "y" ] || exit 1
 	docker compose -f $(COMPOSE_FILE) down -v --rmi all --remove-orphans
 	rm -rf $(SSL_DIR)
 
 re: fclean all
 
+.PHONY: all certs backup-dir up down restart logs ps clean fclean re
 .SILENT:

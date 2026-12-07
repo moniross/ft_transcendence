@@ -14,6 +14,8 @@ services:
                 condition: service_healthy
             backend:
                 condition: service_healthy
+            grafana:
+                condition: service_started
         restart: unless-stopped
         networks:
             - app-network
@@ -32,6 +34,7 @@ services:
             - ./frontend:/app
             - frontend_node_modules:/app/node_modules
         command: sh -c "npm install && npm run dev -- --host 0.0.0.0"
+        restart: unless-stopped
         networks:
             - app-network
         healthcheck:
@@ -81,6 +84,7 @@ services:
         depends_on:
             postgres:
                 condition: service_healthy
+        restart: unless-stopped
         networks:
             - app-network
         healthcheck:
@@ -132,9 +136,8 @@ services:
             - -ec
             - |
                 rm -f /tmp/exporter-ready
-                psql -w -v ON_ERROR_STOP=1 -f /scripts/postgres_init/01-create-exporter.sql \
-                    && touch /tmp/exporter-ready \
-                    || echo "postgres exporter init failed; continuing without it" >&2
+                psql -w -v ON_ERROR_STOP=1 -f /scripts/postgres_init/01-create-exporter.sql
+                touch /tmp/exporter-ready
                 cp /scripts/backup.cron /etc/crontabs/root
                 exec crond -f -c /etc/crontabs
         depends_on:

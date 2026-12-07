@@ -7,7 +7,7 @@ if [ "$#" -ne 1 ]; then
     exit 1
 fi
 
-if [ "$1" != "$(basename "$1")" ]; then
+if [ "$1" != "$(basename -- "$1")" ]; then
     echo "Error: Invalid filename" >&2
     exit 1
 fi
@@ -20,10 +20,23 @@ if [ ! -f "$BACKUP_FILE" ] ||
     exit 1
 fi
 
+DB_CREATED=0
+RESTORE_OK=0
+
+cleanup() {
+    if [ "$DB_CREATED" -eq 1 ] && [ "$RESTORE_OK" -eq 0 ]; then
+        dropdb -w --if-exists recovery_test || true
+    fi
+}
+
+trap cleanup EXIT INT TERM
+
 createdb -w -T template0 recovery_test
+DB_CREATED=1
 
 pg_restore -w \
     --no-owner --no-acl --single-transaction \
     -d recovery_test "$BACKUP_FILE"
+RESTORE_OK=1
 
 echo "Success: Database restored into recovery_test"
