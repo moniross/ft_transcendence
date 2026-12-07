@@ -691,7 +691,13 @@ async function fetchEvents(): Promise<NonNullable<DashboardData["recentEvents"]>
 			cover_path: true,
 			_count: {
 				select: {
-					tickets: true,
+					tickets: {
+						where: {
+							status: {
+								in: ["active", "used"],
+							},
+						},
+					},
 				},
 			},
 		},

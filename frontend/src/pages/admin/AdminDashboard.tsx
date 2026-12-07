@@ -7,6 +7,7 @@ import { Link } from "react-router-dom";
 
 import { DashboardSystemStatus } from "@/components/admin/DashboardSystemStatus";
 import { PlatformActivityChart } from "@/components/admin/PlatformActivityChart";
+import { EventCoverImage } from "@/components/events/EventCoverImage";
 import { PageHeader } from "@/components/layout/dashboard/PageHeader";
 import { DashboardStatCard } from "@/components/layout/dashboard/DashboardStatCard";
 import { statusMap } from "@/components/layout/dashboard/constants";
@@ -196,9 +197,12 @@ export const AdminDashboard = () => {
 											<div className="flex min-w-0 flex-1 items-center gap-3">
 												<div className="relative flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-primary-secondary text-icon-primary">
 													<LuCalendarDays className="size-5" />
-													{event.coverImage && (
-														<img
-															src={event.coverImage}
+													{event.coverPath && (
+														<EventCoverImage
+															src={event.coverPath}
+															isPublished={
+																event.status === "published"
+															}
 															alt=""
 															loading="lazy"
 															className="absolute inset-0 size-full object-cover"

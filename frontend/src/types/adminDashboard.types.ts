@@ -25,7 +25,7 @@ export interface RecentAdminEvent {
 	title: string;
 	status: EventStatus;
 	startDate: string;
-	coverImage: string | null;
+	coverPath: string | null;
 	ticketCount: number;
 }
 
