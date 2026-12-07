@@ -26,10 +26,12 @@ RESTORE_OK=0
 cleanup() {
     if [ "$DB_CREATED" -eq 1 ] && [ "$RESTORE_OK" -eq 0 ]; then
         dropdb -w --if-exists recovery_test || true
+        DB_CREATED=0
     fi
 }
 
-trap cleanup EXIT INT TERM
+trap 'cleanup; exit 130' INT TERM
+trap cleanup EXIT
 
 createdb -w -T template0 recovery_test
 DB_CREATED=1

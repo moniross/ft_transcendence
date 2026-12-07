@@ -23,7 +23,7 @@ certs:
 
 backup-dir:
 	mkdir -p $(BACKUP_DIR)
-	chmod 700 $(BACKUP_DIR)
+	chmod 700 $(BACKUP_DIR) || true
 
 up: backup-dir
 	docker compose -f $(COMPOSE_FILE) up -d
