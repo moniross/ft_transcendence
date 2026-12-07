@@ -4,7 +4,7 @@ COMPOSE_FILE = compose.yaml
 SSL_DIR      = ./nginx/ssl
 CERT         = $(SSL_DIR)/app.crt
 KEY          = $(SSL_DIR)/app.key
-BACKUP_DIR   = ../ft_transcendence_backups
+BACKUP_DIR   = ./backups
 
 all: certs up
 

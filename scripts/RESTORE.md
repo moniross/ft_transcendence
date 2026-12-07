@@ -7,7 +7,7 @@ Backups are **automatic** (Issue 12); restoration is **manual**.
 
 - PostgreSQL: 16.
 - Format: Compressed custom archive (`backup_*.dump`) from `pg_dump -Fc`.
-- Host storage: `../ft_transcendence_backups/` (mounted as `/backups` in the container).
+- Host storage: `./backups/` (mounted as `/backups` in the container).
 - Restore target: `recovery_test`, a temporary database on the existing PostgreSQL server.
 - Credentials: Loaded from `.env` through Docker Compose.
 
@@ -23,7 +23,7 @@ Backups are **automatic** (Issue 12); restoration is **manual**.
 From the project root, choose an existing backup:
 
 ```sh
-ls -lh ../ft_transcendence_backups/
+ls -lh ./backups/
 ```
 
 Replace the filename below with your actual backup:

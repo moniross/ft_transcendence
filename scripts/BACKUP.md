@@ -8,7 +8,7 @@ The `db_maintenance` service automates PostgreSQL backups using
 - Schedule: Every day at midnight (00:00 UTC).
 - Retention: 7 days.
 - Format: Compressed PostgreSQL custom archive (`.dump`).
-- Storage: `../ft_transcendence_backups/`.
+- Storage: `./backups/`.
 - Credentials: Loaded from the project's `.env` file.
 
 ## Setup
@@ -16,8 +16,8 @@ The `db_maintenance` service automates PostgreSQL backups using
 Create a private backup directory before starting the services:
 
 ```sh
-mkdir -p ../ft_transcendence_backups
-chmod 700 ../ft_transcendence_backups
+mkdir -p ./backups
+chmod 700 ./backups
 docker compose up -d
 ```
 
@@ -49,9 +49,9 @@ docker compose logs db_maintenance
 
 ## Storage and Disaster Recovery
 
-Backups are stored outside the PostgreSQL data volume and
-the Git repository. They survive container and database
-volume removal.
+Backups are stored outside the PostgreSQL data volume in the
+gitignored `./backups/` directory. They survive container and
+database volume removal.
 
 For protection against host failure, completed archives
 should also be copied to secure, encrypted off-host storage.

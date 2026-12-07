@@ -130,7 +130,7 @@ services:
             - TZ=UTC
         volumes:
             - ./scripts:/scripts:ro
-            - ../ft_transcendence_backups:/backups
+            - ./backups:/backups
         command:
             - sh
             - -ec
