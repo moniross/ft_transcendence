@@ -2,7 +2,8 @@ import type { Request, Response, NextFunction } from "express";
 import { httpRequests, httpDuration } from "../config/metrics.js";
 
 export function metricsMiddleware(req: Request, res: Response, next: NextFunction): void {
-	if (req.path === "/metrics" || req.path === "/api/health") {
+	const normalizedPath = req.path.toLowerCase().replace(/\/+$/, "") || "/";
+	if (normalizedPath === "/metrics" || normalizedPath === "/api/health") {
 		next();
 		return;
 	}
@@ -13,7 +14,7 @@ export function metricsMiddleware(req: Request, res: Response, next: NextFunctio
 		let route = "unmatched";
 
 		if (req.route && typeof req.route.path === "string") {
-			const fullPath = req.baseUrl + req.route.path;
+			const fullPath = req.baseUrl.toLowerCase() + req.route.path;
 			route = fullPath.replace(/\/+/g, "/");
 		}
 		const labels = {

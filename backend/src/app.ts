@@ -19,6 +19,8 @@ import { metricsMiddleware } from "./middleware/metricsMiddleware.js";
 const app: Application = express();
 app.disable("x-powered-by");
 
+app.use(metricsMiddleware);
+
 app.post(
 	"/api/webhooks/stripe",
 	express.raw({ type: "application/json", limit: "1mb" }),
@@ -39,7 +41,6 @@ app.use(
 	}),
 );
 
-app.use(metricsMiddleware);
 app.use(express.json());
 app.use(cookieParser());
 app.use("/api/uploads", uploadRouter);
