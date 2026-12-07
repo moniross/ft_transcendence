@@ -201,7 +201,7 @@
 				"spec": {
 					"id": 2,
 					"title": "HTTP Server Error Rate (5xx)",
-					"description": "Percentage of incoming HTTP requests returning 5xx server errors over a 5-minute rolling window.\nWhat this indicates: Measures backend stability and reliability. A flat 0% baseline means the Express server is healthy; any spike above 1%–5% signals unhandled exceptions, database/Redis failures, or upstream timeouts requiring immediate investigation.",
+					"description": "Percentage of incoming HTTP requests returning 5xx server errors over a 5-minute rolling window.\nWhat this indicates: Measures backend stability and reliability. A flat 0% baseline means the Express server is healthy; any spike above 1%–5% signals unhandled exceptions, database failures, or upstream timeouts requiring immediate investigation.",
 					"links": [],
 					"data": {
 						"kind": "QueryGroup",
@@ -270,7 +270,7 @@
 								},
 								"tooltip": {
 									"hideZeros": false,
-									"mode": "single",
+									"mode": "multi",
 									"sort": "none"
 								}
 							},
@@ -370,7 +370,7 @@
 				"spec": {
 					"id": 3,
 					"title": "Average HTTP Request Latency",
-					"description": "Average request processing duration inside the Express middleware over a 5-minute rolling window (excludes client network and Nginx proxy overhead).\nWhat this indicates: Measures how fast the backend responds to requests. A low, steady baseline (under 100–200 ms) reflects healthy performance; gradual climbs or sharp spikes point to slow database queries, Redis bottlenecks, heavy CPU work, or upstream delays.",
+					"description": "Average request processing duration inside the Express middleware over a 5-minute rolling window (excludes client network and Nginx proxy overhead).\nWhat this indicates: Measures how fast the backend responds to requests. A low, steady baseline (under 100–200 ms) reflects healthy performance; gradual climbs or sharp spikes point to slow database queries, heavy CPU work, or upstream delays.",
 					"links": [],
 					"data": {
 						"kind": "QueryGroup",
@@ -457,11 +457,11 @@
 												"color": "green"
 											},
 											{
-												"value": 200,
+												"value": 0.2,
 												"color": "#EAB839"
 											},
 											{
-												"value": 500,
+												"value": 0.5,
 												"color": "red"
 											}
 										]
@@ -618,12 +618,12 @@
 												"color": "green"
 											},
 											{
-												"value": 1,
-												"color": "red"
+												"value": 0.5,
+												"color": "#EAB839"
 											},
 											{
-												"value": 250,
-												"color": "#EAB839"
+												"value": 1,
+												"color": "red"
 											}
 										]
 									},
