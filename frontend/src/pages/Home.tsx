@@ -1,5 +1,6 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Spinner } from "@heroui/react";
+import { isAxiosError } from "axios";
 import { useTranslation } from "react-i18next";
 import { useLocation, useSearchParams } from "react-router-dom";
 
@@ -14,8 +15,9 @@ import { HomeHero } from "@/components/home/HomeHero";
 import { HomeHowItWorks } from "@/components/home/HomeHowItWorks";
 import { HomeOrganizerBanner } from "@/components/home/HomeOrganizerBanner";
 import { HomeSearch } from "@/components/home/HomeSearch";
-import { useEventDetails, useEventFilters, useEventPage } from "@/hooks";
+import { useEventDetails, useEventFilters, useEventPage, useAuth } from "@/hooks";
 import type { EventFilterState } from "@/hooks";
+import { cancelCheckoutSession } from "@/services/checkoutService";
 import type { EventFilters } from "@/types";
 import { readPageParam, setOrDeleteParam } from "@/utils/searchParams";
 
@@ -37,6 +39,16 @@ export const Home = () => {
 	const categoryId = readCategoryIdParam(searchParams);
 	const page = readPageParam(searchParams);
 	const [tabsResetKey, setTabsResetKey] = useState(0);
+	const [tabsSettled, setTabsSettled] = useState(false);
+	const handleTabsSettled = useCallback(() => setTabsSettled(true), []);
+	const [cardsMounted, setCardsMounted] = useState(false);
+	useEffect(() => {
+		if (loading || !tabsSettled) {
+			return;
+		}
+		const frame = window.requestAnimationFrame(() => setCardsMounted(true));
+		return () => window.cancelAnimationFrame(frame);
+	}, [loading, tabsSettled]);
 	const filters = useEventFilters();
 	const commitParams = filters.commitParams;
 
@@ -50,6 +62,7 @@ export const Home = () => {
 	const eventId = searchParams.get("event") ?? undefined;
 	const checkout = searchParams.get("checkout");
 	const checkoutSessionId = searchParams.get("session_id") ?? undefined;
+	const checkoutTicketId = searchParams.get("ticket_id") ?? undefined;
 	const {
 		event,
 		loading: eventLoading,
@@ -57,12 +70,50 @@ export const Home = () => {
 		notFound: eventNotFound,
 		refetch: refetchEvent,
 	} = useEventDetails(eventId);
+	const { user, isAuthenticated, isLoading: authLoading } = useAuth();
+	const cancelledTicketHandled = useRef<string | null>(null);
+
+	useEffect(() => {
+		if (checkout !== "cancelled" || !checkoutTicketId || authLoading) {
+			return;
+		}
+		if (!event) {
+			return;
+		}
+		if (!isAuthenticated || user?.user_role !== "USER") {
+			return;
+		}
+		if (cancelledTicketHandled.current === checkoutTicketId) {
+			return;
+		}
+		cancelledTicketHandled.current = checkoutTicketId;
+		void (async () => {
+			try {
+				await cancelCheckoutSession(checkoutTicketId);
+			} catch (error) {
+				const status = isAxiosError(error) ? error.response?.status : undefined;
+				if (status === undefined || status >= 500) {
+					cancelledTicketHandled.current = null;
+				}
+			}
+			await refetchEvent();
+		})();
+	}, [
+		authLoading,
+		checkout,
+		checkoutTicketId,
+		event,
+		isAuthenticated,
+		refetchEvent,
+		user?.user_role,
+	]);
 
 	const clearEventParams = useCallback(() => {
 		commitParams((params) => {
 			params.delete("event");
 			params.delete("checkout");
 			params.delete("session_id");
+			params.delete("ticket_id");
 		});
 	}, [commitParams]);
 
@@ -132,6 +183,7 @@ export const Home = () => {
 						onClearDateRange={filters.clearDateFilter}
 						page={page}
 						onPageChange={handlePageChange}
+						onFirstSettled={handleTabsSettled}
 					/>
 				</div>
 				<HomeHowItWorks />
@@ -139,6 +191,7 @@ export const Home = () => {
 				<HomeOrganizerBanner />
 			</div>
 			{eventId &&
+				cardsMounted &&
 				(eventLoading || eventError || !event ? (
 					<EventModalMessage
 						isOpen

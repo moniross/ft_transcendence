@@ -244,7 +244,9 @@
 		"UNSUPPORTED_IMAGE_FORMAT": "Use a JPEG, PNG, or WebP image.",
 		"USER_INACTIVE": "Your account has been deactivated. Please contact support.",
 		"USER_NOT_FOUND": "User not found.",
-		"VALIDATION_ERROR": "Check the information you entered and try again."
+		"VALIDATION_ERROR": "Check the information you entered and try again.",
+		"PAYMENTS_NOT_CONFIGURED": "Payments are not configured.",
+		"EVENT_PRICE_BELOW_MINIMUM": "This event's price is below the {{min}} MAD minimum for paid events."
 	},
 	"AuthLayout": {
 		"brandName": "Eventra",
@@ -496,11 +498,6 @@
 		"purchase": {
 			"buyAnother": "Buy another ticket",
 			"nonRefundable": "Payments are not refundable. Cancelling a ticket before the event frees the seat, but the money is not returned.",
-			"checkoutInProgress": "You already have a checkout in progress. Wait a few minutes, or finish or cancel it first.",
-			"paymentUnavailable": "Payments are temporarily unavailable. Please try again.",
-			"checkoutNotFound": "We could not find that checkout.",
-			"notYourCheckout": "That checkout belongs to another account.",
-			"paymentMismatch": "The payment details do not match this reservation.",
 			"loginToSeeTicket": "Log in to see your ticket.",
 			"title": "Get your ticket",
 			"firstName": "First name",
@@ -636,7 +633,9 @@
 			"priceMax": "Price must be at most 999,999",
 			"endBeforeStart": "End date must be after start date",
 			"startInFuture": "Event start date must be in the future",
-			"endInFuture": "Event end date must be in the future"
+			"endInFuture": "Event end date must be in the future",
+			"priceMinimum": "Paid events must cost at least {{min}} MAD.",
+			"priceDecimals": "Price can have at most 2 decimal places."
 		}
 	},
 	"EventSearchModal": {

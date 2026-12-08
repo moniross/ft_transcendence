@@ -25,7 +25,11 @@ import { VALIDATION_LIMITS } from "@/validations/limits";
 import { usePrivateFilePreview } from "@/hooks";
 import { fetchCategories } from "@/services/categoryService";
 import { createEvent, submitEvent, updateEvent, uploadEventCover } from "@/services/eventService";
-import { getCreateEventSchema, getUpdateEventSchema } from "@/validations/eventValidation";
+import {
+	getCreateEventSchema,
+	getUpdateEventSchema,
+	MIN_PAID_PRICE_MAD,
+} from "@/validations/eventValidation";
 import { validateImageFile } from "@/validations/fileValidation";
 import { toDateTimeLocal } from "@/utils/formatDate";
 import { getApiErrorMessage } from "@/utils/apiError";
@@ -502,9 +506,9 @@ export const EventForm = ({ event }: EventFormProps) => {
 						</Label>
 						<Input
 							type="number"
-							min="0"
+							min={isFree ? 0 : MIN_PAID_PRICE_MAD}
 							max={VALIDATION_LIMITS.MAX_PRICE}
-							step="0.5"
+							step="0.01"
 							placeholder="0.00"
 							value={isFree ? 0 : price}
 							onChange={(e) => {

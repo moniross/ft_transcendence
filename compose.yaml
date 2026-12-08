@@ -28,7 +28,6 @@ services:
             - "5173"
         environment:
             VITE_API_URL: ${VITE_API_URL}
-            VITE_STRIPE_PUBLISHABLE_KEY: ${STRIPE_PUBLISHABLE_KEY}
             __VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS: frontend
         volumes:
             - ./frontend:/app
@@ -76,10 +75,14 @@ services:
             GOOGLE_CLIENT_REDIRECT_URI: ${GOOGLE_CLIENT_REDIRECT_URI}
             STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY}
             STRIPE_WEBHOOK_SECRET: ${STRIPE_WEBHOOK_SECRET}
+            STRIPE_WEBHOOK_SECRET_FILE: ${STRIPE_WEBHOOK_SECRET_FILE:-/run/stripe/webhook-secret}
+            CHECKOUT_SWEEP_CUTOFF_MINUTES: ${CHECKOUT_SWEEP_CUTOFF_MINUTES:-15}
+            CHECKOUT_SWEEP_CRON: "${CHECKOUT_SWEEP_CRON:-*/5 * * * *}"
         volumes:
             - ./backend:/app
             - backend_node_modules:/app/node_modules
             - profile_uploads:/app/uploads
+            - stripe_webhook:/run/stripe
         command: sh -c "npm install --include=dev && npx prisma db push --accept-data-loss && npx prisma generate && npm run seed && npm run dev"
         depends_on:
             postgres:
@@ -245,21 +248,40 @@ services:
     stripe-cli:
         image: stripe/stripe-cli:v1.55.17
         container_name: stripe-cli
-        command: listen --forward-to http://backend:3000/api/webhooks/stripe --events checkout.session.completed,checkout.session.expired
+        entrypoint: ["/bin/sh", "-c"]
+        command:
+            - |
+                SECRET_FILE="$${STRIPE_WEBHOOK_SECRET_FILE:-/run/stripe/webhook-secret}"
+                case "$$STRIPE_API_KEY" in
+                    sk_test_*) ;;
+                    *)
+                        rm -f "$$SECRET_FILE"
+                        echo "STRIPE_SECRET_KEY is not a test key; Stripe webhook forwarding is disabled."
+                        exit 0
+                        ;;
+                esac
+                mkdir -p "$$(dirname "$$SECRET_FILE")"
+                stripe listen --print-secret > "$${SECRET_FILE}.tmp" || exit 1
+                mv "$${SECRET_FILE}.tmp" "$$SECRET_FILE"
+                exec stripe listen --forward-to http://backend:3000/api/webhooks/stripe --events checkout.session.completed,checkout.session.expired
         environment:
             STRIPE_API_KEY: ${STRIPE_SECRET_KEY}
+            STRIPE_WEBHOOK_SECRET_FILE: ${STRIPE_WEBHOOK_SECRET_FILE:-/run/stripe/webhook-secret}
         volumes:
             - stripe_cli_config:/root/.config/stripe
+            - stripe_webhook:/run/stripe
         depends_on:
             backend:
                 condition: service_healthy
         networks:
             - app-network
-        restart: unless-stopped
+        restart: on-failure
 
 volumes:
     stripe_cli_config:
         name: stripe_cli_config
+    stripe_webhook:
+        name: stripe_webhook
     frontend_node_modules:
         name: frontend_node_modules
     backend_node_modules:

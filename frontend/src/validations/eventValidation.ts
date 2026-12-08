@@ -2,6 +2,10 @@ import type { TFunction } from "i18next";
 import { z } from "zod";
 import { VALIDATION_LIMITS } from "./limits";
 
+export const MIN_PAID_PRICE_MAD = 10;
+
+const hasAtMostTwoDecimals = (price: number) => Number(price.toFixed(2)) === price;
+
 const getEventFormSchema = (t: TFunction) =>
 	z
 		.object({
@@ -64,6 +68,11 @@ const getEventFormSchema = (t: TFunction) =>
 				.number(t("EventForm.validation.priceNumber"))
 				.min(0, t("EventForm.validation.priceNegative"))
 				.max(VALIDATION_LIMITS.MAX_PRICE, t("EventForm.validation.priceMax"))
+				.refine(
+					(price) => price === 0 || price >= MIN_PAID_PRICE_MAD,
+					t("EventForm.validation.priceMinimum", { min: MIN_PAID_PRICE_MAD }),
+				)
+				.refine(hasAtMostTwoDecimals, t("EventForm.validation.priceDecimals"))
 				.default(0),
 		})
 		.refine(

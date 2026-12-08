@@ -78,6 +78,21 @@ export const organizerEventsQuerySchema = z
 	})
 	.strict();
 
+export const MIN_PAID_PRICE_MAD = 10;
+
+const hasAtMostTwoDecimals = (price: number) => Number(price.toFixed(2)) === price;
+
+const priceSchema = z
+	.number()
+	.min(0, "Price cannot be negative")
+	.max(VALIDATION_LIMITS.MAX_PRICE, `Price cannot exceed ${VALIDATION_LIMITS.MAX_PRICE}`)
+	.refine((price) => price === 0 || price >= MIN_PAID_PRICE_MAD, {
+		message: `Paid events must cost at least ${MIN_PAID_PRICE_MAD} MAD`,
+	})
+	.refine(hasAtMostTwoDecimals, {
+		message: "Price can have at most 2 decimal places",
+	});
+
 const baseEventSchema = z.object({
 	title: z
 		.string()
@@ -120,21 +135,14 @@ const baseEventSchema = z.object({
 		.optional()
 		.nullable(),
 
-	price: z
-		.number()
-		.min(0, "Price cannot be negative")
-		.max(VALIDATION_LIMITS.MAX_PRICE, `Price cannot exceed ${VALIDATION_LIMITS.MAX_PRICE}`),
+	price: priceSchema,
 
 	categoryId: z.uuid("Invalid category ID format").optional().nullable(),
 });
 
 export const createEventSchema = baseEventSchema
 	.extend({
-		price: z
-			.number()
-			.min(0, "Price cannot be negative")
-			.max(VALIDATION_LIMITS.MAX_PRICE, `Price cannot exceed ${VALIDATION_LIMITS.MAX_PRICE}`)
-			.default(0),
+		price: priceSchema.default(0),
 	})
 	.refine((data) => new Date(data.startDate) > new Date(), {
 		message: "Event start date must be in the future",

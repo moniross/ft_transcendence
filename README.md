@@ -36,12 +36,7 @@ _This project has been created as part of the 42 curriculum by ariyad, mait-you,
 
     `make` generates local TLS certificates (`./nginx/ssl/`), creates `./backups`, starts all containers, pushes the Prisma schema, and seeds demo data.
 
-3. **Stripe webhook secret (for paid checkout):**
-
-    ```bash
-    docker compose logs stripe-cli   # copy whsec_... into .env as STRIPE_WEBHOOK_SECRET
-    docker compose up -d backend
-    ```
+3. **Stripe webhooks (for paid checkout):** nothing to do. The `stripe-cli` container shares its `whsec_...` signing secret with the backend, which reads it when `STRIPE_WEBHOOK_SECRET` is empty. `STRIPE_SECRET_KEY` must be a test key (`sk_test_...`), otherwise paid checkout answers `503 PAYMENTS_NOT_CONFIGURED`. Test card: `4242 4242 4242 4242` (any future expiry and CVC); a declined card is `4000 0000 0000 9995`.
 
 4. **Access & Demo Accounts** _(password = `SEED_PASSWORD`)_:
     - **App:** `https://localhost:8443` (`http://localhost:8080` redirects to HTTPS)
@@ -142,11 +137,11 @@ erDiagram
 | Right-to-left (RTL) support                   | Minor | 1   | `mait-you`            | Full Arabic RTL layout mirroring and seamless LTR/RTL switching.                                                 |
 | Remote authentication with OAuth 2.0          | Minor | 1   | `mofouzi`             | Google OAuth 2.0 with `oauth_state` CSRF cookie, verified-email check, and account linking/creation.             |
 | Health check, status page, backups & recovery | Minor | 1   | `muidbell`            | Docker health checks, Admin System Status page, daily cron `pg_dump` backups, verified `scripts/restore.sh`.     |
-| **Module of choice:** Stripe Payments         | Minor | 1   | `ariyad`              | Test-mode Stripe Checkout, webhook-confirmed fulfilment, seat reservation & expiry release sweep job.            |
+| **Module of choice:** Stripe Payments         | Minor | 1   | `ariyad`              | Test-mode Stripe Checkout, webhook-confirmed fulfilment, seat reservation, cancel & expiry release.              |
 
 ### Justification for Module of Choice: Stripe Payments (Minor)
 
-Paid ticketing is core to an event platform. Integrating Stripe Checkout in test mode addresses real concurrency and consistency challenges—per-user advisory locks, atomic seat decrements, raw-body webhook signature verification, idempotent fulfilment, and automated seat release on abandoned/expired checkouts—while staying scoped to a single provider and one-time ticket purchases (1-point Minor).
+Paid ticketing is core to an event platform. Integrating Stripe Checkout in test mode addresses real concurrency and consistency challenges—per-user advisory locks, atomic seat decrements, raw-body webhook signature verification, idempotent fulfilment, amount and currency checks with refund alerts for unfulfillable payments, and automated seat release on cancelled, abandoned or expired checkouts—while staying scoped to a single provider and one-time ticket purchases (1-point Minor).
 
 ---
 
@@ -154,7 +149,7 @@ Paid ticketing is core to an event platform. Integrating Stripe Checkout in test
 
 - **`mofouzi`:** Built JWT auth/sessions, Google OAuth 2.0, RBAC middleware, event CRUD & moderation lifecycle, admin user/event/application APIs & pages, Prisma migration/seeding, legal pages, and localized API errors. _Key challenges:_ preventing admin self-lockout/privilege escalation (`ADMIN_PROTECTED` / self-action guards), enforcing strict event state transitions & non-live deletion across routes, and mapping backend error codes cleanly across `en`/`fr`/`ar`.
 - **`mait-you`:** Built the frontend architecture, custom design system (10+ components & theme tokens), image/PDF upload & management flows (validation, `sharp`/`pdf-lib`, preview, progress, deletion), `en`/`fr`/`ar` i18n setup, and full Arabic RTL mirroring. _Key challenges:_ aligning design tokens with HeroUI primitives across light/dark/RTL modes and securing private organizer PDFs separately from public media.
-- **`ariyad`:** Built Socket.IO real-time rooms/inventory/notifications, complete notification persistence & UI, advanced search/filtering/URL-synced pagination, ticketing & QR check-in, and Stripe Checkout/webhooks/sweep job. _Key challenges:_ preventing ticket overselling and deadlocks with PostgreSQL advisory/row locks and keeping Socket.IO rooms + React Query caches consistent across reconnects and token refreshes.
+- **`ariyad`:** Built Socket.IO real-time rooms/inventory/notifications, complete notification persistence & UI, advanced search/filtering/URL-synced pagination, ticketing & QR check-in, and Stripe Checkout/webhooks/cancel endpoint/sweep job. _Key challenges:_ preventing ticket overselling and deadlocks with PostgreSQL advisory/row locks and keeping Socket.IO rooms + React Query caches consistent across reconnects and token refreshes.
 - **`muidbell`:** Built Docker Compose orchestration, `Makefile`, Nginx HTTPS/WS reverse proxy, Prometheus & Grafana monitoring/dashboards/alerts, health checks, Admin System Status page, and automated backup/restore scripts. _Key challenges:_ preventing Nginx startup crashes with dynamic Docker DNS resolution, avoiding false `0%` error rates when services are down, and validating backups via an isolated restore script (`scripts/restore.sh`).
 
 ---

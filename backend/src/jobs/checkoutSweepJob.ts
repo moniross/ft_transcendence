@@ -7,17 +7,39 @@ import {
 } from "../services/checkoutFulfilmentService.js";
 import { notifyEventChange } from "../services/notificationsService.js";
 
+const parseCutoffMinutes = (raw: string | undefined): number => {
+	const parsed = Number(raw?.trim());
+	return Number.isFinite(parsed) && parsed > 0 ? parsed : 15;
+};
+
+export const CHECKOUT_SWEEP_CUTOFF_MINUTES = parseCutoffMinutes(
+	process.env.CHECKOUT_SWEEP_CUTOFF_MINUTES,
+);
+const parseSweepCron = (raw: string | undefined): string => {
+	const candidate = raw?.trim();
+	return candidate && cron.validate(candidate) ? candidate : "*/5 * * * *";
+};
+
+export const CHECKOUT_SWEEP_CRON = parseSweepCron(process.env.CHECKOUT_SWEEP_CRON);
+const SWEEP_BATCH_SIZE = 50;
+
+let inFlight = false;
+
 export function initCheckoutSweepJob(): void {
-	cron.schedule("*/5 * * * *", async () => {
-		if (!isStripeConfigured()) {
+	cron.schedule(CHECKOUT_SWEEP_CRON, async () => {
+		if (inFlight) {
 			return;
 		}
+		inFlight = true;
 		try {
-			const cutoff = new Date(Date.now() - 15 * 60 * 1000);
+			if (!isStripeConfigured()) {
+				return;
+			}
+			const cutoff = new Date(Date.now() - CHECKOUT_SWEEP_CUTOFF_MINUTES * 60 * 1000);
 			const tickets = await prisma.tickets.findMany({
 				where: { status: "pending", created_at: { lt: cutoff } },
 				orderBy: [{ created_at: "asc" }, { id: "asc" }],
-				take: 50,
+				take: SWEEP_BATCH_SIZE,
 				select: { id: true, stripe_session_id: true },
 			});
 
@@ -60,9 +82,6 @@ export function initCheckoutSweepJob(): void {
 							continue;
 						}
 					}
-					if (session.status === "complete" && session.payment_status !== "paid") {
-						continue;
-					}
 					const released = await releasePendingTicket(ticket.id);
 					if (released) {
 						await notifyEventChange(
@@ -76,7 +95,9 @@ export function initCheckoutSweepJob(): void {
 				}
 			}
 		} catch (err) {
-			console.error("[CRON] failed to run checkout sweep:", err);
+			console.error("[CRON] checkout sweep failed:", err);
+		} finally {
+			inFlight = false;
 		}
 	});
 }

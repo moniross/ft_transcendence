@@ -20,6 +20,15 @@ const fetchCheckoutTicket = async (sessionId: string): Promise<PurchasedTicket> 
 	return response.data.data;
 };
 
+const cancelCheckoutSession = async (
+	ticketId: string,
+): Promise<{ released: boolean } | PurchasedTicket> => {
+	const response = await api.post<ApiSuccessResponse<{ released: boolean } | PurchasedTicket>>(
+		`/api/checkout/${encodeURIComponent(ticketId)}/cancel`,
+	);
+	return response.data.data;
+};
+
 const bookFreeTicket = async (
 	payload: CheckoutForm & { eventId: string },
 ): Promise<PurchasedTicket> => {
@@ -30,4 +39,4 @@ const bookFreeTicket = async (
 	return response.data.data;
 };
 
-export { bookFreeTicket, createCheckoutSession, fetchCheckoutTicket };
+export { bookFreeTicket, cancelCheckoutSession, createCheckoutSession, fetchCheckoutTicket };

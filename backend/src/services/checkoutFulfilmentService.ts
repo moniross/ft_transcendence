@@ -9,6 +9,7 @@ import { AppError } from "../utils/errors.js";
 async function activateTicketForSession(sessionId: string, userId?: string) {
 	const ticket = await prisma.tickets.findUnique({
 		where: { stripe_session_id: sessionId },
+		omit: { stripe_session_id: true },
 	});
 	if (!ticket) {
 		throw new AppError(404, "Checkout not found", "CHECKOUT_NOT_FOUND");
@@ -20,6 +21,9 @@ async function activateTicketForSession(sessionId: string, userId?: string) {
 		return ticket;
 	}
 	if (ticket.status !== "pending") {
+		if (ticket.amount_paid !== null) {
+			return ticket;
+		}
 		throw new AppError(409, "Ticket is no longer pending", "TICKET_NOT_PENDING");
 	}
 
@@ -63,11 +67,19 @@ async function activateTicketForSession(sessionId: string, userId?: string) {
 		data: { status: "active", updated_at: new Date() },
 	});
 	if (update.count !== 1) {
-		return prisma.tickets.findUniqueOrThrow({ where: { id: ticket.id } });
+		const current = await prisma.tickets.findUniqueOrThrow({
+			where: { id: ticket.id },
+			omit: { stripe_session_id: true },
+		});
+		if (current.status === "active" || current.amount_paid !== null) {
+			return current;
+		}
+		throw new AppError(409, "Ticket is no longer pending", "TICKET_NOT_PENDING");
 	}
 
 	const activatedTicket = await prisma.tickets.findUniqueOrThrow({
 		where: { id: ticket.id },
+		omit: { stripe_session_id: true },
 	});
 	const event = await prisma.events.findUniqueOrThrow({
 		where: { id: ticket.event_id },
@@ -113,7 +125,13 @@ async function releasePendingTicket(
 				...(guard.requireNoSession ? { stripe_session_id: null } : {}),
 				...(guard.olderThan ? { created_at: { lt: guard.olderThan } } : {}),
 			},
-			data: { status: "cancelled", cancelled_at: now, updated_at: now },
+			data: {
+				status: "cancelled",
+				amount_paid: null,
+				currency: null,
+				cancelled_at: now,
+				updated_at: now,
+			},
 		});
 		if (update.count !== 1) {
 			return { released: false as const, inventory: null };

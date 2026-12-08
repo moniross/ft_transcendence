@@ -244,7 +244,9 @@
 		"UNSUPPORTED_IMAGE_FORMAT": "Utilisez une image au format JPEG, PNG ou WebP.",
 		"USER_INACTIVE": "Votre compte a été désactivé. Veuillez contacter l'assistance.",
 		"USER_NOT_FOUND": "Utilisateur introuvable.",
-		"VALIDATION_ERROR": "Vérifiez les informations saisies et réessayez."
+		"VALIDATION_ERROR": "Vérifiez les informations saisies et réessayez.",
+		"PAYMENTS_NOT_CONFIGURED": "Les paiements ne sont pas configurés.",
+		"EVENT_PRICE_BELOW_MINIMUM": "Le prix de cet événement est inférieur au minimum de {{min}} MAD pour les événements payants."
 	},
 	"AuthLayout": {
 		"brandName": "Eventra",
@@ -496,11 +498,6 @@
 		"purchase": {
 			"buyAnother": "Acheter un autre billet",
 			"nonRefundable": "Les paiements ne sont pas remboursables. Annuler un billet avant l’événement libère la place, mais le montant n’est pas restitué.",
-			"checkoutInProgress": "Un paiement est déjà en cours. Patientez quelques minutes ou terminez-le avant de réessayer.",
-			"paymentUnavailable": "Les paiements sont momentanément indisponibles. Réessayez.",
-			"checkoutNotFound": "Nous n'avons pas trouvé ce paiement.",
-			"notYourCheckout": "Ce paiement appartient à un autre compte.",
-			"paymentMismatch": "Les détails du paiement ne correspondent pas à cette réservation.",
 			"loginToSeeTicket": "Connectez-vous pour voir votre billet.",
 			"title": "Obtenir votre billet",
 			"firstName": "Prénom",
@@ -636,7 +633,9 @@
 			"priceMax": "Le prix doit être d’au maximum 999 999",
 			"endBeforeStart": "La date de fin doit être postérieure à la date de début",
 			"startInFuture": "La date de début doit être dans le futur",
-			"endInFuture": "La date de fin doit être dans le futur"
+			"endInFuture": "La date de fin doit être dans le futur",
+			"priceMinimum": "Les événements payants doivent coûter au moins {{min}} MAD.",
+			"priceDecimals": "Le prix ne peut pas avoir plus de 2 décimales."
 		}
 	},
 	"EventSearchModal": {

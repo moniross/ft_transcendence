@@ -47,15 +47,22 @@ export const EventDetailsModal = ({
 	);
 	const routeLocation = useLocation();
 	const { language } = useLanguage();
-	const { user, isAuthenticated } = useAuth();
+	const { user, isAuthenticated, isLoading: authLoading } = useAuth();
 	const [failedCover, setFailedCover] = useState<string | null>(null);
+	const canWatchCheckout = !authLoading && isAuthenticated && user?.user_role === "USER";
 	const {
 		ticket,
 		pending,
 		loading: checkoutLoading,
 		error: checkoutError,
 		refetch: refetchCheckout,
-	} = useCheckoutTicket(checkoutSessionId, isAuthenticated);
+	} = useCheckoutTicket(canWatchCheckout ? checkoutSessionId : undefined, canWatchCheckout);
+	const confirmedTicket =
+		ticket &&
+		ticket.event_id === event.id &&
+		(ticket.status === "active" || ticket.status === "used")
+			? ticket
+			: null;
 
 	const cover = event.cover_path;
 	const category = event.categories?.categorie_name
@@ -156,7 +163,7 @@ export const EventDetailsModal = ({
 						)}
 
 						<div className="flex flex-col gap-5 p-5 sm:p-6">
-							{checkoutSessionId && !isAuthenticated && (
+							{checkoutSessionId && !isAuthenticated && !authLoading && (
 								<Alert variant="secondary">
 									{t("EventDetails.purchase.loginToSeeTicket")}{" "}
 									<Link
@@ -168,14 +175,14 @@ export const EventDetailsModal = ({
 									</Link>
 								</Alert>
 							)}
-							{ticket && (
+							{confirmedTicket && (
 								<div>
 									<Alert
 										variant="success"
 										title={t("EventDetails.purchase.successTitle")}
 									>
 										{t("EventDetails.purchase.successBody", {
-											code: ticket.ticket_code,
+											code: confirmedTicket.ticket_code,
 										})}{" "}
 										<Link className="ms-2 underline" to={ROUTES.MY_TICKETS}>
 											{t("EventDetails.purchase.viewTickets")}
@@ -316,9 +323,12 @@ export const EventDetailsModal = ({
 								</div>
 							)}
 
-							{user?.user_role === "USER" && (
+							{!authLoading && (!isAuthenticated || user?.user_role === "USER") && (
 								<div className="border-t-thin border-secondary pt-4">
-									<PurchaseForm event={event} purchased={Boolean(ticket)} />
+									<PurchaseForm
+										event={event}
+										purchased={Boolean(confirmedTicket)}
+									/>
 								</div>
 							)}
 						</div>

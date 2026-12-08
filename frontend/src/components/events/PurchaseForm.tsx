@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { FieldError, Form, Input, Label, TextField } from "@heroui/react";
 import { useQueryClient } from "@tanstack/react-query";
 import axios from "axios";
@@ -14,12 +14,57 @@ import { bookFreeTicket, createCheckoutSession } from "@/services/checkoutServic
 import { getCheckoutFormSchema, type CheckoutForm } from "@/validations/checkoutValidation";
 import { z } from "zod";
 
+const CHECKOUT_RETRY_LIMIT = 2;
+const CHECKOUT_RETRY_DELAY_MS = 600;
+
 export type PurchasableEvent = Pick<
 	Event,
 	"id" | "title" | "price" | "start_date" | "event_status" | "remaining_tickets"
 >;
 
 type FieldErrors = Partial<Record<"firstName" | "lastName" | "email" | "phoneNumber", string>>;
+
+type FieldName = "firstName" | "lastName" | "email" | "phoneNumber";
+
+const FIELDS: ReadonlyArray<{
+	name: FieldName;
+	labelKey: string;
+	maxLength: number;
+	autoComplete: string;
+	type: string;
+	dir?: "ltr";
+}> = [
+	{
+		name: "firstName",
+		labelKey: "EventDetails.purchase.firstName",
+		maxLength: 50,
+		autoComplete: "given-name",
+		type: "text",
+	},
+	{
+		name: "lastName",
+		labelKey: "EventDetails.purchase.lastName",
+		maxLength: 50,
+		autoComplete: "family-name",
+		type: "text",
+	},
+	{
+		name: "email",
+		labelKey: "EventDetails.purchase.email",
+		maxLength: 255,
+		autoComplete: "email",
+		type: "email",
+		dir: "ltr",
+	},
+	{
+		name: "phoneNumber",
+		labelKey: "EventDetails.purchase.phone",
+		maxLength: 10,
+		autoComplete: "tel",
+		type: "tel",
+		dir: "ltr",
+	},
+];
 
 export const PurchaseForm = ({
 	event,
@@ -41,6 +86,7 @@ export const PurchaseForm = ({
 	const [email, setEmail] = useState(() => user?.email ?? "");
 	const [phoneNumber, setPhoneNumber] = useState("");
 	const [isSubmitting, setIsSubmitting] = useState(false);
+	const submittingRef = useRef(false);
 	const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
 	const [apiError, setApiError] = useState<string | null>(null);
 	const [ticketCode, setTicketCode] = useState<string | null>(null);
@@ -48,6 +94,7 @@ export const PurchaseForm = ({
 	const unavailable = !event.event_status || event.event_status !== "published";
 	const alreadyStarted = new Date(event.start_date).getTime() <= now;
 	const soldOut = event.remaining_tickets === 0;
+	const isFree = Number(event.price) === 0;
 
 	const requestCheckout = async (payload: CheckoutForm) => {
 		for (let attempt = 0; ; attempt += 1) {
@@ -55,18 +102,23 @@ export const PurchaseForm = ({
 				return await createCheckoutSession({ ...payload, eventId: event.id });
 			} catch (error) {
 				const status = axios.isAxiosError(error) ? error.response?.status : undefined;
-				if (status !== 425 || attempt >= 2) {
+				if (status !== 425 || attempt >= CHECKOUT_RETRY_LIMIT) {
 					throw error;
 				}
 				// The ticket is written before its Stripe session so the id can be
 				// the idempotency key. Wait for that gap to close, then resume.
-				await new Promise((resolve) => setTimeout(resolve, 600 * (attempt + 1)));
+				await new Promise((resolve) =>
+					setTimeout(resolve, CHECKOUT_RETRY_DELAY_MS * (attempt + 1)),
+				);
 			}
 		}
 	};
 
 	const handleSubmit = async (e: React.SyntheticEvent<HTMLFormElement>) => {
 		e.preventDefault();
+		if (submittingRef.current) {
+			return;
+		}
 		setApiError(null);
 		setFieldErrors({});
 		const validation = getCheckoutFormSchema(t).safeParse({
@@ -85,36 +137,58 @@ export const PurchaseForm = ({
 			});
 			return;
 		}
+		submittingRef.current = true;
 		setIsSubmitting(true);
 		try {
 			const payload = {
 				...validation.data,
 				phoneNumber: validation.data.phoneNumber || undefined,
 			};
-			if (Number(event.price) === 0) {
+			if (isFree) {
 				const ticket = await bookFreeTicket({ ...payload, eventId: event.id });
 				setTicketCode(ticket.ticket_code);
 				await Promise.all([
 					queryClient.invalidateQueries({ queryKey: ["event", event.id] }),
 					queryClient.invalidateQueries({ queryKey: ["events"] }),
 				]);
+				submittingRef.current = false;
+				setIsSubmitting(false);
 			} else {
 				window.location.assign((await requestCheckout(payload)).url);
 			}
 		} catch (error) {
-			const status = axios.isAxiosError(error) ? error.response?.status : undefined;
-			setApiError(
-				status === 409
-					? t("EventDetails.purchase.checkoutInProgress")
-					: status === 400
-						? t("EventDetails.purchase.notAvailable")
-						: status === 502
-							? t("EventDetails.purchase.paymentUnavailable")
-							: getApiErrorMessage(error, t("EventDetails.purchase.errorTitle")),
-			);
-		} finally {
+			setApiError(getApiErrorMessage(error, t("EventDetails.purchase.errorTitle")));
+			submittingRef.current = false;
 			setIsSubmitting(false);
 		}
+	};
+
+	const values: Record<FieldName, string> = {
+		firstName,
+		lastName,
+		email,
+		phoneNumber,
+	};
+	const setters: Record<FieldName, (value: string) => void> = {
+		firstName: setFirstName,
+		lastName: setLastName,
+		email: setEmail,
+		phoneNumber: setPhoneNumber,
+	};
+
+	const getSubmitLabel = () => {
+		if (isSubmitting) {
+			return t("EventDetails.purchase.submitting");
+		}
+		if ((purchased || ticketCode) && !isFree) {
+			return t("EventDetails.purchase.buyAnother");
+		}
+		if (isFree) {
+			return t("EventDetails.purchase.book");
+		}
+		return t("EventDetails.purchase.pay", {
+			price: formatPrice(event.price, language),
+		});
 	};
 
 	return (
@@ -175,77 +249,30 @@ export const PurchaseForm = ({
 						validationBehavior="aria"
 						onSubmit={handleSubmit}
 					>
-						{(["firstName", "lastName", "email", "phoneNumber"] as const).map(
-							(field) => {
-								const label =
-									field === "firstName"
-										? "firstName"
-										: field === "lastName"
-											? "lastName"
-											: field === "phoneNumber"
-												? "phone"
-												: "email";
-								const value =
-									field === "firstName"
-										? firstName
-										: field === "lastName"
-											? lastName
-											: field === "email"
-												? email
-												: phoneNumber;
-								const change =
-									field === "firstName"
-										? setFirstName
-										: field === "lastName"
-											? setLastName
-											: field === "email"
-												? setEmail
-												: setPhoneNumber;
-								return (
-									<TextField key={field} isInvalid={!!fieldErrors[field]}>
-										<Label className="text-sm font-medium text-primary">
-											{t(`EventDetails.purchase.${label}`)}
-											{field !== "phoneNumber" && " *"}
-										</Label>
-										<Input
-											name={field}
-											maxLength={
-												field === "email"
-													? 255
-													: field === "phoneNumber"
-														? 10
-														: 50
-											}
-											autoComplete={
-												field === "firstName"
-													? "given-name"
-													: field === "lastName"
-														? "family-name"
-														: field === "phoneNumber"
-															? "tel"
-															: "email"
-											}
-											type={
-												field === "email"
-													? "email"
-													: field === "phoneNumber"
-														? "tel"
-														: "text"
-											}
-											value={value}
-											onChange={(e) => change(e.target.value)}
-											className="h-11 border border-default"
-										/>
-										<FieldError>{fieldErrors[field]}</FieldError>
-										{field === "phoneNumber" && (
-											<span className="text-xs text-secondary">
-												{t("EventDetails.purchase.phoneHint")}
-											</span>
-										)}
-									</TextField>
-								);
-							},
-						)}
+						{FIELDS.map((field) => (
+							<TextField key={field.name} isInvalid={!!fieldErrors[field.name]}>
+								<Label className="text-sm font-medium text-primary">
+									{t(field.labelKey)}
+									{field.name !== "phoneNumber" && " *"}
+								</Label>
+								<Input
+									name={field.name}
+									maxLength={field.maxLength}
+									autoComplete={field.autoComplete}
+									type={field.type}
+									value={values[field.name]}
+									dir={field.dir}
+									onChange={(e) => setters[field.name](e.target.value)}
+									className="h-11 border border-default"
+								/>
+								<FieldError>{fieldErrors[field.name]}</FieldError>
+								{field.name === "phoneNumber" && (
+									<span className="text-xs text-secondary">
+										{t("EventDetails.purchase.phoneHint")}
+									</span>
+								)}
+							</TextField>
+						))}
 						<Button
 							type="submit"
 							size="lg"
@@ -259,17 +286,9 @@ export const PurchaseForm = ({
 							}
 							className="sm:col-span-2"
 						>
-							{isSubmitting
-								? t("EventDetails.purchase.submitting")
-								: (purchased || ticketCode) && Number(event.price) !== 0
-									? t("EventDetails.purchase.buyAnother")
-									: Number(event.price) === 0
-										? t("EventDetails.purchase.book")
-										: t("EventDetails.purchase.pay", {
-												price: formatPrice(event.price, language),
-											})}
+							{getSubmitLabel()}
 						</Button>
-						{Number(event.price) !== 0 && (
+						{!isFree && (
 							<p className="text-xs text-secondary sm:col-span-2">
 								{t("EventDetails.purchase.nonRefundable")}
 							</p>
