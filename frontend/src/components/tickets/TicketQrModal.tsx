@@ -28,7 +28,7 @@ export const TicketQrModal = ({ ticket, onClose }: TicketQrModalProps) => {
 			}}
 		>
 			<Modal.Container placement="center" size="sm">
-				<Modal.Dialog>
+				<Modal.Dialog aria-label={t("MyTickets.qrTitle")}>
 					<Modal.Header className="flex flex-col items-start gap-1">
 						<h2
 							id="ticket-qr-modal-title"
