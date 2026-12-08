@@ -36,10 +36,7 @@ export const CancelTicketModal = ({
 					<AlertDialog.CloseTrigger />
 					<AlertDialog.Header>
 						<AlertDialog.Icon />
-						<AlertDialog.Heading
-							id="cancel-ticket-dialog-title"
-							className="font-display text-lg font-bold text-default"
-						>
+						<AlertDialog.Heading className="font-display text-lg font-bold text-default">
 							{t("MyTickets.cancelDialogTitle")}
 						</AlertDialog.Heading>
 					</AlertDialog.Header>
