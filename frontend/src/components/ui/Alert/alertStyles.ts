@@ -23,7 +23,6 @@ export const alertStyles = tv({
 			lg: { base: "rounded-lg" },
 			full: { base: "rounded-full" },
 		},
-		// Each variant includes the HeroUI status class it maps to (see `statusMap`).
 		variant: {
 			primary: { base: `${status.accent.base} bg-primary-secondary border-primary` },
 			secondary: { base: `${status.default.base} bg-surface-sunken border-secondary` },

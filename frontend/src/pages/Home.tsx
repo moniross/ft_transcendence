@@ -20,14 +20,13 @@ import type { EventFilterState } from "@/hooks";
 import { cancelCheckoutSession } from "@/services/checkoutService";
 import type { EventFilters } from "@/types";
 import { readPageParam, setOrDeleteParam } from "@/utils/searchParams";
+import { uuidSchema } from "@/validations/globalValidation";
 
 const UPCOMING_EVENTS_FILTERS: EventFilters = { upcoming: true };
 
-const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-
 const readCategoryIdParam = (params: URLSearchParams) => {
-	const categoryId = params.get("categoryId");
-	return categoryId && UUID_PATTERN.test(categoryId) ? categoryId : undefined;
+	const parsed = uuidSchema.safeParse(params.get("categoryId"));
+	return parsed.success ? parsed.data : undefined;
 };
 
 export const Home = () => {

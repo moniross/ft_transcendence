@@ -1,13 +1,7 @@
-/*
-    SEMANTIC DESIGN TOKENS — LIGHT THEME
-   -----------------------------------------------------------------------------
-*/
-
 :root,
 :root[data-theme="light"] {
 	color-scheme: light;
 
-	/* Text & Icons */
 	--ds-text-default: var(--color-neutral-850);
 	--ds-text-secondary: var(--color-neutral-600);
 	--ds-text-tertiary: var(--color-neutral-500);
@@ -22,7 +16,6 @@
 	--ds-text-on-highlight: var(--color-neutral-1000);
 	--ds-text-inverse: var(--color-neutral-0);
 
-	/* Surfaces: sunken (100) · surface (50) · raised (0) · overlay (0) */
 	--ds-surface-sunken: var(--color-neutral-100);
 	--ds-surface: var(--color-neutral-50);
 	--ds-surface-hovered: var(--color-neutral-150);
@@ -30,31 +23,26 @@
 	--ds-surface-raised-hovered: var(--color-neutral-100);
 	--ds-surface-overlay: var(--color-neutral-0);
 
-	/* Backgrounds — neutral */
 	--ds-background-neutral: var(--color-neutral-150);
 	--ds-background-neutral-secondary-hovered: var(--color-neutral-200);
 	--ds-background-neutral-secondary-pressed: var(--color-neutral-150);
 	--ds-background-neutral-bold: var(--color-neutral-850);
 
-	/* Backgrounds — primary */
 	--ds-background-primary: var(--color-indigo-500);
 	--ds-background-primary-hovered: var(--color-indigo-600);
 	--ds-background-primary-pressed: var(--color-indigo-700);
 	--ds-background-primary-secondary: var(--color-indigo-100);
 	--ds-background-primary-secondary-hovered: var(--color-indigo-200);
 
-	/* Backgrounds — highlight (10% coral accent; pair bold fills with text-on-highlight) */
 	--ds-background-highlight: var(--color-coral-500);
 	--ds-background-highlight-hovered: var(--color-coral-600);
 	--ds-background-highlight-pressed: var(--color-coral-700);
 	--ds-background-highlight-secondary: var(--color-coral-100);
 	--ds-background-highlight-secondary-hovered: var(--color-coral-200);
 
-	/* Backgrounds — inverse (opposite theme: dark in light mode; pair with text-inverse) */
 	--ds-background-inverse: var(--color-neutral-850);
 	--ds-background-inverse-hovered: var(--color-neutral-700);
 
-	/* Backgrounds — status */
 	--ds-background-success: var(--color-green-600);
 	--ds-background-success-secondary: var(--color-green-100);
 	--ds-background-warning: var(--color-amber-400);
@@ -64,13 +52,11 @@
 	--ds-background-danger-pressed: var(--color-red-800);
 	--ds-background-danger-secondary: var(--color-red-100);
 
-	/* Backgrounds — form & state */
 	--ds-background-input: var(--color-neutral-0);
 	--ds-background-input-hovered: var(--color-neutral-50);
 	--ds-background-disabled: var(--color-neutral-150);
 	--ds-blanket: color-mix(in srgb, var(--color-neutral-1000) 45%, transparent);
 
-	/* Borders: secondary (150) < default (200) < input (400) */
 	--ds-border-secondary: var(--color-neutral-150);
 	--ds-border-default: var(--color-neutral-200);
 	--ds-border-input: var(--color-neutral-400);
@@ -83,7 +69,6 @@
 	--ds-border-highlight: var(--color-coral-600);
 	--ds-border-inverse: var(--color-neutral-850);
 
-	/* Elevation shadows */
 	--ds-shadow-raised:
 		0 2px 6px color-mix(in srgb, var(--color-neutral-1000) 12%, transparent),
 		0 1px 3px color-mix(in srgb, var(--color-neutral-1000) 8%, transparent);
@@ -97,15 +82,9 @@
 		0 4px 12px color-mix(in srgb, var(--color-neutral-1000) 12%, transparent);
 }
 
-/*
-    SEMANTIC DESIGN TOKENS — DARK THEME
-   -----------------------------------------------------------------------------
-*/
-
 :root[data-theme="dark"] {
 	color-scheme: dark;
 
-	/* Text & Icons */
 	--ds-text-default: var(--color-neutral-100);
 	--ds-text-secondary: var(--color-neutral-300);
 	--ds-text-tertiary: var(--color-neutral-400);
@@ -120,7 +99,6 @@
 	--ds-text-on-highlight: var(--color-neutral-1000);
 	--ds-text-inverse: var(--color-neutral-850);
 
-	/* Surfaces: sunken (1000) · surface (950) · raised (900) · overlay (900) */
 	--ds-surface-sunken: var(--color-neutral-1000);
 	--ds-surface: var(--color-neutral-950);
 	--ds-surface-hovered: var(--color-neutral-800);
@@ -128,31 +106,26 @@
 	--ds-surface-raised-hovered: var(--color-neutral-800);
 	--ds-surface-overlay: var(--color-neutral-900);
 
-	/* Backgrounds — neutral */
 	--ds-background-neutral: var(--color-neutral-800);
 	--ds-background-neutral-secondary-hovered: var(--color-neutral-700);
 	--ds-background-neutral-secondary-pressed: var(--color-neutral-800);
 	--ds-background-neutral-bold: var(--color-neutral-200);
 
-	/* Backgrounds — primary */
 	--ds-background-primary: var(--color-indigo-500);
 	--ds-background-primary-hovered: var(--color-indigo-600);
 	--ds-background-primary-pressed: var(--color-indigo-700);
 	--ds-background-primary-secondary: var(--color-indigo-900);
 	--ds-background-primary-secondary-hovered: var(--color-indigo-800);
 
-	/* Backgrounds — highlight (10% coral accent; pair bold fills with text-on-highlight) */
 	--ds-background-highlight: var(--color-coral-500);
 	--ds-background-highlight-hovered: var(--color-coral-600);
 	--ds-background-highlight-pressed: var(--color-coral-700);
 	--ds-background-highlight-secondary: var(--color-coral-950);
 	--ds-background-highlight-secondary-hovered: var(--color-coral-900);
 
-	/* Backgrounds — inverse (opposite theme: light in dark mode; pair with text-inverse) */
 	--ds-background-inverse: var(--color-neutral-100);
 	--ds-background-inverse-hovered: var(--color-neutral-200);
 
-	/* Backgrounds — status */
 	--ds-background-success: var(--color-green-600);
 	--ds-background-success-secondary: var(--color-green-900);
 	--ds-background-warning: var(--color-amber-600);
@@ -162,13 +135,11 @@
 	--ds-background-danger-pressed: var(--color-red-800);
 	--ds-background-danger-secondary: var(--color-red-900);
 
-	/* Backgrounds — form & state */
 	--ds-background-input: var(--color-neutral-950);
 	--ds-background-input-hovered: var(--color-neutral-900);
 	--ds-background-disabled: var(--color-neutral-800);
 	--ds-blanket: color-mix(in srgb, var(--color-neutral-1000) 65%, transparent);
 
-	/* Borders: secondary (800) < default (700) < input (500) */
 	--ds-border-secondary: var(--color-neutral-800);
 	--ds-border-default: var(--color-neutral-700);
 	--ds-border-input: var(--color-neutral-500);
@@ -181,7 +152,6 @@
 	--ds-border-highlight: var(--color-coral-400);
 	--ds-border-inverse: var(--color-neutral-100);
 
-	/* Elevation shadows */
 	--ds-shadow-raised:
 		0 2px 6px color-mix(in srgb, var(--color-neutral-500) 12%, transparent),
 		0 1px 3px color-mix(in srgb, var(--color-neutral-500) 8%, transparent);

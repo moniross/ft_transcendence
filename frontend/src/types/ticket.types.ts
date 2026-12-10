@@ -34,7 +34,6 @@ export interface TicketPageMeta {
 	limit: number;
 	totalPages: number;
 	totalItems: number;
-	/** Organizer listing only: non-pending, non-cancelled tickets across all pages. */
 	soldItems?: number;
 }
 

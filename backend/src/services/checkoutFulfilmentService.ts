@@ -1,9 +1,11 @@
+import { ticket_status } from "@prisma/client";
 import Stripe from "stripe";
 import { prisma } from "../config/prisma.js";
 import { getStripe, toMinorUnits } from "../config/stripe.js";
 import { createNotification } from "./notificationsService.js";
 import { emitEventInventory, emitNotification } from "../config/socket.js";
 import { toNotificationDTO } from "../utils/notificationUtils.js";
+import { calculateRemainingTickets } from "../utils/ticketInventory.js";
 import { AppError } from "../utils/errors.js";
 
 async function activateTicketForSession(sessionId: string, userId?: string) {
@@ -141,25 +143,32 @@ async function releasePendingTicket(
 			where: { id: ticketId },
 			select: { event_id: true, user_id: true },
 		});
+		await tx.$queryRaw`SELECT id FROM "events" WHERE id = ${ticket.event_id} FOR UPDATE`;
 		const event = await tx.events.findUniqueOrThrow({
 			where: { id: ticket.event_id },
-			select: { remaining_tickets: true },
+			select: { event_capacity: true, event_status: true },
 		});
 		let inventory: {
 			eventId: string;
 			remaining: number | null;
 			published: boolean;
 		} | null = null;
-		if (event.remaining_tickets !== null) {
-			const updatedEvent = await tx.events.update({
+		if (event.event_capacity !== null) {
+			const soldTickets = await tx.tickets.count({
+				where: {
+					event_id: ticket.event_id,
+					status: { not: ticket_status.cancelled },
+				},
+			});
+			const remaining = calculateRemainingTickets(event.event_capacity, soldTickets);
+			await tx.events.update({
 				where: { id: ticket.event_id },
-				data: { remaining_tickets: { increment: 1 } },
-				select: { remaining_tickets: true, event_status: true },
+				data: { remaining_tickets: remaining },
 			});
 			inventory = {
 				eventId: ticket.event_id,
-				remaining: updatedEvent.remaining_tickets,
-				published: updatedEvent.event_status === "published",
+				remaining,
+				published: event.event_status === "published",
 			};
 		}
 		return {

@@ -50,7 +50,6 @@ export const UsersToolbar = ({
 			/>
 
 			<div className="flex flex-wrap items-center gap-3">
-				{/* Role Filter Dropdown */}
 				<div className="flex items-center gap-2">
 					<span className="text-sm font-medium text-tertiary hidden sm:inline-block whitespace-nowrap">
 						{t("AdminUsers.filters.roleLabel")}
@@ -100,7 +99,6 @@ export const UsersToolbar = ({
 					</Dropdown>
 				</div>
 
-				{/* Status Filter Dropdown */}
 				<div className="flex items-center gap-2">
 					<span className="text-sm font-medium text-tertiary hidden sm:inline-block whitespace-nowrap">
 						{t("AdminUsers.filters.statusLabel")}

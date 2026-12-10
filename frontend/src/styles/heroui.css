@@ -1,12 +1,6 @@
-/*
-    HEROUI THEME INTEGRATION
-   -----------------------------------------------------------------------------
-*/
-
 :root,
 :root[data-theme="light"],
 :root[data-theme="dark"] {
-	/* Base & Surfaces */
 	--background: var(--ds-surface);
 	--foreground: var(--ds-text-default);
 	--muted: var(--ds-text-secondary);
@@ -20,7 +14,6 @@
 	--overlay-foreground: var(--ds-text-default);
 	--background-inverse: var(--ds-background-inverse);
 
-	/* Interactive & Controls */
 	--accent: var(--ds-background-primary);
 	--accent-hover: var(--ds-background-primary-hovered);
 	--accent-foreground: var(--ds-text-on-bold);
@@ -36,13 +29,11 @@
 	--segment: var(--ds-surface-raised);
 	--segment-foreground: var(--ds-text-default);
 
-	/* Form Fields */
 	--field-background: var(--ds-background-input);
 	--field-border: var(--ds-border-input);
 	--field-foreground: var(--ds-text-default);
 	--field-placeholder: var(--ds-text-tertiary);
 
-	/* Status */
 	--success: var(--ds-background-success);
 	--success-foreground: var(--ds-text-on-bold);
 	--success-soft: var(--ds-background-success-secondary);
@@ -57,13 +48,11 @@
 	--danger-soft: var(--ds-background-danger-secondary);
 	--danger-soft-foreground: var(--ds-text-danger);
 
-	/* Borders & Misc */
 	--border: var(--ds-border-default);
 	--separator: var(--ds-border-secondary);
 	--focus: var(--ds-border-focused);
 	--scrollbar: var(--ds-border-default);
 
-	/* Border Radius */
 	--radius: var(--radius-sm);
 	--field-radius: var(--radius-lg);
 }

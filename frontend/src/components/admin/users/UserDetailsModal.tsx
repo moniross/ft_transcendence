@@ -66,9 +66,9 @@ export const UserDetailsModal = ({ user, onClose, isCurrent }: UserDetailsModalP
 				<Modal.Dialog className="rounded-xl border-thin border-default bg-surface-overlay p-6 shadow-raised">
 					<Modal.CloseTrigger />
 					<Modal.Header className="flex flex-col gap-1 p-0 pb-4">
-						<h3 className="font-display text-xl font-bold text-default">
+						<Modal.Heading className="font-display text-xl font-bold text-default">
 							{t("AdminUsers.modals.viewTitle")}
-						</h3>
+						</Modal.Heading>
 						<p className="text-xs text-secondary">
 							{t("AdminUsers.modals.viewSubtitle")}
 						</p>

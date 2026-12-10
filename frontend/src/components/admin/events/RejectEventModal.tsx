@@ -65,10 +65,7 @@ export const RejectEventModal = ({
 					<AlertDialog.CloseTrigger />
 					<AlertDialog.Header>
 						<AlertDialog.Icon />
-						<AlertDialog.Heading
-							id="reject-dialog-title"
-							className="font-display text-lg font-bold text-default"
-						>
+						<AlertDialog.Heading className="font-display text-lg font-bold text-default">
 							{t("AdminEvents.rejectModalTitle")}
 						</AlertDialog.Heading>
 					</AlertDialog.Header>

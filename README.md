@@ -14,7 +14,7 @@ _This project has been created as part of the 42 curriculum by ariyad, mait-you,
 
 - **Docker Engine** `24+` & **Docker Compose** `v2.20+`
 - **GNU Make** `3.81+` & **OpenSSL** `1.1+` / `3.x`
-- **Node.js** `24+` & **npm** _(optional, for local lint/typecheck)_
+- **Node.js** `24+` & **npm** _(optional, for local typecheck)_
 - **Google Chrome** _(latest stable)_
 
 ### Setup & Run
@@ -27,11 +27,11 @@ _This project has been created as part of the 42 curriculum by ariyad, mait-you,
     ```
 
     Fill in all values in `.env` (see [.env.example](.env.example)):
-    - **Database:** `POSTGRES_PORT`, `POSTGRES_USER`, `POSTGRES_PASS`, `POSTGRES_DB`, `POSTGRES_EXPORTER_PASSWORD`, `DATABASE_URL`
+    - **Database:** `POSTGRES_PORT`, `POSTGRES_USER`, `POSTGRES_PASS`, `POSTGRES_DB`, `POSTGRES_EXPORTER_PASSWORD`, `DATABASE_URL` _(inside Docker Compose, `DATABASE_URL` must use host `postgres:5432`, not `localhost`, e.g. `postgresql://<user>:<pass>@postgres:5432/<db>`)_
     - **Seeded accounts:** `SEED_ADMIN_EMAIL`, `SEED_ORGANIZER_EMAIL`, `SEED_PASSWORD`
     - **Auth & OAuth:** `ACCESS_TOKEN_SECRET`, `REFRESH_TOKEN_SECRET`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_CLIENT_REDIRECT_URI=https://localhost:8443/api/auth/google/callback`
     - **Origins:** `VITE_API_URL=https://localhost:8443`, `FRONTEND_URL=https://localhost:8443`
-    - **Monitoring & Grafana:** `PROMETHEUS_URL`, `GRAFANA_ADMIN_USER`, `GRAFANA_ADMIN_PASSWORD`, `GRAFANA_SECRET_KEY`, `GF_SERVER_ROOT_URL` (`GRAFANA_ALERT_WEBHOOK_URL` optional)
+    - **Monitoring & Grafana:** `GRAFANA_ADMIN_USER`, `GRAFANA_ADMIN_PASSWORD`, `GRAFANA_SECRET_KEY`, plus optional overrides with Compose defaults: `PROMETHEUS_URL` (`http://prometheus:9090`), `GF_SERVER_ROOT_URL` (`https://localhost:8443/grafana/`), and `GRAFANA_ALERT_WEBHOOK_URL` (`http://nginx:8085/grafana-alerts`)
     - **Stripe (test mode):** `STRIPE_SECRET_KEY` (must start with `sk_test_`; leave `STRIPE_WEBHOOK_SECRET` empty in Docker — optional overrides: `STRIPE_WEBHOOK_SECRET_FILE`, `CHECKOUT_SWEEP_CUTOFF_MINUTES`, `CHECKOUT_SWEEP_CRON`)
 
 2. **Start the stack (single command):**
@@ -56,8 +56,8 @@ _This project has been created as part of the 42 curriculum by ariyad, mait-you,
 - `make down` / `make restart` / `make logs` / `make ps` — manage containers
 - `make clean` — remove containers and volumes (`docker compose down -v`)
 - `make fclean` — remove containers, volumes, images, and local TLS certs
-- `npm run lint` · `npm run format:check` · `npm run typecheck`
-- Backup & restore docs: [scripts/BACKUP.md](scripts/BACKUP.md), [scripts/RESTORE.md](scripts/RESTORE.md), [monitoring/README.md](monitoring/README.md)
+- `npm --prefix frontend run typecheck` · `npm --prefix backend run typecheck`
+- Backup & restore (via `db_maintenance`): `docker compose exec db_maintenance sh /scripts/backup.sh` · `docker compose exec db_maintenance sh /scripts/restore.sh <filename>.dump` ([scripts/backup.sh](scripts/backup.sh), [scripts/restore.sh](scripts/restore.sh))
 
 ---
 
@@ -165,8 +165,8 @@ Paid ticketing is core to an event platform. Integrating Stripe Checkout in test
 
 - **`mofouzi`:** Initialized the Express/PostgreSQL backend, led backend TypeScript & Prisma 7 migration/seeding, and built full-stack JWT auth/sessions (including Login/Register UI & Axios interceptors), Google OAuth 2.0, RBAC middleware, event CRUD & moderation lifecycle (Create/My Events & Admin Users/Events UIs), Dashboard layout, Privacy Policy & Terms of Service pages, validation alignment, and localized API error/category translations. _Key challenges & solutions:_ prevented admin self-lockout and privilege escalation via `ADMIN_PROTECTED` and self-action guards; standardized backend error codes so the frontend maps them cleanly across `en`/`fr`/`ar`.
 - **`mait-you`:** Set up the React/Vite/TypeScript frontend architecture & API client foundation, built the custom design system (10+ components & theme tokens), `en`/`fr`/`ar` i18n setup, full Arabic RTL mirroring, Discover/Event Details & Organizer Dashboard pages, and full-stack User Profile/preferences APIs, Organizer Applications, and image/PDF upload & management flows (validation, `sharp`/`pdf-lib`, preview, progress, deletion). _Key challenges & solutions:_ resolved design-token conflicts with HeroUI primitives across light/dark/RTL modes by mapping custom `--ds-*` tokens to HeroUI CSS variables (`heroui.css`) and logical layout rules; secured private organizer PDFs and unpublished event covers separately from public media using Express auth/ownership middleware (`authorizeApplicationPdf`, `authorizeEventCover`).
-- **`ariyad`:** Built full-stack ticketing & QR check-in (database tables/triggers, atomic bookings, `remaining_tickets`, My Tickets & scanner UI), Stripe Checkout/webhooks/sweep job, Socket.IO real-time rooms/inventory/notifications (backend engine & frontend client), advanced search/filtering/URL-synced pagination, and the Organizer Edit Event page. _Key challenges & solutions:_ prevented ticket overselling and deadlocks under concurrent bookings using PostgreSQL advisory and row-level locks; kept Socket.IO rooms and React Query caches consistent across reconnects and role/token refreshes by renewing tokens before refetching the user and dispatching targeted query invalidations per notification action.
-- **`muidbell`:** Built Docker Compose orchestration, `Makefile`, Nginx HTTPS/WS reverse proxy, linting/formatting setup, Prometheus & Grafana monitoring/dashboards/alerts (including 30-day uptime & secured access), application/Docker health checks, full-stack Admin Dashboard overview & Admin System Status (statistics/health APIs and UI pages), and automated PostgreSQL backup/restore scripts. _Key challenges & solutions:_ eliminated Nginx startup crashes on service restarts via dynamic Docker DNS resolution; avoided false `0%` error rates when targets are down by combining exporter/blackbox `up` checks in PromQL alerts; and verified disaster recovery end-to-end with an isolated restore script (`scripts/restore.sh`).
+- **`ariyad`:** Built full-stack ticketing & QR check-in (database schema/transactions, atomic bookings, `remaining_tickets`, My Tickets & scanner UI), Stripe Checkout/webhooks/sweep job, Socket.IO real-time rooms/inventory/notifications (backend engine & frontend client), advanced search/filtering/URL-synced pagination, and the Organizer Edit Event page. _Key challenges & solutions:_ prevented ticket overselling and deadlocks under concurrent bookings using PostgreSQL advisory and row-level locks; kept Socket.IO rooms and React Query caches consistent across reconnects and role/token refreshes by renewing tokens before refetching the user and dispatching targeted query invalidations per notification action.
+- **`muidbell`:** Built Docker Compose orchestration, `Makefile`, Nginx HTTPS/WS reverse proxy, Prometheus & Grafana monitoring/dashboards/alerts (including 30-day uptime & secured access), application/Docker health checks, full-stack Admin Dashboard overview & Admin System Status (statistics/health APIs and UI pages), and automated PostgreSQL backup/restore scripts. _Key challenges & solutions:_ eliminated Nginx startup crashes on service restarts via dynamic Docker DNS resolution; avoided false `0%` error rates when targets are down by guarding the Grafana dashboard 5xx error-rate panel with `up == 1` while Prometheus/Grafana alerts handle target downtime and no-data (`noDataState: Alerting`); and verified disaster recovery end-to-end with an isolated restore script (`scripts/restore.sh`).
 
 ---
 

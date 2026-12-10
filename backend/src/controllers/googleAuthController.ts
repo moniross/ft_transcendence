@@ -9,6 +9,7 @@ import { generateRefreshToken } from "../utils/jwt.js";
 import crypto from "crypto";
 import type { Request, Response } from "express";
 import type { User, AuthUserResponse } from "../types/user.types.js";
+import { AppError } from "../utils/errors.js";
 import { VALIDATION_LIMITS } from "../validations/globalValidation.js";
 
 interface GoogleTokenResponse {
@@ -97,21 +98,38 @@ async function fetchGoogleUserInfo(accessToken: string): Promise<GoogleUserInfo>
 		throw new Error("Failed to fetch Google profile");
 	}
 
-	if (!userInfoData.email || userInfoData.email_verified === false) {
-		throw new Error("Your Google account email is not verified");
+	if (typeof userInfoData.email !== "string" || userInfoData.email_verified !== true) {
+		throw new AppError(403, "Your Google account email is not verified", "email_not_verified");
 	}
-	return userInfoData;
+	const email = userInfoData.email.trim().toLowerCase();
+	if (!email) {
+		throw new AppError(403, "Your Google account email is not verified", "email_not_verified");
+	}
+	return { ...userInfoData, email };
 }
 
 async function findOrCreateGoogleUser(
 	userInfoData: GoogleUserInfo,
 ): Promise<User | AuthUserResponse> {
-	const { email, name, picture, sub } = userInfoData;
+	const email = userInfoData.email.trim().toLowerCase();
+	const { name, picture, sub } = userInfoData;
 	let user: User | AuthUserResponse | null = await findUserByGoogleID(sub);
 	if (!user) {
-		user = await findUserByEmail(email);
-	}
-	if (!user) {
+		const existingUser = await findUserByEmail(email);
+		if (existingUser) {
+			if (existingUser.hashed_password && !existingUser.google_id) {
+				throw new AppError(
+					409,
+					"Account registered with email and password. Please sign in with your email and password.",
+					"password_account_exists",
+				);
+			}
+			throw new AppError(
+				409,
+				"An account with this email already exists",
+				"email_already_registered",
+			);
+		}
 		const raw = name?.trim() || email.split("@")[0].trim();
 		let displayName = [...raw].slice(0, VALIDATION_LIMITS.DISPLAY_NAME_MAX).join("").trim();
 		if (displayName.length < VALIDATION_LIMITS.DISPLAY_NAME_MIN) {
@@ -172,6 +190,9 @@ async function googleCallback(req: Request, res: Response): Promise<void | Respo
 		});
 		return res.redirect(`${frontendUrl}/auth/callback`);
 	} catch (err: unknown) {
+		if (err instanceof AppError && err.code) {
+			return res.redirect(`${frontendUrl}/login?error=${encodeURIComponent(err.code)}`);
+		}
 		if (err instanceof Error) {
 			console.error(err.message);
 		}

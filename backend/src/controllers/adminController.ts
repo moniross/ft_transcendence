@@ -40,7 +40,6 @@ import {
 import type { Request, Response } from "express";
 import { optionalPaginationMeta } from "../utils/pagination.js";
 
-// Admin User Management and Moderation
 async function adminGetUsers(req: Request, res: Response) {
 	try {
 		const parsed = UserQuerySchema.safeParse(
@@ -257,8 +256,6 @@ async function adminDeleteUser(req: Request, res: Response) {
 		});
 	}
 }
-
-// Admin Event Management and Moderation
 
 async function adminGetEvents(req: Request, res: Response) {
 	try {

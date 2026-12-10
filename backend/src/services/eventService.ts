@@ -107,7 +107,6 @@ function buildEventWhere(query: EventQueryInput): Prisma.eventsWhereInput {
 		});
 	}
 
-	// isFree=true ignores price bounds; isFree=false restricts to paid events.
 	if (query.isFree === true) {
 		filters.push({ price: 0 });
 	} else {
@@ -253,15 +252,39 @@ async function removeCoverIfUnused(coverUrl: string | null | undefined): Promise
 		return;
 	}
 	try {
-		const referenced = await prisma.events.findFirst({
+		const referencedCount = await prisma.events.count({
 			where: { cover_path: coverUrl },
-			select: { id: true },
 		});
-		if (!referenced) {
+		if (referencedCount === 0) {
 			await removeImage(coverUrl, "cover");
 		}
 	} catch (err: unknown) {
 		console.error("Failed to check cover image references", err);
+	}
+}
+
+async function assertCoverAvailable(
+	db: Prisma.TransactionClient | typeof prisma,
+	coverPath: string | null | undefined,
+	excludeEventId?: string,
+): Promise<void> {
+	if (!coverPath) {
+		return;
+	}
+	const where: Prisma.eventsWhereInput = { cover_path: coverPath };
+	if (excludeEventId) {
+		where.id = { not: excludeEventId };
+	}
+	const existing = await db.events.findFirst({
+		where,
+		select: { id: true },
+	});
+	if (existing) {
+		throw new AppError(
+			403,
+			"Cover image is already assigned to another event",
+			"EVENT_COVER_IN_USE",
+		);
 	}
 }
 
@@ -284,6 +307,7 @@ async function createEventRecord({
 	organizerId,
 }: CreateEventParams): Promise<Event> {
 	try {
+		await assertCoverAvailable(prisma, coverPath);
 		const event = await prisma.events.create({
 			data: {
 				title,
@@ -366,8 +390,6 @@ async function updateEventRecord(
 			let capacityChanged = false;
 
 			if (data.eventCapacity !== undefined) {
-				// Decide against the locked row: a concurrent capacity edit may
-				// have committed since the pre-transaction read above.
 				const locked = await tx.$queryRaw<{ event_capacity: number | null }[]>`
 					SELECT e.event_capacity FROM "events" e WHERE e.id = ${id} FOR UPDATE`;
 				const lockedCapacity = locked[0]?.event_capacity ?? null;
@@ -388,6 +410,10 @@ async function updateEventRecord(
 						);
 					}
 				}
+			}
+
+			if (hasCoverChange && data.coverPath) {
+				await assertCoverAvailable(tx, data.coverPath, id);
 			}
 
 			const updatedEvent = await tx.events.update({
@@ -482,7 +508,7 @@ async function deleteEventRecord(
 			{ action: "event_deleted", eventTitle: current.title },
 			null,
 		);
-		await removeImage(deleted.cover_path, "cover");
+		await removeCoverIfUnused(deleted.cover_path);
 		emitAdminRefresh("events");
 		return { id: deleted.id };
 	} catch (err: unknown) {

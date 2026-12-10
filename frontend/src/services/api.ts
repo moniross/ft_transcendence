@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const api = axios.create({
-	baseURL: import.meta.env.VITE_API_URL,
+	baseURL: import.meta.env.VITE_API_URL ?? "",
 	withCredentials: true,
 });
 
@@ -9,8 +9,14 @@ let accessToken: string | null = null;
 
 let refreshPromise: Promise<string> | null = null;
 
+let onAuthFailure: (() => boolean) | null = null;
+
 export const setApiToken = (token: string | null) => {
 	accessToken = token;
+};
+
+export const setOnAuthFailure = (handler: (() => boolean) | null) => {
+	onAuthFailure = handler;
 };
 
 api.interceptors.request.use((config) => {
@@ -43,7 +49,7 @@ api.interceptors.response.use(
 				if (!refreshPromise) {
 					refreshPromise = axios
 						.post<{ accessToken: string }>(
-							`${import.meta.env.VITE_API_URL}/api/auth/refresh`,
+							`${import.meta.env.VITE_API_URL ?? ""}/api/auth/refresh`,
 							{},
 							{ withCredentials: true },
 						)
@@ -60,12 +66,21 @@ api.interceptors.response.use(
 				return api(originalRequest);
 			} catch (refreshError) {
 				setApiToken(null);
-				if (
+				const wasAuthenticated = onAuthFailure ? onAuthFailure() : false;
+				const isDeactivated =
 					axios.isAxiosError(refreshError) &&
 					refreshError.response?.status === 403 &&
-					refreshError.response?.data?.message?.toLowerCase().includes("deactivated")
-				) {
-					window.location.href = "/login?error=account_deactivated";
+					refreshError.response?.data?.message?.toLowerCase().includes("deactivated");
+				if (isDeactivated) {
+					localStorage.removeItem("eventra_has_session");
+					if (!window.location.pathname.startsWith("/login")) {
+						window.location.href = "/login?error=account_deactivated";
+					}
+				} else if (wasAuthenticated) {
+					const path = window.location.pathname;
+					if (!path.startsWith("/login") && !path.startsWith("/register")) {
+						window.location.href = "/login";
+					}
 				}
 				return Promise.reject(refreshError);
 			}
@@ -76,6 +91,10 @@ api.interceptors.response.use(
 			error.response?.data?.message?.toLowerCase().includes("deactivated")
 		) {
 			setApiToken(null);
+			if (onAuthFailure) {
+				onAuthFailure();
+			}
+			localStorage.removeItem("eventra_has_session");
 			if (!window.location.pathname.startsWith("/login")) {
 				window.location.href = "/login?error=account_deactivated";
 			}

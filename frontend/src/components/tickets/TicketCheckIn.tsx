@@ -63,7 +63,6 @@ export const TicketCheckIn = ({ className, showHeading = true }: TicketCheckInPr
 
 		const validation = getCheckInSchema(t).safeParse({ ticketCode: queryCode });
 		if (validation.success) {
-			// URL changes are external input; apply each arrival to the controlled field.
 			// eslint-disable-next-line react-hooks/set-state-in-effect
 			setCode(validation.data.ticketCode);
 			setFieldError(null);

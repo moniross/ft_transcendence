@@ -49,7 +49,7 @@ export const HomeHero = ({ event, loading, error, onRetry, search }: HomeHeroPro
 						{t("Navbar.brandName")}
 					</Chip>
 
-					<h1 className="wrap-anywhere font-display text-7xl leading-tight font-bold tracking-tight text-default rtl:tracking-normal">
+					<h1 className="wrap-anywhere font-display text-4xl leading-tight font-bold tracking-tight text-default rtl:tracking-normal sm:text-7xl">
 						{t("HomeHero.titleStart")}{" "}
 						<span className="text-primary">{t("HomeHero.titleEmphasis")}</span>
 						{titleEnd && ` ${titleEnd}`}

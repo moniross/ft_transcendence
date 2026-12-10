@@ -10,8 +10,6 @@ const adapter = new PrismaPg({
 	query_timeout: 5000,
 });
 
-// $extends changes the generated method types, which makes the client incompatible
-// with Prisma.TransactionClient, so only the added paginate method is surfaced here.
 type PaginatedPrismaClient = PrismaClient & {
 	events: PrismaClient["events"] & { paginate: typeof paginate };
 	tickets: PrismaClient["tickets"] & { paginate: typeof paginate };

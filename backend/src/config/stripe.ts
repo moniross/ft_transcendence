@@ -12,14 +12,11 @@ function testSecretKey(): string | undefined {
 	return secretKey && secretKey.startsWith(TEST_KEY_PREFIX) ? secretKey : undefined;
 }
 
-// Constructed on first use so the rest of the API can boot without a Stripe key.
 export function getStripe(): Stripe {
 	const secretKey = testSecretKey();
 	if (!secretKey) {
 		throw new AppError(503, "Payments are not configured", "PAYMENTS_NOT_CONFIGURED");
 	}
-	// Bounded so a hung call cannot outlive the window in which a ticket row is
-	// considered "starting" and gets released by another request.
 	client ??= new Stripe(secretKey, { timeout: 15_000, maxNetworkRetries: 1 });
 	return client;
 }
@@ -29,6 +26,5 @@ export function isStripeConfigured(): boolean {
 }
 
 export function toMinorUnits(amount: Prisma.Decimal | string | number): number {
-	// MAD is a two-decimal currency.
 	return Math.round(Number(amount) * 100);
 }

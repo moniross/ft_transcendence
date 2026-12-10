@@ -50,7 +50,7 @@ export const MyTickets = () => {
 
 	useEffect(() => {
 		if (meta.totalPages > 0 && page > meta.totalPages) {
-			// eslint-disable-next-line react-hooks/set-state-in-effect -- recover a stale page after the server reports fewer pages
+			// eslint-disable-next-line react-hooks/set-state-in-effect
 			setPage(meta.totalPages);
 		}
 	}, [meta.totalPages, page]);

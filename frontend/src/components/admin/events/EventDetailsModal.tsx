@@ -48,9 +48,9 @@ export const EventDetailsModal = ({ event, onClose }: EventDetailsModalProps) =>
 								</span>
 							)}
 						</div>
-						<h3 className="mt-1 wrap-anywhere font-display text-xl font-bold text-default">
+						<Modal.Heading className="mt-1 wrap-anywhere font-display text-xl font-bold text-default">
 							{event.title}
-						</h3>
+						</Modal.Heading>
 					</Modal.Header>
 
 					<Modal.Body className="flex flex-col gap-5 p-0 py-2">

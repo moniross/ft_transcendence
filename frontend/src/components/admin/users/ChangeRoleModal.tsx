@@ -40,10 +40,7 @@ export const ChangeRoleModal = ({ user, isUpdating, onClose, onConfirm }: Change
 					<AlertDialog.CloseTrigger />
 					<AlertDialog.Header>
 						<AlertDialog.Icon />
-						<AlertDialog.Heading
-							id="change-role-title"
-							className="font-display text-lg font-bold text-default"
-						>
+						<AlertDialog.Heading className="font-display text-lg font-bold text-default">
 							{t("AdminUsers.modals.changeRoleTitle")}
 						</AlertDialog.Heading>
 					</AlertDialog.Header>

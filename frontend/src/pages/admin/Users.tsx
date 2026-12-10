@@ -104,7 +104,6 @@ export const Users = () => {
 				setTotalPages(data.totalPages);
 				setTotalUsers(data.totalUsers);
 				if (data.totalPages > 0 && currentPage > data.totalPages) {
-					// Clamp through the synced page state instead of a full rehydrate.
 					setSearchParamsRef.current(
 						(current) => {
 							const next = new URLSearchParams(current);

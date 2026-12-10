@@ -35,8 +35,8 @@ const getTabFilters = (tab: EventTab, categoryId?: string): EventFilters => {
 
 	return {
 		upcoming: true,
-		from: from.toISOString(), // UTC, ending with Z
-		to: to.toISOString(), // UTC, ending with Z
+		from: from.toISOString(),
+		to: to.toISOString(),
 		categoryId,
 		sort: "start_date:asc",
 	};
@@ -96,7 +96,6 @@ export const HomeEventTabs = ({
 		}
 	}, [loading, onFirstSettled]);
 
-	// Out-of-range pages (e.g. a shared ?page=5 link) must fall back to the last page.
 	useEffect(() => {
 		if (pagination.totalPages > 0 && page > pagination.totalPages) {
 			onPageChange(pagination.totalPages);

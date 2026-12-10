@@ -146,6 +146,13 @@ async function createEvent(req: Request, res: Response) {
 		const newEvent = await createEventRecord(eventData);
 		res.status(201).json({ status: "success", data: newEvent });
 	} catch (err: unknown) {
+		if (err instanceof AppError) {
+			return res.status(err.statusCode).json({
+				status: "error",
+				...(err.code && { code: err.code }),
+				message: err.message,
+			});
+		}
 		if (err instanceof Error) {
 			console.error(err.message);
 		}
@@ -235,6 +242,13 @@ async function updateEvent(req: Request, res: Response) {
 		const newEvent = await updateEventRecord(parsedId.data, parsedData.data, req.user!.id);
 		res.status(200).json({ status: "success", data: newEvent });
 	} catch (err: unknown) {
+		if (err instanceof AppError) {
+			return res.status(err.statusCode).json({
+				status: "error",
+				...(err.code && { code: err.code }),
+				message: err.message,
+			});
+		}
 		if (err instanceof Error) {
 			console.error(err.message);
 		}

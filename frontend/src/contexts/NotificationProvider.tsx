@@ -54,8 +54,6 @@ const ADMIN_ACTIONS = new Set<NotificationAction>([
 	"application_withdrawn",
 ]);
 
-// A new role is baked into the JWT, so the session has to be renewed: the
-// token is refreshed first, then the authoritative user is read back.
 const ROLE_REFRESH_ACTIONS = new Set<NotificationAction>(["role_changed", "application_approved"]);
 
 const invalidateForAction = (

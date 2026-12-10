@@ -19,7 +19,6 @@ async function main() {
 	}
 	const hashedPassword = await bcrypt.hash(password, 10);
 
-	// 1. Seed Users
 	const users: Prisma.usersCreateInput[] = [
 		{
 			email: adminEmail,
@@ -41,7 +40,6 @@ async function main() {
 	}
 	console.log(`Seeded ${users.length} users`);
 
-	// 2. Seed Categories
 	const categories: Prisma.categoriesCreateInput[] = [
 		{
 			categorie_name: "Tech & Coding",
@@ -84,7 +82,6 @@ async function main() {
 		}
 		return category.id;
 	};
-	// 3. Seed Events
 	const events: Prisma.eventsUncheckedCreateInput[] = [
 		{
 			title: "1337 Hackathon",
@@ -748,9 +745,6 @@ async function main() {
 	}
 	console.log(`Seeded ${events.length} events`);
 
-	// The remaining_tickets literals above are display values with no tickets
-	// behind them, so the first capacity edit hands back phantom seats. Recompute
-	// from the rows that actually exist.
 	await prisma.$executeRaw`
 		UPDATE events e
 		SET remaining_tickets = GREATEST(

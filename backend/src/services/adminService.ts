@@ -15,7 +15,7 @@ import {
 	notifyEventChange,
 	notifyUser,
 } from "./notificationsService.js";
-import { deleteEventRecord } from "./eventService.js";
+import { deleteEventRecord, removeCoverIfUnused } from "./eventService.js";
 import {
 	disconnectUser,
 	emitAdminRefresh,
@@ -269,7 +269,7 @@ async function publishUserDeletion(
 
 	await removeImage(snapshot.avatar_path, "avatar");
 	for (const event of snapshot.events) {
-		await removeImage(event.cover_path, "cover");
+		await removeCoverIfUnused(event.cover_path);
 	}
 	for (const application of snapshot.organizer_applications) {
 		await removePdf(application.document_path);
@@ -290,12 +290,7 @@ async function adminDeleteUserById(
 	let deletion: Deletion;
 	try {
 		deletion = await prisma.$transaction(async (tx) => {
-			// Serialize with the booking paths on the same per-user advisory lock,
-			// then pin the user row before the snapshot so a concurrent booking,
-			// event or application cannot commit between snapshot and delete.
 			const lockKey = id.toLowerCase();
-			// Some transaction adapters do not expose raw SQL; when they do, take
-			// the locks, otherwise the delete still proceeds.
 			if (typeof tx.$queryRaw === "function") {
 				await tx.$queryRaw`SELECT pg_advisory_xact_lock(hashtext(${lockKey}))::text AS lock`;
 				await tx.$queryRaw`SELECT id FROM "users" WHERE id = ${id} FOR UPDATE`;
@@ -339,9 +334,6 @@ async function adminDeleteUserById(
 				select: { id: true },
 			});
 
-			// Events owned by the deleted user are cascade-deleted with it; they
-			// are neither locked, recounted nor broadcast. Unique and sorted so
-			// concurrent deletions take the row locks in the same order.
 			const affectedEventIds = [
 				...new Set(
 					snapshot.tickets
@@ -390,8 +382,6 @@ async function adminDeleteUserById(
 						data: { remaining_tickets: remaining },
 					});
 				}
-				// Unlimited-capacity events still need their organizer notified,
-				// even though there is no inventory to rewrite or broadcast.
 				affected.push({
 					eventId: event.id,
 					remaining,
@@ -422,8 +412,6 @@ async function adminDeleteUserById(
 	await publishUserDeletion(deletion, actorId);
 	return deletion.user;
 }
-
-// Admin Event Management and Moderation
 
 export interface AdminEventDetail extends Event {
 	categories?: {
@@ -929,9 +917,6 @@ async function adminApproveOrganizerApplication(id: string) {
 	let result: Approval | "NOT_PENDING" | null;
 	try {
 		result = await prisma.$transaction(async (tx) => {
-			// Take the same per-user advisory lock and user row lock as the delete
-			// path before touching organizer_applications, so both serialize on the
-			// applicant's user row in the same order.
 			const target = await tx.organizer_applications.findUnique({
 				where: { id },
 				select: { user_id: true },

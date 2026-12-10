@@ -22,7 +22,6 @@ export const DataToolbar = ({
 
 	return (
 		<div className="mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-3 md:gap-6 rounded-xl border-thin border-default bg-surface-raised p-4 shadow-sm">
-			{/* Search Input */}
 			<SearchField
 				placeholder={t("DataToolbar.searchPlaceholder")}
 				value={searchQuery}
@@ -34,7 +33,6 @@ export const DataToolbar = ({
 				size="lg"
 			/>
 
-			{/* Sort Dropdown */}
 			<div className="flex items-center gap-2">
 				<span className="text-xs font-medium text-tertiary hidden sm:inline-block whitespace-nowrap">
 					{t("DataToolbar.sortBy")}

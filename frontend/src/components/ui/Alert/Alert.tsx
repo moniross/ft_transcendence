@@ -33,7 +33,6 @@ export const Alert = ({
 	const status = statusMap[variant];
 	const styles = alertStyles({ variant, radius });
 
-	// TODO: Handle action placement below the message on mobile and beside it at sm and above.
 	return (
 		<HeroAlert {...props} status={status} className={styles.base({ className })}>
 			{icon !== false && (

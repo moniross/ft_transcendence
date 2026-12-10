@@ -1,4 +1,4 @@
-import { type ReactNode, useCallback, useRef, useState } from "react";
+import { type ReactNode, useCallback, useEffect, useRef, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 
 import { useSessionRestore } from "@/hooks/auth/useSessionRestore";
@@ -6,7 +6,7 @@ import { logoutUser } from "@/services/authService";
 import type { MeUser, UpdatedUserFields } from "@/types";
 
 import { AuthContext } from "./AuthContext";
-import { setApiToken } from "@/services/api";
+import { setApiToken, setOnAuthFailure } from "@/services/api";
 
 export function AuthProvider({ children }: { children: ReactNode }) {
 	const queryClient = useQueryClient();
@@ -18,9 +18,29 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 	const activeSessionIdRef = useRef<number | null>(null);
 	const previousUserIdRef = useRef<string | null>(null);
 
-	const dropOrganizerEvents = () => {
-		queryClient.removeQueries({ queryKey: ["events", "organizer"] });
-	};
+	const clearAuthState = useCallback(() => {
+		activeSessionIdRef.current = null;
+		previousUserIdRef.current = null;
+		setSessionId(null);
+		setUser(null);
+		setAccessToken(null);
+		setApiToken(null);
+		queryClient.clear();
+		localStorage.removeItem("eventra_has_session");
+	}, [queryClient]);
+
+	useEffect(() => {
+		setOnAuthFailure(() => {
+			if (activeSessionIdRef.current === null) {
+				return false;
+			}
+			clearAuthState();
+			return true;
+		});
+		return () => {
+			setOnAuthFailure(null);
+		};
+	}, [clearAuthState]);
 
 	const updateAccessToken = useCallback((token: string) => {
 		if (activeSessionIdRef.current === null) {
@@ -32,10 +52,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 	}, []);
 
 	const login = (u: MeUser, token: string) => {
-		// A direct account switch must not leave the previous organizer's
-		// private events in the cache.
 		if (previousUserIdRef.current && previousUserIdRef.current !== u.id) {
-			dropOrganizerEvents();
+			queryClient.clear();
 		}
 		previousUserIdRef.current = u.id;
 		const nextSessionId = ++sessionCounterRef.current;
@@ -52,16 +70,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 		try {
 			await logoutUser();
 		} catch {
-			// Ignore backend failure
 		} finally {
-			activeSessionIdRef.current = null;
-			previousUserIdRef.current = null;
-			setSessionId(null);
-			setUser(null);
-			setAccessToken(null);
-			setApiToken(null);
-			dropOrganizerEvents();
-			localStorage.removeItem("eventra_has_session");
+			clearAuthState();
 		}
 	};
 

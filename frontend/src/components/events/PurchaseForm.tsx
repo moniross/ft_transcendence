@@ -106,8 +106,6 @@ export const PurchaseForm = ({
 				if (status !== 425 || attempt >= CHECKOUT_RETRY_LIMIT) {
 					throw error;
 				}
-				// The ticket is written before its Stripe session so the id can be
-				// the idempotency key. Wait for that gap to close, then resume.
 				await new Promise((resolve) =>
 					setTimeout(resolve, CHECKOUT_RETRY_DELAY_MS * (attempt + 1)),
 				);

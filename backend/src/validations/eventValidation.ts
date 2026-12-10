@@ -1,5 +1,8 @@
 import { z } from "zod";
 import { uuidSchema, VALIDATION_LIMITS } from "./globalValidation.js";
+import { uploadedImageUrlSchema } from "./imageValidation.js";
+
+const eventCoverUrlSchema = uploadedImageUrlSchema("events");
 
 export const EVENT_STATUS = [
 	"draft",
@@ -110,7 +113,8 @@ const baseEventSchema = z.object({
 	coverPath: z
 		.string()
 		.trim()
-		.refine((val) => !val || val.startsWith("/api/uploads/events/"), {
+		.max(255, "Cover path must be less than 255 characters")
+		.refine((val) => !val || eventCoverUrlSchema.safeParse(val).success, {
 			message: "Invalid image URL or upload path",
 		})
 		.optional()

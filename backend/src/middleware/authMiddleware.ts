@@ -69,7 +69,6 @@ async function optionalAuthenticateUser(
 				req.user = { ...payload, role: user.user_role };
 			}
 		} catch {
-			// Ignore invalid or expired token
 		}
 	}
 	next();

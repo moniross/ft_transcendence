@@ -30,18 +30,14 @@ export const TicketQrModal = ({ ticket, onClose }: TicketQrModalProps) => {
 			<Modal.Container placement="center" size="sm">
 				<Modal.Dialog aria-label={t("MyTickets.qrTitle")}>
 					<Modal.Header className="flex flex-col items-start gap-1">
-						<h2
-							id="ticket-qr-modal-title"
-							className="text-lg font-semibold text-default"
-						>
+						<Modal.Heading className="text-lg font-semibold text-default">
 							{t("MyTickets.qrTitle")}
-						</h2>
+						</Modal.Heading>
 						{ticket && <p className="text-sm text-secondary">{ticket.events.title}</p>}
 					</Modal.Header>
 					<Modal.Body className="flex flex-col items-center gap-4">
 						{ticket && (
 							<>
-								{/* Keep a light background and dark token foreground for scanning in every theme. */}
 								<QRCodeSVG
 									className="rounded-md"
 									value={checkInUrl}

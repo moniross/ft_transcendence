@@ -99,9 +99,6 @@ async function updateTicketById(ticketId: string, userId: string, new_status: ti
 			null;
 
 		if (new_status === ticket_status.cancelled) {
-			// Lock the event before counting (tickets were locked first by the
-			// conditional update above), so no booking can slip between the
-			// count and the write.
 			await db.$queryRaw`SELECT id FROM "events" WHERE id = ${ticket.event_id} FOR UPDATE`;
 			const event = await db.events.findUniqueOrThrow({
 				where: { id: ticket.event_id },
@@ -170,8 +167,6 @@ async function updateTicketById(ticketId: string, userId: string, new_status: ti
 async function createTicketRecord(ticketData: ticketPurchaseForm, userId: string) {
 	const { ticket, eventId, organizerId, remaining, eventStatus } = await prisma.$transaction(
 		async (tx) => {
-			// Same per-user advisory lock as checkout and user deletion, taken
-			// before any events/users row lock so the lock order never inverts.
 			await tx.$queryRaw`SELECT pg_advisory_xact_lock(hashtext(${userId.toLowerCase()}))::text AS lock`;
 			const event = await tx.events.findUnique({ where: { id: ticketData.eventId } });
 			if (!event) {

@@ -1,13 +1,17 @@
 import type { TFunction } from "i18next";
 import { z } from "zod";
+import { uuidSchema } from "./globalValidation";
 
 export const getCheckInSchema = (t: TFunction) =>
 	z.object({
 		ticketCode: z
 			.string()
 			.trim()
-			.regex(
-				/^tck_[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/,
+			.refine(
+				(val) =>
+					val.startsWith("tck_") &&
+					val === val.toLowerCase() &&
+					uuidSchema.safeParse(val.slice(4)).success,
 				t("CheckIn.invalidCode"),
 			),
 	});

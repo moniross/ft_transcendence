@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
+import { z } from "zod";
 
 import { toDateTimeLocal } from "@/utils/formatDate";
 import { readEnumParam, setOrDeleteParam } from "@/utils/searchParams";
@@ -59,13 +60,13 @@ const clampPrice = (value: number | undefined) => {
 
 const sliceFilterText = (value: string | null) => (value ?? "").slice(0, MAX_FILTER_TEXT_LENGTH);
 
-const LOCAL_DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
+const localDateSchema = z.iso.date();
 
 const toLocalDateInput = (value: string | null) => {
 	if (!value) {
 		return undefined;
 	}
-	if (LOCAL_DATE_PATTERN.test(value)) {
+	if (localDateSchema.safeParse(value).success) {
 		return value;
 	}
 	return toDateTimeLocal(value).split("T")[0] || undefined;

@@ -17,8 +17,6 @@ export const useOrganizerEvents = () => {
 	const { t } = useTranslation();
 	const { user } = useAuth();
 	const userId = user?.id ?? null;
-	// Scope the cache by user so a logout or account switch can never leak one
-	// organizer's private events to another.
 	const queryKey = ["events", "organizer", userId] as const;
 	const queryClient = useQueryClient();
 	const {
@@ -39,8 +37,6 @@ export const useOrganizerEvents = () => {
 		void refetchEvents();
 	};
 	const events = data ?? [];
-	// Inventory pushes patch this same query, so the list and any open details
-	// modal stay in sync without a separate local overlay.
 	const setEvents = (update: (previous: OrganizerEvent[]) => OrganizerEvent[]) => {
 		if (!userId) {
 			return;

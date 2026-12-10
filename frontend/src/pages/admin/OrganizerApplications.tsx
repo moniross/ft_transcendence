@@ -53,7 +53,6 @@ export const OrganizerApplications = () => {
 					return;
 				}
 				setApplications(data);
-				// A live refresh can shrink the list below the current page.
 				setCurrentPage((page) =>
 					Math.min(page, Math.max(Math.ceil(data.length / limit), 1)),
 				);

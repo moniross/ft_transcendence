@@ -64,7 +64,6 @@ export const UsersTable = ({
 			skeletonClassName="h-16 min-w-full bg-surface-raised"
 			onRetry={onRetry}
 		>
-			{/* Desktop Table View */}
 			<div className="hidden md:block">
 				<Table>
 					<Table.ScrollContainer>
@@ -88,7 +87,6 @@ export const UsersTable = ({
 
 									return (
 										<Table.Row key={user.id}>
-											{/* User Column */}
 											<Table.Cell className="font-medium">
 												<div className="flex items-center gap-3">
 													<Avatar
@@ -118,7 +116,6 @@ export const UsersTable = ({
 												</div>
 											</Table.Cell>
 
-											{/* Role Column */}
 											<Table.Cell>
 												<Chip
 													color={
@@ -131,7 +128,6 @@ export const UsersTable = ({
 												</Chip>
 											</Table.Cell>
 
-											{/* Status Column */}
 											<Table.Cell>
 												<Chip
 													color={user.is_active ? "success" : "danger"}
@@ -144,12 +140,10 @@ export const UsersTable = ({
 												</Chip>
 											</Table.Cell>
 
-											{/* Email Column */}
 											<Table.Cell className="text-secondary text-sm">
 												{user.email}
 											</Table.Cell>
 
-											{/* Actions Column */}
 											<Table.Cell>
 												<UserActionButtons
 													user={user}
@@ -169,7 +163,6 @@ export const UsersTable = ({
 				</Table>
 			</div>
 
-			{/* Mobile Card View */}
 			<div className="flex flex-col gap-3 md:hidden">
 				{users.map((user) => (
 					<UserCard

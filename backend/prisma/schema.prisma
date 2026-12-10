@@ -1,7 +1,7 @@
 generator client {
   provider        = "prisma-client-js"
   output          = "../node_modules/.prisma/client"
-  previewFeatures = ["partialIndexes"] // Enables the conditional unique index that prevents duplicate applications
+  previewFeatures = ["partialIndexes"]
 }
 
 datasource db {

@@ -1,10 +1,4 @@
-/*
-    TAILWIND UTILITY MAPPING
-   -----------------------------------------------------------------------------
-*/
-
 @theme inline {
-	/* Text */
 	--text-color-default: var(--ds-text-default);
 	--text-color-secondary: var(--ds-text-secondary);
 	--text-color-tertiary: var(--ds-text-tertiary);
@@ -19,7 +13,6 @@
 	--text-color-on-highlight: var(--ds-text-on-highlight);
 	--text-color-inverse: var(--ds-text-inverse);
 
-	/* Icons */
 	--text-color-icon: var(--ds-text-default);
 	--text-color-icon-secondary: var(--ds-text-secondary);
 	--text-color-icon-disabled: var(--ds-text-disabled);
@@ -32,7 +25,6 @@
 	--text-color-icon-on-highlight: var(--ds-text-on-highlight);
 	--text-color-icon-inverse: var(--ds-text-inverse);
 
-	/* Surfaces */
 	--background-color-surface: var(--ds-surface);
 	--background-color-surface-hovered: var(--ds-surface-hovered);
 	--background-color-surface-sunken: var(--ds-surface-sunken);
@@ -40,20 +32,17 @@
 	--background-color-surface-raised-hovered: var(--ds-surface-raised-hovered);
 	--background-color-surface-overlay: var(--ds-surface-overlay);
 
-	/* Backgrounds — neutral */
 	--background-color-neutral: var(--ds-background-neutral);
 	--background-color-neutral-secondary-hovered: var(--ds-background-neutral-secondary-hovered);
 	--background-color-neutral-secondary-pressed: var(--ds-background-neutral-secondary-pressed);
 	--background-color-neutral-bold: var(--ds-background-neutral-bold);
 
-	/* Backgrounds — primary */
 	--background-color-primary: var(--ds-background-primary);
 	--background-color-primary-hovered: var(--ds-background-primary-hovered);
 	--background-color-primary-pressed: var(--ds-background-primary-pressed);
 	--background-color-primary-secondary: var(--ds-background-primary-secondary);
 	--background-color-primary-secondary-hovered: var(--ds-background-primary-secondary-hovered);
 
-	/* Backgrounds — highlight (coral accent) */
 	--background-color-highlight: var(--ds-background-highlight);
 	--background-color-highlight-hovered: var(--ds-background-highlight-hovered);
 	--background-color-highlight-pressed: var(--ds-background-highlight-pressed);
@@ -62,11 +51,9 @@
 		--ds-background-highlight-secondary-hovered
 	);
 
-	/* Backgrounds — inverse (opposite theme) */
 	--background-color-inverse: var(--ds-background-inverse);
 	--background-color-inverse-hovered: var(--ds-background-inverse-hovered);
 
-	/* Backgrounds — status */
 	--background-color-success: var(--ds-background-success);
 	--background-color-success-secondary: var(--ds-background-success-secondary);
 	--background-color-warning: var(--ds-background-warning);
@@ -76,13 +63,11 @@
 	--background-color-danger-pressed: var(--ds-background-danger-pressed);
 	--background-color-danger-secondary: var(--ds-background-danger-secondary);
 
-	/* Backgrounds — form & state */
 	--background-color-input: var(--ds-background-input);
 	--background-color-input-hovered: var(--ds-background-input-hovered);
 	--background-color-disabled: var(--ds-background-disabled);
 	--background-color-blanket: var(--ds-blanket);
 
-	/* Borders & Focus */
 	--border-color-secondary: var(--ds-border-secondary);
 	--border-color-default: var(--ds-border-default);
 	--border-color-input: var(--ds-border-input);
@@ -96,7 +81,6 @@
 	--border-color-inverse: var(--ds-border-inverse);
 	--ring-color-focused: var(--ds-border-focused);
 
-	/* Shadows → shadow-raised · shadow-overflow · shadow-overlay */
 	--shadow-raised: var(--ds-shadow-raised);
 	--shadow-overflow: var(--ds-shadow-overflow);
 	--shadow-overlay: var(--ds-shadow-overlay);

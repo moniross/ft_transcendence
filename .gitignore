@@ -7,21 +7,17 @@ __pycache__/
 venv/
 .DS_Store
 
-# Secrets: only the example file is tracked
 .env
 .env.*
 !.env.example
 nginx/ssl/*
 
-# Local Compose overrides
 compose.override.yaml
 
-# Shared editor settings stay tracked; anything else in .vscode/ may carry local secrets
 .vscode/*
 !.vscode/extensions.json
 !.vscode/settings.json
 
-# Local AI and tool state
 .claude/
 CLAUDE.md
 .agents/

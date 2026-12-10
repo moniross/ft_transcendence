@@ -21,8 +21,6 @@ const logSocketError = (context: string, error: unknown) => {
 	console.error(`[socket] ${context}: ${error}`);
 };
 
-// Adapters may return a promise as well as throw synchronously. Neither may
-// turn an already-committed write into a failed request.
 const catchAsync = (result: unknown) => {
 	if (result && typeof (result as Promise<unknown>).catch === "function") {
 		void (result as Promise<unknown>).catch((error: unknown) =>
@@ -51,13 +49,9 @@ const publishedEventFor = async (payload: unknown) => {
 };
 
 const options = {
-	connectionStateRecovery: {
-		maxDisconnectionDuration: 5 * 60 * 1000, // 5min
-		skipMiddlewares: false,
-	},
 	cors: {
 		origin: process.env.FRONTEND_URL || "https://localhost:8443",
-		credentials: true, // withCredentials option needed in frontend
+		credentials: true,
 		methods: ["GET", "POST", "DELETE", "PUT", "PATCH"],
 		allowedHeaders: ["Content-Type", "Authorization"],
 	},
@@ -71,24 +65,6 @@ export function initSocket(server: Server) {
 	io.use(authenticateSocketUser);
 
 	io.on("connection", async (socket) => {
-		// The client re-subscribes every wanted room on each connect, so drop
-		// event rooms restored by connection-state recovery.
-		if (socket.recovered) {
-			for (const room of [...socket.rooms]) {
-				if (room.startsWith("event:")) {
-					try {
-						void Promise.resolve(socket.leave(room)).catch((error) =>
-							logSocketError("failed to leave restored event room", error),
-						);
-					} catch (error) {
-						logSocketError("failed to leave restored event room", error);
-					}
-				}
-			}
-		}
-
-		// A subscribe that is still awaiting its lookup must not join after a
-		// later unsubscribe (or a disconnect) for the same event.
 		let generation = 0;
 		const subscriptions = new Map<string, number>();
 
@@ -97,8 +73,6 @@ export function initSocket(server: Server) {
 			if (owned) {
 				subscriptions.delete(key);
 			}
-			// A superseded handler may have joined the room before this lookup
-			// found the event gone or failed, so drop it when this handler still owns it.
 			if (owned && !socket.disconnected) {
 				try {
 					await socket.leave(`event:${key}`);
@@ -116,8 +90,6 @@ export function initSocket(server: Server) {
 			}
 			const current = ++generation;
 			subscriptions.set(key, current);
-			// Supersede is per room: another event's subscribe/unsubscribe must not
-			// cancel this lookup.
 			const superseded = () => socket.disconnected || subscriptions.get(key) !== current;
 			try {
 				const event = await publishedEventFor(payload);
@@ -135,8 +107,6 @@ export function initSocket(server: Server) {
 					return;
 				}
 				await socket.join(`event:${event.id}`);
-				// An unsubscribe (or newer subscribe) may have arrived while the
-				// adapter was joining. Only leave when nothing newer owns the room.
 				if (superseded()) {
 					if (socket.disconnected || !subscriptions.has(key)) {
 						await socket.leave(`event:${event.id}`);
@@ -177,9 +147,6 @@ export function initSocket(server: Server) {
 			console.log(`${socket.id} disconnected because: ${reason}`);
 		});
 
-		// Room membership is attached after the listeners so an early subscribe
-		// is never dropped. A non-admin must never keep the privileged room, so
-		// that leave happens first among the awaited steps.
 		try {
 			if (socket.data.role === "ADMIN") {
 				await socket.join("role:admin");
@@ -259,7 +226,6 @@ export function emitEventInventory(eventId: string, remaining: number | null) {
 	);
 }
 
-/** Keeps already-connected sockets in sync when a user's admin role changes. */
 export function syncAdminRoom(userId: string, isAdmin: boolean) {
 	return runOnIo("admin room sync failed", (server) => {
 		const room = server.in(`user:${userId}`);

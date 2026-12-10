@@ -33,16 +33,12 @@ interface SubscribeAck {
 type RoomActiveHandler = () => void;
 
 interface EventRoom {
-	/** Number of components watching the room. */
 	count: number;
-	/** Reference count per active callback, so the same handler can subscribe twice. */
 	activeHandlers: Map<RoomActiveHandler, number>;
-	/** Incremented on every subscribe (including re-joins) to identify acks. */
 	generation: number;
 	active: boolean;
 }
 
-/** Only these rejections are permanent; everything else is worth a reconnect retry. */
 const PERMANENT_SUBSCRIBE_ERRORS = new Set(["Event is not available", "Invalid event id"]);
 const AUTH_ERROR_CODES = new Set(["TOKEN_INVALID", "TOKEN_MISSING", "USER_INACTIVE", "AUTH_ERROR"]);
 const NOTIFICATION_EVENTS = [
@@ -59,9 +55,6 @@ let sessionGeneration = 0;
 let refreshPromise: Promise<string | null> | null = null;
 let onTokenRefreshed: ((token: string) => boolean) | null = null;
 let latestToken: string | null = null;
-// Event rooms the client wants to be in. Rooms live on the server per
-// connection, so they are re-joined after every (re)connect. Ids are
-// lowercased: that is the key the server uses.
 const activeEventRooms = new Map<string, EventRoom>();
 
 const setSocketState = (next: SocketState) => {
@@ -74,7 +67,6 @@ const setSocketState = (next: SocketState) => {
 
 const roomKey = (eventId: string) => eventId.toLowerCase();
 
-/** A disconnect invalidates every room's active state until the re-join acks. */
 const resetActiveEventRooms = () => {
 	activeEventRooms.forEach((room) => {
 		room.active = false;
@@ -88,12 +80,10 @@ const subscribe = (eventId: string) => {
 	}
 	const generation = ++room.generation;
 	socket.emit("event:subscribe", { eventId }, (response: SubscribeAck) => {
-		// An ack from an earlier subscribe must never affect a newer room.
 		if (!response || activeEventRooms.get(eventId) !== room || room.generation !== generation) {
 			return;
 		}
 		if (response.ok !== true) {
-			// Transient failures keep the room so the next reconnect re-joins it.
 			if (response.error && PERMANENT_SUBSCRIBE_ERRORS.has(response.error)) {
 				activeEventRooms.delete(eventId);
 			}
@@ -118,8 +108,6 @@ const subscribeToEvent = (eventId: string, onActive?: RoomActiveHandler) => {
 	if (onActive) {
 		const refs = room.activeHandlers.get(onActive) ?? 0;
 		room.activeHandlers.set(onActive, refs + 1);
-		// A subscriber joining an already active room gets the same refresh a
-		// successful subscribe ack would give it, without a new emit.
 		if (refs === 0 && room.active) {
 			onActive();
 		}
@@ -132,7 +120,6 @@ const unsubscribeFromEvent = (eventId: string, onActive?: RoomActiveHandler) => 
 	if (!room) {
 		return;
 	}
-	// A caller without a handler still owns one subscription (older API).
 	if (!onActive) {
 		room.count -= 1;
 	} else {
@@ -172,8 +159,6 @@ const socket = io(import.meta.env.VITE_API_URL, {
 	autoConnect: false,
 });
 
-// socket.io resolves this callback on every (re)connection handshake, so the
-// current access token is used without having to rebuild the socket.
 socket.auth = (callback: (data: object) => void) => {
 	callback({ token: latestToken });
 };

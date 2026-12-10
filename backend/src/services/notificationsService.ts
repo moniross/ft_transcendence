@@ -27,8 +27,6 @@ const createNotification = async (
 			include: notificationInclude,
 		});
 	} catch (err) {
-		// A notification is a side effect: a failed write must not fail the
-		// request that already committed its main write.
 		console.error("Failed to create notification:", err);
 	}
 };

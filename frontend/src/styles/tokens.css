@@ -1,10 +1,4 @@
-/*
-    PRIMITIVE DESIGN TOKENS
-   -----------------------------------------------------------------------------
-*/
-
 @theme {
-	/* Neutral */
 	--color-neutral-0: #ffffff;
 	--color-neutral-50: #f6f8fa;
 	--color-neutral-100: #f0f6fc;
@@ -21,13 +15,6 @@
 	--color-neutral-950: #0d1117;
 	--color-neutral-1000: #010409;
 
-	/* Brand palette follows the 60-30-10 rule (applied to brand presence, not to every surface;
-	   neutrals still carry the layout):
-	     60% → indigo-500 (#5847d8)  dominant: primary actions, focus, links, selected states
-	     30% → indigo-400 (#8476ee)  secondary: brand borders, dark-mode brand text, soft tints
-	     10% → coral-500  (#ff745d)  accent: "highlight" role — prices, badges, promotional CTAs */
-
-	/* Indigo — primary brand scale. 500 is the main brand color (#5847d8), 400 is the secondary brand color (#8476ee). */
 	--color-indigo-100: #eae8fd;
 	--color-indigo-200: #d4cffb;
 	--color-indigo-300: #b0a7f5;
@@ -38,8 +25,6 @@
 	--color-indigo-800: #2d2282;
 	--color-indigo-900: #221a63;
 
-	/* Coral — accent scale (10%). 500 is the accent color (#ff745d).
-	   Bold coral fills need dark text (white on coral-500 is only 2.7:1). */
 	--color-coral-100: #ffece8;
 	--color-coral-200: #ffd5cc;
 	--color-coral-300: #ffb3a5;
@@ -51,7 +36,6 @@
 	--color-coral-900: #7a2a1f;
 	--color-coral-950: #3d1610;
 
-	/* Green — success. */
 	--color-green-100: #d8f3e2;
 	--color-green-200: #b2e6c6;
 	--color-green-300: #7fd3a3;
@@ -62,7 +46,6 @@
 	--color-green-800: #125635;
 	--color-green-900: #0f432a;
 
-	/* Amber — warning. */
 	--color-amber-100: #feedc7;
 	--color-amber-200: #fcd98a;
 	--color-amber-300: #f9c04d;
@@ -73,7 +56,6 @@
 	--color-amber-800: #78420e;
 	--color-amber-900: #62370f;
 
-	/* Red — danger / error. */
 	--color-red-100: #ffdfdf;
 	--color-red-200: #ffc2c2;
 	--color-red-300: #ff9595;
@@ -84,85 +66,66 @@
 	--color-red-800: #8f1b1b;
 	--color-red-900: #741c1c;
 
-	/* ---------------------------------------------------------------------------
-	   Typography
-	   ------------------------------------------------------------------------ */
-
-	/* Families → font-sans · font-display · font-mono */
 	--font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 	--font-display: "Sora", "Inter", ui-sans-serif, system-ui, sans-serif;
 	--font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 
-	/* Weights → font-normal · font-medium · font-semibold · font-bold */
 	--font-weight-normal: 400;
 	--font-weight-medium: 500;
 	--font-weight-semibold: 600;
 	--font-weight-bold: 700;
 
-	/* Sizes → text-xs … text-6xl */
-	--text-xs: 0.625rem; /* 10px */
-	--text-xs--line-height: 0.875rem; /* 14px */
-	--text-sm: 0.8125rem; /* 13px */
-	--text-sm--line-height: 1.125rem; /* 18px */
-	--text-md: 1rem; /* 16px */
-	--text-md--line-height: 1.5rem; /* 24px */
-	--text-lg: 1.125rem; /* 18px */
-	--text-lg--line-height: 1.75rem; /* 28px */
-	--text-xl: 1.25rem; /* 20px */
-	--text-xl--line-height: 1.75rem; /* 28px */
-	--text-2xl: 1.5rem; /* 24px */
-	--text-2xl--line-height: 2rem; /* 32px */
+	--text-xs: 0.625rem;
+	--text-xs--line-height: 0.875rem;
+	--text-sm: 0.8125rem;
+	--text-sm--line-height: 1.125rem;
+	--text-md: 1rem;
+	--text-md--line-height: 1.5rem;
+	--text-lg: 1.125rem;
+	--text-lg--line-height: 1.75rem;
+	--text-xl: 1.25rem;
+	--text-xl--line-height: 1.75rem;
+	--text-2xl: 1.5rem;
+	--text-2xl--line-height: 2rem;
 	--text-2xl--letter-spacing: -0.01em;
-	--text-3xl: 1.875rem; /* 30px */
-	--text-3xl--line-height: 2.25rem; /* 36px */
+	--text-3xl: 1.875rem;
+	--text-3xl--line-height: 2.25rem;
 	--text-3xl--letter-spacing: -0.015em;
-	--text-4xl: 2.25rem; /* 36px */
-	--text-4xl--line-height: 2.75rem; /* 44px */
+	--text-4xl: 2.25rem;
+	--text-4xl--line-height: 2.75rem;
 	--text-4xl--letter-spacing: -0.02em;
-	--text-5xl: 3rem; /* 48px */
-	--text-5xl--line-height: 3.5rem; /* 56px */
+	--text-5xl: 3rem;
+	--text-5xl--line-height: 3.5rem;
 	--text-5xl--letter-spacing: -0.025em;
-	--text-6xl: 3.75rem; /* 60px */
-	--text-6xl--line-height: 4.25rem; /* 68px */
+	--text-6xl: 3.75rem;
+	--text-6xl--line-height: 4.25rem;
 	--text-6xl--letter-spacing: -0.025em;
 
-	/* Line heights → leading-tight … leading-relaxed */
 	--leading-tight: 1.2;
 	--leading-medium: 1.35;
 	--leading-normal: 1.5;
 	--leading-relaxed: 1.7;
 
-	/* Letter spacing → tracking-tighter … tracking-wider */
 	--tracking-tighter: -0.025em;
 	--tracking-tight: -0.015em;
 	--tracking-normal: 0em;
 	--tracking-wide: 0.025em;
 	--tracking-wider: 0.06em;
 
-	/* ---------------------------------------------------------------------------
-	   Border radius → rounded-xs … rounded-2xl (rounded-full is built in)
-	   ------------------------------------------------------------------------ */
-	--radius-xs: 0.125rem; /* 2px */
-	--radius-sm: 0.25rem; /* 4px */
-	--radius-md: 0.5rem; /* 8px */
-	--radius-lg: 0.75rem; /* 12px */
-	--radius-xl: 1rem; /* 16px */
-	--radius-2xl: 1.5rem; /* 24px */
+	--radius-xs: 0.125rem;
+	--radius-sm: 0.25rem;
+	--radius-md: 0.5rem;
+	--radius-lg: 0.75rem;
+	--radius-xl: 1rem;
+	--radius-2xl: 1.5rem;
 
-	/* ---------------------------------------------------------------------------
-	   Border widths → border-thin · border-thick (also border-t-thin, etc.)
-	   ------------------------------------------------------------------------ */
 	--border-width-thin: 1px;
 	--border-width-thick: 2px;
 
-	/* ---------------------------------------------------------------------------
-	   Layout → max-w-compact · max-w-content · max-w-page
-	   ------------------------------------------------------------------------ */
-	--container-compact: 30rem; /* 480px */
-	--container-content: 48rem; /* 768px */
-	--container-page: 80rem; /* 1280px */
+	--container-compact: 30rem;
+	--container-content: 48rem;
+	--container-page: 80rem;
 
-	/* Stacking layers → z-dropdown … z-tooltip */
 	--z-index-content: 10;
 	--z-index-sticky: 100;
 	--z-index-dropdown: 200;

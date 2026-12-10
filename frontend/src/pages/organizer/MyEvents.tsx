@@ -73,7 +73,6 @@ export const MyEvents = () => {
 	});
 
 	const totalPages = Math.ceil(filteredEvents.length / limit);
-	// Clamp after status actions shrink the filtered list so the last page is never stranded.
 	const effectivePage = totalPages > 0 ? Math.min(currentPage, totalPages) : 1;
 
 	const paginatedEvents = sortedEvents.slice((effectivePage - 1) * limit, effectivePage * limit);

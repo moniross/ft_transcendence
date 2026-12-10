@@ -37,10 +37,7 @@ export const DeleteEventModal = ({
 					<AlertDialog.CloseTrigger />
 					<AlertDialog.Header>
 						<AlertDialog.Icon />
-						<AlertDialog.Heading
-							id="delete-event-dialog-title"
-							className="font-display text-lg font-bold text-default"
-						>
+						<AlertDialog.Heading className="font-display text-lg font-bold text-default">
 							{t("AdminEvents.deleteModalTitle")}
 						</AlertDialog.Heading>
 					</AlertDialog.Header>

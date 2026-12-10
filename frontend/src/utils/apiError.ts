@@ -14,7 +14,6 @@ export const getApiErrorMessage = (error: unknown, fallback: string) => {
 	if (typeof code === "string" && Object.hasOwn(en.ApiErrors, code)) {
 		return `ApiErrors.${code}`;
 	}
-	// Endpoints that do not send a code yet still say something specific.
 	const message = error.response.data?.message;
 	return (Array.isArray(message) ? message[0] : message) ?? fallback;
 };

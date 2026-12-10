@@ -48,6 +48,8 @@ export const Login = () => {
 	const oauthErrorMessages: Record<string, string> = {
 		access_denied: t("Login.oauthAccessDenied"),
 		account_deactivated: t("Login.oauthAccountDeactivated"),
+		email_not_verified: t("Login.oauthEmailNotVerified"),
+		password_account_exists: t("Login.oauthPasswordAccount"),
 		session_expired: t("Login.oauthSessionExpired"),
 		missing_authorization_code: t("Login.oauthMissingCode"),
 		server_error: t("Login.oauthServerError"),

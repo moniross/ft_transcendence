@@ -46,7 +46,6 @@ export function initCheckoutSweepJob(): void {
 			for (const ticket of tickets) {
 				try {
 					if (!ticket.stripe_session_id) {
-						// A session can attach between the read and this release.
 						const released = await releasePendingTicket(ticket.id, {
 							requireNoSession: true,
 						});
@@ -70,9 +69,6 @@ export function initCheckoutSweepJob(): void {
 						try {
 							await getStripe().checkout.sessions.expire(ticket.stripe_session_id);
 						} catch {
-							// The session may have completed between the read and the expiry.
-							// Re-check before releasing anything: releasing a paid ticket
-							// would take the money and the seat.
 							const fresh = await getStripe().checkout.sessions.retrieve(
 								ticket.stripe_session_id,
 							);

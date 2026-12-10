@@ -71,7 +71,6 @@ export const EventForm = ({ event }: EventFormProps) => {
 	const [coverPath, setCoverPath] = useState(event?.cover_path ?? "");
 	const previewUrl = useObjectUrl(coverFile ?? undefined);
 	const [coverUploadProgress, setCoverUploadProgress] = useState<number | null>(null);
-	// unpublished covers are private, so an <img src> would get a 401
 	const savedCoverUrl = usePrivateFilePreview(coverPath);
 	const displayedCover = previewUrl || savedCoverUrl;
 	const [imageError, setImageError] = useState(false);
@@ -81,10 +80,6 @@ export const EventForm = ({ event }: EventFormProps) => {
 	const [submittingAction, setSubmittingAction] = useState<"draft" | "review" | null>(null);
 	const [error, setError] = useState<string | null>(null);
 	const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
-	// Set only once a save in this form succeeds, so a failed "submit for review"
-	// turns the form into an edit instead of creating the event a second time on
-	// retry. It also holds the dates the server actually persisted, which may be
-	// newer than a stale `event` prop that has not refetched yet.
 	const [savedEvent, setSavedEvent] = useState<{
 		id: string;
 		startDate: string;
@@ -137,9 +132,6 @@ export const EventForm = ({ event }: EventFormProps) => {
 		setError(null);
 	};
 
-	// A save in this form is the freshest source of truth: after a successful
-	// create/update the parent `event` prop may still hold the pre-save values
-	// (e.g. a paused refetch), so savedEvent wins over it.
 	const originalStartDate = savedEvent?.startDate ?? event?.start_date;
 	const originalEndDate = savedEvent?.endDate ?? event?.end_date;
 	const isEditing = Boolean(event || savedEvent);
@@ -199,8 +191,6 @@ export const EventForm = ({ event }: EventFormProps) => {
 		isSubmittingRef.current = true;
 		setSubmittingAction(submitForReview ? "review" : "draft");
 
-		// A create that already succeeded on a previous attempt is an update now:
-		// retrying must never create a duplicate event.
 		const targetId = event?.id ?? savedEvent?.id;
 
 		try {
@@ -226,8 +216,6 @@ export const EventForm = ({ event }: EventFormProps) => {
 			const savedEventResult = targetId
 				? await updateEvent(targetId, payload)
 				: await createEvent(payload);
-			// The payload dates are what the server persisted, so they become the
-			// reference for update-mode validation on a retry.
 			setSavedEvent({
 				id: savedEventResult.id,
 				startDate: payload.startDate,
@@ -241,15 +229,11 @@ export const EventForm = ({ event }: EventFormProps) => {
 				try {
 					await submitEvent(savedEventResult.id);
 				} catch {
-					// The event itself is persisted, so the caches must still refresh.
 					toast.danger(t("EventForm.errors.submitFailed"));
 					submitFailed = true;
 				}
 			}
 
-			// Invalidate only once the save resolved: a rejected create/update
-			// must not refetch lists whose contents did not change. A rejected
-			// submit still leaves a committed write behind.
 			await queryClient.invalidateQueries({ queryKey: ["events", "organizer"] });
 			await queryClient.invalidateQueries({ queryKey: ["event", savedEventResult.id] });
 
@@ -262,8 +246,6 @@ export const EventForm = ({ event }: EventFormProps) => {
 			if (!submitFailed) {
 				navigate(ROUTES.DASHBOARD_MY_EVENTS);
 			} else if (!targetId) {
-				// The create already persisted: leave the create route so a reload
-				// edits this event instead of creating a duplicate.
 				navigate(ROUTES.DASHBOARD_EDIT_EVENT.replace(":id", savedEventResult.id), {
 					replace: true,
 				});
@@ -293,7 +275,6 @@ export const EventForm = ({ event }: EventFormProps) => {
 		>
 			{error && <Alert variant="danger">{t(error)}</Alert>}
 
-			{/* ================= CARD 1: GENERAL DETAILS ================= */}
 			<div className="bg-surface-raised border-thin border-default rounded-xl p-6 shadow-raised space-y-4">
 				<div>
 					<h2 className="text-lg font-bold text-default">
@@ -304,7 +285,6 @@ export const EventForm = ({ event }: EventFormProps) => {
 					</p>
 				</div>
 
-				{/* Title */}
 				<TextField isRequired isInvalid={!!fieldErrors.title}>
 					<Label className="text-sm font-medium text-default">
 						{t("EventForm.fields.title")}
@@ -323,7 +303,6 @@ export const EventForm = ({ event }: EventFormProps) => {
 					<FieldError>{fieldErrors.title}</FieldError>
 				</TextField>
 
-				{/* Category */}
 				<Select
 					name="categoryId"
 					isRequired
@@ -368,7 +347,6 @@ export const EventForm = ({ event }: EventFormProps) => {
 					</Select.Popover>
 				</Select>
 
-				{/* Description */}
 				<TextField isInvalid={!!fieldErrors.eventDesc}>
 					<div className="flex items-center justify-between">
 						<Label className="text-sm font-medium text-default">
@@ -392,7 +370,6 @@ export const EventForm = ({ event }: EventFormProps) => {
 				</TextField>
 			</div>
 
-			{/* ================= CARD 2: DATE & LOCATION ================= */}
 			<div className="bg-surface-raised border-thin border-default rounded-xl p-6 shadow-raised space-y-4">
 				<div>
 					<h2 className="text-lg font-bold text-default">
@@ -404,7 +381,6 @@ export const EventForm = ({ event }: EventFormProps) => {
 				</div>
 
 				<div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-					{/* Start Date */}
 					<TextField isRequired isInvalid={!!fieldErrors.startDate}>
 						<Label className="text-sm font-medium text-default">
 							{t("EventForm.fields.startDate")}
@@ -422,7 +398,6 @@ export const EventForm = ({ event }: EventFormProps) => {
 						<FieldError>{fieldErrors.startDate}</FieldError>
 					</TextField>
 
-					{/* End Date */}
 					<TextField isRequired isInvalid={!!fieldErrors.endDate}>
 						<Label className="text-sm font-medium text-default">
 							{t("EventForm.fields.endDate")}
@@ -441,7 +416,6 @@ export const EventForm = ({ event }: EventFormProps) => {
 					</TextField>
 				</div>
 
-				{/* Location */}
 				<TextField isRequired isInvalid={!!fieldErrors.eventLocation}>
 					<Label className="text-sm font-medium text-default">
 						{t("EventForm.fields.location")}
@@ -461,7 +435,6 @@ export const EventForm = ({ event }: EventFormProps) => {
 				</TextField>
 			</div>
 
-			{/* ================= CARD 3: TICKETS & CAPACITY ================= */}
 			<div className="bg-surface-raised border-thin border-default rounded-xl p-6 shadow-raised space-y-4">
 				<div>
 					<h2 className="text-lg font-bold text-default">
@@ -472,7 +445,6 @@ export const EventForm = ({ event }: EventFormProps) => {
 					</p>
 				</div>
 
-				{/* Free Switch */}
 				<div className="space-y-1">
 					<Switch
 						isSelected={isFree}
@@ -497,7 +469,6 @@ export const EventForm = ({ event }: EventFormProps) => {
 				</div>
 
 				<div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-					{/* Price */}
 					<TextField isInvalid={!!fieldErrors.price} isDisabled={isFree}>
 						<Label className="text-sm font-medium text-default">
 							{t("EventForm.fields.price")}
@@ -523,7 +494,6 @@ export const EventForm = ({ event }: EventFormProps) => {
 						<FieldError>{fieldErrors.price}</FieldError>
 					</TextField>
 
-					{/* Capacity */}
 					<TextField isInvalid={!!fieldErrors.eventCapacity}>
 						<Label className="text-sm font-medium text-default">
 							{t("EventForm.fields.capacity")}
@@ -548,7 +518,6 @@ export const EventForm = ({ event }: EventFormProps) => {
 				</div>
 			</div>
 
-			{/* ================= CARD 4: EVENT MEDIA ================= */}
 			<div className="bg-surface-raised border-thin border-default rounded-xl p-6 shadow-raised space-y-4">
 				<div>
 					<h2 className="text-lg font-bold text-default">
@@ -644,7 +613,6 @@ export const EventForm = ({ event }: EventFormProps) => {
 				/>
 			</div>
 
-			{/* ================= ACTION BUTTONS ================= */}
 			<div className="flex items-center justify-end gap-3 pt-4">
 				<Button
 					type="button"

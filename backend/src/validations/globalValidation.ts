@@ -15,10 +15,6 @@ export const paginationQuerySchema = z
 	})
 	.strict();
 
-/**
- * Drops query parameters that are blank or whitespace-only so they fall back to
- * their schema defaults instead of failing validation.
- */
 export function stripBlankQueryParams(query: Record<string, unknown>): Record<string, unknown> {
 	return Object.fromEntries(
 		Object.entries(query).filter(

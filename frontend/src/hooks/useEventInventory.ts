@@ -13,7 +13,6 @@ import {
 const isRecord = (value: unknown): value is Record<string, unknown> =>
 	!!value && typeof value === "object" && !Array.isArray(value);
 
-/** Only patch event-shaped values; unknown cache shapes stay untouched. */
 const patchEvent = (value: unknown, eventId: string, remaining: number | null): unknown => {
 	if (!isRecord(value) || !("remaining_tickets" in value)) {
 		return value;
@@ -52,7 +51,6 @@ const patchPage = (value: unknown, eventId: string, remaining: number | null): u
 	return events === value.events ? value : { ...value, events };
 };
 
-/** Patches known cache shapes; anything else is returned untouched by reference. */
 const patchInventory = (old: unknown, eventId: string, remaining: number | null): unknown => {
 	if (isRecord(old) && Array.isArray(old.pages)) {
 		const original = old.pages as unknown[];
@@ -64,8 +62,6 @@ const patchInventory = (old: unknown, eventId: string, remaining: number | null)
 };
 
 const patchCaches = (queryClient: QueryClient, eventId: string, remaining: number | null) => {
-	// The cache key may use a different case than the server id (e.g. a link
-	// with an uppercase uuid), so match on the data's id instead of the key.
 	queryClient.setQueriesData({ queryKey: ["event"] }, (old: unknown) =>
 		patchEvent(old, eventId, remaining),
 	);
@@ -90,22 +86,12 @@ const parsePayload = (payload: unknown, eventId: string): EventInventoryPayload 
 	return { eventId, remaining: payload.remaining as number | null };
 };
 
-/** Short window used to fold a reconnect's per-room acks into one list refetch. */
 const LIST_INVALIDATION_DEBOUNCE_MS = 50;
 
-/**
- * Many rooms can become active together (a reconnect re-joins every room), but
- * each ack arrives in its own macrotask. One list refetch per window is enough,
- * so debounce them per client.
- */
 interface InventoryWindow {
-	/** Pending debounced list invalidation, shared by every hook on the client. */
 	timer: number | null;
-	/** Number of enabled hooks currently attached to this QueryClient. */
 	activeCount: number;
-	/** Per-client socket-state subscription, present only while a hook is enabled. */
 	detachSocketState: (() => void) | null;
-	/** Last socket state observed, or null before the listener's first replay. */
 	socketState: SocketState | null;
 }
 
@@ -148,10 +134,6 @@ const cancelEventListInvalidation = (queryClient: QueryClient) => {
 	}
 };
 
-/**
- * A window opened before a disconnect belongs to the old connection: flush it
- * on reconnect so the new wave starts from a clean slate instead of merging.
- */
 const flushPendingEventLists = (queryClient: QueryClient) => {
 	if (getInventoryWindow(queryClient).timer === null) {
 		return;
@@ -160,12 +142,6 @@ const flushPendingEventLists = (queryClient: QueryClient) => {
 	flushEventLists(queryClient);
 };
 
-/**
- * One socket-state listener per client, attached only while at least one hook
- * is enabled on it. The synchronous replay on registration is ignored: only a
- * real transition from a non-connected state to `connected` flushes the window
- * that belonged to the connection which just closed.
- */
 const attachSocketStateListener = (queryClient: QueryClient, inventoryWindow: InventoryWindow) => {
 	if (inventoryWindow.detachSocketState) {
 		return;
@@ -186,12 +162,6 @@ const detachSocketStateListener = (inventoryWindow: InventoryWindow) => {
 	inventoryWindow.socketState = null;
 };
 
-/**
- * Joins the event's inventory room while `enabled`. Pushed inventory patches
- * the React Query caches; becoming active (or re-joining after a reconnect)
- * invalidates the detail and list queries so the fresh count is fetched.
- * Returns nothing: there is no local overlay of the server data.
- */
 export const useEventInventory = (eventId: string | undefined | null, enabled = true): void => {
 	const queryClient = useQueryClient();
 	const key = eventId?.toLowerCase() ?? "";
@@ -217,15 +187,12 @@ export const useEventInventory = (eventId: string | undefined | null, enabled = 
 		if (!key || !enabled) {
 			return;
 		}
-		// The pending list window and its socket listener are per client: only the
-		// first enabled hook attaches them, and only the last one flushes them.
 		const inventoryWindow = getInventoryWindow(queryClient);
 		inventoryWindow.activeCount += 1;
 		if (inventoryWindow.activeCount === 1) {
 			attachSocketStateListener(queryClient, inventoryWindow);
 		}
 
-		// Listen before subscribing so a synchronous ack cannot be missed.
 		const detach = onEventInventory((payload: unknown) => {
 			const inventory = parsePayload(payload, key);
 			if (!inventory) {
@@ -240,8 +207,6 @@ export const useEventInventory = (eventId: string | undefined | null, enabled = 
 			unsubscribeFromEvent(key, onActive);
 			inventoryWindow.activeCount -= 1;
 			if (inventoryWindow.activeCount === 0) {
-				// The window belongs to this client, not to a hook: flushing it
-				// keeps the list fresh instead of dropping the last activation.
 				flushPendingEventLists(queryClient);
 				detachSocketStateListener(inventoryWindow);
 			}
