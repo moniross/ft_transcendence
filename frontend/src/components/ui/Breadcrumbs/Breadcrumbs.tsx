@@ -21,6 +21,7 @@ export interface BreadcrumbsProps
 		>,
 		BreadcrumbsStyleProps {
 	items: BreadcrumbItem[];
+	allowLastClick?: boolean;
 	className?: string;
 }
 
@@ -28,6 +29,7 @@ export const Breadcrumbs = ({
 	items,
 	variant,
 	separator,
+	allowLastClick = false,
 	className,
 	...props
 }: BreadcrumbsProps) => {
@@ -48,7 +50,7 @@ export const Breadcrumbs = ({
 			{items.map((item, index) => (
 				<HeroBreadcrumbs.Item
 					key={item.id}
-					onClick={index === items.length - 1 ? undefined : item.onClick}
+					onClick={!allowLastClick && index === items.length - 1 ? undefined : item.onClick}
 					className={styles.item()}
 				>
 					{item.label}

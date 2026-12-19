@@ -29,10 +29,10 @@ const FilterDropdown = ({ ariaLabel, selectedId, options, onSelect }: FilterDrop
 				variant="secondary"
 				size="sm"
 				aria-label={`${ariaLabel}: ${label}`}
-				className="inline-flex items-center gap-1"
+				className="inline-flex w-full items-center justify-between gap-1 sm:w-auto sm:justify-center"
 			>
-				{label}
-				<LuChevronDown className="size-4" />
+				<span className="truncate">{label}</span>
+				<LuChevronDown className="size-4 shrink-0" />
 			</Button>
 			<Dropdown.Popover
 				placement="bottom start"
@@ -58,11 +58,19 @@ const FilterDropdown = ({ ariaLabel, selectedId, options, onSelect }: FilterDrop
 
 export interface EventFilterBarProps {
 	state: EventFilterState;
+	hasActiveFilters?: boolean;
 	onChange: <K extends keyof EventFilterState>(key: K, value: EventFilterState[K]) => void;
 	onClear: () => void;
+	onSubmit?: () => void;
 }
 
-export const EventFilterBar = ({ state, onChange, onClear }: EventFilterBarProps) => {
+export const EventFilterBar = ({
+	state,
+	hasActiveFilters = true,
+	onChange,
+	onClear,
+	onSubmit,
+}: EventFilterBarProps) => {
 	const { t } = useTranslation();
 
 	const priceOptions: FilterOption[] = [
@@ -141,7 +149,7 @@ export const EventFilterBar = ({ state, onChange, onClear }: EventFilterBarProps
 	};
 
 	return (
-		<div className="flex flex-wrap items-center gap-2">
+		<div className="grid grid-cols-2 items-center gap-2 sm:flex sm:flex-wrap">
 			<FilterDropdown
 				ariaLabel={t("EventFilters.price")}
 				selectedId={state.price.kind}
@@ -167,7 +175,7 @@ export const EventFilterBar = ({ state, onChange, onClear }: EventFilterBarProps
 						value={priceRange.min ?? ""}
 						onChange={(event) => updatePrice("min", event.target.value)}
 						onBlur={() => clampPrice("min")}
-						className="w-28"
+						className="w-full sm:w-28"
 					/>
 					<Input
 						type="number"
@@ -178,7 +186,7 @@ export const EventFilterBar = ({ state, onChange, onClear }: EventFilterBarProps
 						value={priceRange.max ?? ""}
 						onChange={(event) => updatePrice("max", event.target.value)}
 						onBlur={() => clampPrice("max")}
-						className="w-28"
+						className="w-full sm:w-28"
 					/>
 				</>
 			)}
@@ -199,22 +207,22 @@ export const EventFilterBar = ({ state, onChange, onClear }: EventFilterBarProps
 
 			{dateRange && (
 				<>
-					<TextField className="flex items-center gap-1">
+					<TextField className="col-span-2 flex items-center gap-1 sm:col-span-1">
 						<Label className="text-sm text-secondary">{t("EventFilters.from")}</Label>
 						<Input
 							type="date"
 							value={dateRange.from}
 							onChange={(event) => updateDate("from", event.target.value)}
-							className="w-36"
+							className="w-full sm:w-36"
 						/>
 					</TextField>
-					<TextField className="flex items-center gap-1">
+					<TextField className="col-span-2 flex items-center gap-1 sm:col-span-1">
 						<Label className="text-sm text-secondary">{t("EventFilters.to")}</Label>
 						<Input
 							type="date"
 							value={dateRange.to}
 							onChange={(event) => updateDate("to", event.target.value)}
-							className="w-36"
+							className="w-full sm:w-36"
 						/>
 					</TextField>
 				</>
@@ -226,19 +234,33 @@ export const EventFilterBar = ({ state, onChange, onClear }: EventFilterBarProps
 				value={state.location}
 				maxLength={MAX_FILTER_TEXT_LENGTH}
 				onChange={(event) => onChange("location", event.target.value)}
-				className="w-40"
+				onKeyDown={(event) => {
+					if (event.key === "Enter") {
+						onSubmit?.();
+					}
+				}}
+				className="col-span-2 w-full sm:col-span-1 sm:w-40"
 			/>
 
-			<FilterDropdown
-				ariaLabel={t("EventFilters.sort")}
-				selectedId={state.sort}
-				options={sortOptions}
-				onSelect={(id) => onChange("sort", id as EventSort)}
-			/>
+			<div className="col-span-2 sm:col-span-1">
+				<FilterDropdown
+					ariaLabel={t("EventFilters.sort")}
+					selectedId={state.sort}
+					options={sortOptions}
+					onSelect={(id) => onChange("sort", id as EventSort)}
+				/>
+			</div>
 
-			<Button variant="ghost" size="sm" onClick={onClear} className="text-secondary">
-				{t("EventFilters.clearAll")}
-			</Button>
+			{hasActiveFilters && (
+				<Button
+					variant="ghost"
+					size="sm"
+					onClick={onClear}
+					className="col-span-2 text-secondary sm:col-span-1"
+				>
+					{t("EventFilters.clearAll")}
+				</Button>
+			)}
 		</div>
 	);
 };

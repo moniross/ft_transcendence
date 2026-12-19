@@ -13,21 +13,6 @@ const navigationLinks = (t: (key: string) => string): Record<UserRole, NavLink[]
 		label: t("Navbar.discover"),
 		ariaLabel: t("Navbar.discover"),
 	};
-	const about = {
-		id: `${ROUTES.HOME}#about`,
-		label: t("Navbar.about"),
-		ariaLabel: t("Navbar.about"),
-	};
-	const events = {
-		id: `${ROUTES.HOME}#events`,
-		label: t("Navbar.events"),
-		ariaLabel: t("Navbar.events"),
-	};
-	const howItWorks = {
-		id: `${ROUTES.HOME}#how-it-works`,
-		label: t("Navbar.howItWorks"),
-		ariaLabel: t("Navbar.howItWorks"),
-	};
 	const myTickets = {
 		id: ROUTES.MY_TICKETS,
 		label: t("Navbar.myTickets"),
@@ -45,10 +30,10 @@ const navigationLinks = (t: (key: string) => string): Record<UserRole, NavLink[]
 	};
 
 	return {
-		GUEST: [home, about, events, howItWorks],
-		USER: [home, about, events, howItWorks, myTickets],
-		ORGANIZER: [home, about, events, howItWorks, dashboard],
-		ADMIN: [home, about, events, howItWorks, adminDashboard],
+		GUEST: [home],
+		USER: [home, myTickets],
+		ORGANIZER: [home, dashboard],
+		ADMIN: [home, adminDashboard],
 	};
 };
 

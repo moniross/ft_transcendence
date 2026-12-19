@@ -40,10 +40,7 @@ const Navbar = () => {
 		location.pathname.startsWith(ROUTES.ADMIN_DASHBOARD) ||
 		location.pathname.startsWith(ROUTES.DASHBOARD);
 
-	const selectedKey =
-		location.pathname === ROUTES.HOME && location.hash
-			? `${location.pathname}${location.hash}`
-			: location.pathname;
+	const selectedKey = location.pathname;
 
 	const handleNavigation = (key: string) => {
 		navigate(key);

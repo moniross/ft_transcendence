@@ -7,7 +7,7 @@ import { readEnumParam, setOrDeleteParam } from "@/utils/searchParams";
 import type { EventFilters, EventSort } from "@/types";
 import { VALIDATION_LIMITS } from "@/validations/limits";
 
-const DEFAULT_SORT: EventSort = "start_date:asc";
+export const DEFAULT_EVENT_SORT: EventSort = "start_date:asc";
 export const MAX_FILTER_TEXT_LENGTH = 255;
 
 const EVENT_SORTS: EventSort[] = [
@@ -35,12 +35,38 @@ export interface EventFilterState {
 	sort: EventSort;
 }
 
+export const countActiveBarFilters = (state: EventFilterState, dateExplicit = false) => {
+	let count = 0;
+	if (state.price.kind !== "any") {
+		count += 1;
+	}
+	if (state.date.kind !== "any" || dateExplicit) {
+		count += 1;
+	}
+	if (state.location.trim()) {
+		count += 1;
+	}
+	if (state.sort !== DEFAULT_EVENT_SORT) {
+		count += 1;
+	}
+	return count;
+};
+
+export const hasActiveEventFilters = (
+	state: EventFilterState,
+	dateExplicit = false,
+	categoryId?: string,
+) =>
+	Boolean(categoryId) ||
+	Boolean(state.q.trim()) ||
+	countActiveBarFilters(state, dateExplicit) > 0;
+
 const initialState: EventFilterState = {
 	q: "",
 	location: "",
 	price: { kind: "any" },
 	date: { kind: "any" },
-	sort: DEFAULT_SORT,
+	sort: DEFAULT_EVENT_SORT,
 };
 
 const parseNumber = (value: string | null) => {
@@ -73,7 +99,7 @@ const toLocalDateInput = (value: string | null) => {
 };
 
 const readStateFromParams = (params: URLSearchParams): EventFilterState => {
-	const sort = readEnumParam(params.get("sort"), EVENT_SORTS, DEFAULT_SORT);
+	const sort = readEnumParam(params.get("sort"), EVENT_SORTS, DEFAULT_EVENT_SORT);
 
 	const minPrice = clampPrice(parseNumber(params.get("minPrice")));
 	const maxPrice = clampPrice(parseNumber(params.get("maxPrice")));
@@ -298,7 +324,11 @@ export const useEventFilters = () => {
 			setOrDeleteParam(next, "to", (hasValidDateRange && dateRange.to) || undefined);
 		}
 		setOrDeleteParam(next, "upcoming", filters.upcoming ? "true" : undefined);
-		setOrDeleteParam(next, "sort", filters.sort === DEFAULT_SORT ? undefined : filters.sort);
+		setOrDeleteParam(
+			next,
+			"sort",
+			filters.sort === DEFAULT_EVENT_SORT ? undefined : filters.sort,
+		);
 
 		const nextSearch = next.toString();
 		if (nextSearch !== search) {

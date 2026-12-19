@@ -191,42 +191,41 @@ export const PurchaseForm = ({
 	};
 
 	return (
-		<section className="rounded-lg border-thin border-default bg-surface-raised p-6">
+		<section className="flex flex-col gap-4 rounded-xl bg-surface p-4 sm:p-5">
 			<div className="flex items-center justify-between gap-4">
-				<h2 className="text-xl font-semibold text-primary">
+				<h2 className="font-display text-lg font-semibold text-default">
 					{t("EventDetails.purchase.title")}
 				</h2>
-				<span className="font-semibold text-primary">
-					{formatPrice(event.price, language)}
+				<span className="text-sm font-semibold text-secondary">
+					{isFree ? t("EventDetails.free") : formatPrice(event.price, language)}
 				</span>
 			</div>
 			{!isAuthenticated ? (
-				<p className="mt-5 text-secondary">
-					<Link className="text-primary underline" to={ROUTES.LOGIN}>
+				<p className="text-sm text-secondary">
+					<Link className="font-medium text-primary underline" to={ROUTES.LOGIN}>
 						{t("EventDetails.purchase.loginRequired")}
 					</Link>
 				</p>
 			) : (
 				<>
 					{unavailable && (
-						<p className="mt-4 text-sm text-secondary">
+						<p className="text-sm text-secondary">
 							{t("EventDetails.purchase.notAvailable")}
 						</p>
 					)}
 					{alreadyStarted && (
-						<p className="mt-4 text-sm text-secondary">
+						<p className="text-sm text-secondary">
 							{t("EventDetails.purchase.alreadyStarted")}
 						</p>
 					)}
 					{soldOut && (
-						<p className="mt-4 text-sm text-secondary">
+						<p className="text-sm text-secondary">
 							{t("EventDetails.purchase.soldOut")}
 						</p>
 					)}
 					{ticketCode && (
 						<div>
 							<Alert
-								className="mt-4"
 								variant="success"
 								title={t("EventDetails.purchase.successTitle")}
 							>
@@ -236,7 +235,6 @@ export const PurchaseForm = ({
 					)}
 					{apiError && (
 						<Alert
-							className="mt-4"
 							variant="danger"
 							title={t("EventDetails.purchase.errorTitle")}
 						>
@@ -244,13 +242,13 @@ export const PurchaseForm = ({
 						</Alert>
 					)}
 					<Form
-						className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2"
+						className="grid grid-cols-1 gap-3.5 sm:grid-cols-2"
 						validationBehavior="aria"
 						onSubmit={handleSubmit}
 					>
 						{FIELDS.map((field) => (
 							<TextField key={field.name} isInvalid={!!fieldErrors[field.name]}>
-								<Label className="text-sm font-medium text-primary">
+								<Label className="text-xs font-medium text-secondary">
 									{t(field.labelKey)}
 									{field.name !== "phoneNumber" && " *"}
 								</Label>
@@ -262,7 +260,7 @@ export const PurchaseForm = ({
 									value={values[field.name]}
 									dir={field.dir}
 									onChange={(e) => setters[field.name](e.target.value)}
-									className="h-11 border border-default"
+									className="h-10 rounded-lg border-thin border-default/60 bg-surface-raised/60 text-sm"
 								/>
 								<FieldError>{fieldErrors[field.name]}</FieldError>
 								{field.name === "phoneNumber" && (
@@ -283,12 +281,12 @@ export const PurchaseForm = ({
 								isSubmitting ||
 								!!ticketCode
 							}
-							className="sm:col-span-2"
+							className="mt-1 w-full sm:col-span-2"
 						>
 							{getSubmitLabel()}
 						</Button>
 						{!isFree && (
-							<p className="text-xs text-secondary sm:col-span-2">
+							<p className="text-center text-xs text-secondary sm:col-span-2">
 								{t("EventDetails.purchase.nonRefundable")}
 							</p>
 						)}

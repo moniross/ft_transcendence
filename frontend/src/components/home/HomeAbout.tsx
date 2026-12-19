@@ -28,7 +28,7 @@ export const HomeAbout = () => {
 	return (
 		<section
 			id="about"
-			className="grid scroll-mt-24 grid-cols-1 items-center gap-8 text-start md:grid-cols-12 md:gap-12"
+			className="grid scroll-mt-28 grid-cols-1 items-center gap-8 text-start md:grid-cols-12 md:gap-12"
 		>
 			<div className="flex flex-col gap-3 md:col-span-6">
 				<p className="text-xs font-semibold uppercase tracking-widest text-primary">

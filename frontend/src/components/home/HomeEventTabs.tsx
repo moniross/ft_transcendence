@@ -49,6 +49,7 @@ export interface HomeEventTabsProps {
 	onClearDateRange?: () => void;
 	page: number;
 	onPageChange: (page: number) => void;
+	onPaginate?: () => void;
 	onFirstSettled?: () => void;
 }
 
@@ -59,6 +60,7 @@ export const HomeEventTabs = ({
 	onClearDateRange,
 	page,
 	onPageChange,
+	onPaginate,
 	onFirstSettled,
 }: HomeEventTabsProps) => {
 	const { t } = useTranslation();
@@ -118,7 +120,7 @@ export const HomeEventTabs = ({
 	];
 
 	return (
-		<section className="flex flex-col gap-6 text-start">
+		<section className="flex flex-col gap-4 text-start">
 			<div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:gap-4">
 				<div className="lg:flex-1">
 					{!loading && !error && (
@@ -181,7 +183,10 @@ export const HomeEventTabs = ({
 					<Pagination
 						page={page}
 						totalPages={pagination.totalPages}
-						onPageChange={onPageChange}
+						onPageChange={(nextPage) => {
+							onPageChange(nextPage);
+							onPaginate?.();
+						}}
 						className="max-w-full max-sm:[&_[data-slot=pagination-content]]:flex-wrap max-sm:[&_[data-slot=pagination-content]]:justify-center"
 					/>
 				)}

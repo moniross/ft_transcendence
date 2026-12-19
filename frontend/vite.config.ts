@@ -5,6 +5,9 @@ import path from "path";
 
 export default defineConfig({
 	plugins: [react(), tailwindcss()],
+	optimizeDeps: {
+		include: ["react-icons/fa", "react-icons/fc", "react-icons/lu"],
+	},
 	server: {
 		watch: {
 			ignored: ["**/*.md"],
